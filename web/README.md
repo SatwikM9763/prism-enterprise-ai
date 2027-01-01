@@ -1,6 +1,8 @@
 # PRISM search page
 
-A local web page for comparing three ways to search: by the same words, by meaning, and both together. Type a question and the three closest policy sections appear for each. It does not write answers. The table at the bottom comes from the saved files in `reports/`.
+A local web page for asking PRISM questions. It writes a short answer and shows the policy sentence behind it. Below that, you can compare three ways to search: by the same words, by meaning, and both together. The scores at the bottom come from the saved files in `reports/`.
+
+Written answers need the Ollama app and its `qwen3:4b` model. An answer usually takes 5 to 20 seconds.
 
 Searching by meaning needs the extra packages from the main README. Without them, the page offers keyword search only.
 
@@ -20,7 +22,7 @@ The page opens at http://127.0.0.1:8127. Keep the Terminal window open while you
 
 | File | What it does |
 |---|---|
-| `app.py` | Runs the search and serves the page, on this computer only |
+| `app.py` | Runs the search, writes the answers and serves the page, on this computer only |
 | `index.html` | The page you see |
 | `open-prism.command` | Starts `app.py` with a double-click |
 | `test_app.py` | Tests: `.venv/bin/python -m pytest web` |

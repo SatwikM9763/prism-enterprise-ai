@@ -1,4 +1,4 @@
-"""Command line entry point: `prism ingest`, `prism search` and `prism evaluate`."""
+"""Command line entry point for searching, answering and measuring both."""
 
 import argparse
 import json
@@ -6,7 +6,8 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from prism.evaluation import evaluate, load_questions
+from prism.answering import CONFLICT, NOT_FOUND, UNVERIFIED, Answerer, OllamaModel
+from prism.evaluation import evaluate, evaluate_answers, load_questions
 from prism.ingestion import chunk_document, load_corpus
 from prism.models import Chunk
 from prism.retrieval import METHODS, build_retriever
@@ -15,6 +16,12 @@ REPORTS = {
     "keyword": Path("reports/keyword_baseline.json"),
     "semantic": Path("reports/semantic.json"),
     "hybrid": Path("reports/hybrid.json"),
+}
+QUESTIONS = Path("data/evaluation/questions.jsonl")
+OUTCOME_LABELS = {
+    CONFLICT: "Two policies disagree.",
+    NOT_FOUND: "The policies do not answer this question.",
+    UNVERIFIED: "PRISM wrote an answer but could not verify it, so it is not shown.",
 }
 
 
@@ -56,6 +63,30 @@ def _evaluate(args: argparse.Namespace) -> None:
     print(f"Full report: {output}")
 
 
+def _ask(args: argparse.Namespace) -> None:
+    retriever = build_retriever(args.method, _load_chunks(args.data))
+    answer = Answerer(retriever, OllamaModel()).answer(args.question)
+    if answer.outcome in OUTCOME_LABELS:
+        print(OUTCOME_LABELS[answer.outcome])
+    if answer.problem:
+        print(f"Reason: {answer.problem}")
+    if answer.text:
+        print(answer.text)
+        for citation in answer.citations:
+            print(f'\n- {citation.chunk.citation}\n  "{citation.quote}"')
+
+
+def _evaluate_answers(args: argparse.Namespace) -> None:
+    model = OllamaModel()
+    answerer = Answerer(build_retriever(args.method, _load_chunks(args.data)), model)
+    report = {"model_digest": model.digest()}
+    report |= evaluate_answers(load_questions(args.questions), answerer, between=model.unload)
+    _write(args.output, json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    summary = {key: value for key, value in report.items() if key != "questions"}
+    print(json.dumps(summary, indent=2))
+    print(f"Full report: {args.output}")
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="prism", description="Search enterprise policies.")
     commands = parser.add_subparsers(required=True)
@@ -66,12 +97,12 @@ def _build_parser() -> argparse.ArgumentParser:
         command.set_defaults(handler=handler)
         return command
 
-    def add_method(command: argparse.ArgumentParser) -> None:
+    def add_method(command: argparse.ArgumentParser, default: str = "keyword") -> None:
         command.add_argument(
             "--method",
             choices=METHODS,
-            default="keyword",
-            help="semantic and hybrid need the [semantic] packages (default: keyword)",
+            default=default,
+            help=f"semantic and hybrid need the [semantic] packages (default: {default})",
         )
 
     ingest = add("ingest", _ingest, "write all chunks and metadata to a JSONL file")
@@ -84,10 +115,17 @@ def _build_parser() -> argparse.ArgumentParser:
 
     evaluation = add("evaluate", _evaluate, "measure retrieval on the question set")
     add_method(evaluation)
-    evaluation.add_argument(
-        "--questions", type=Path, default=Path("data/evaluation/questions.jsonl")
-    )
+    evaluation.add_argument("--questions", type=Path, default=QUESTIONS)
     evaluation.add_argument("--output", type=Path, help="default: one file per method in reports/")
+
+    ask = add("ask", _ask, "write an answer and show the policy sentences behind it")
+    add_method(ask, default="semantic")
+    ask.add_argument("question")
+
+    answers = add("evaluate-answers", _evaluate_answers, "measure written answers")
+    add_method(answers, default="semantic")
+    answers.add_argument("--questions", type=Path, default=QUESTIONS)
+    answers.add_argument("--output", type=Path, default=Path("reports/answers.json"))
     return parser
 
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PRISM policy search</title>
+<title>PRISM policy answers</title>
 <link rel="icon" href="data:,">
 <style>
   :root {
@@ -16,6 +16,7 @@
     --accent: light-dark(#1b6b45, #6fcf9b);
     --on-accent: light-dark(#ffffff, #10211a);
     --mark: light-dark(#ffe9a3, #5c4a12);
+    --caution: light-dark(#b45f06, #e5a04b);
   }
   * { box-sizing: border-box; }
   body {
@@ -59,6 +60,7 @@
   .methods input { flex: none; margin: 0 6px 0 0; accent-color: var(--accent); }
   .methods .pick { display: block; margin-top: 4px; font-size: 15px; }
   #scores { margin-top: 40px; }
+  #scores .next { margin-top: 32px; }
   table { width: 100%; margin: 12px 0; border-collapse: collapse; }
   th, td { padding: 10px 12px 10px 0; text-align: left; border-bottom: 1px solid var(--line); }
   thead th { font-size: 15px; font-weight: 600; vertical-align: bottom; }
@@ -67,6 +69,16 @@
     margin-bottom: 14px; padding: 18px 20px; background: var(--panel);
     border: 1px solid var(--line); border-radius: 10px;
   }
+  #answer {
+    margin-top: 24px; padding: 20px 22px; background: var(--panel);
+    border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 10px;
+  }
+  #answer.caution { border-left-color: var(--caution); }
+  #answer .reply { font-size: 19px; white-space: pre-line; }
+  #answer h3 { margin: 18px 0 6px; font-size: 15px; }
+  #answer ul { margin: 0; padding: 0; list-style: none; }
+  #answer li + li { margin-top: 12px; }
+  #answer .note { margin-top: 16px; }
   #start-help { padding: 20px; background: var(--mark); border-radius: 10px; }
   #start-help ol { margin: 8px 0 0; padding-left: 24px; }
   [hidden] { display: none !important; }
@@ -83,9 +95,9 @@
 </head>
 <body>
 <main>
-  <h1>PRISM policy search</h1>
-  <p class="intro">Type a question and compare three ways of finding the right policy
-    section. PRISM finds sections. It does not write answers yet.</p>
+  <h1>PRISM policy answers</h1>
+  <p class="intro">Ask a question. PRISM writes a short answer from the company policies
+    and shows the sentence it came from.</p>
 
   <section id="start-help" hidden>
     <h2>Search can't work from this file</h2>
@@ -101,17 +113,20 @@
   <form id="form">
     <input id="question" type="text" maxlength="500" required autofocus autocomplete="off"
       aria-label="Your question" placeholder="What is the hotel limit in metro cities?">
-    <button>Search</button>
+    <button>Ask</button>
   </form>
   <div class="examples" id="examples">
     <span class="quiet">Try:</span>
     <button type="button">What is the nightly hotel limit in metro cities?</button>
     <button type="button">How many days of annual leave do I get?</button>
     <button type="button">Can I claim a beer with dinner?</button>
+    <button type="button">Can I use public Wi-Fi if the VPN is on?</button>
   </div>
 
+  <section id="answer" aria-live="polite" hidden></section>
+
   <fieldset id="methods">
-    <legend>Search by</legend>
+    <legend>Sections PRISM found. Compare three ways to search:</legend>
     <div class="methods">
       <label><input type="radio" name="method" value="keyword">Same words
         <span class="pick quiet"></span></label>
@@ -126,7 +141,11 @@
   <section id="results" aria-label="Matching sections"></section>
 
   <section id="scores" hidden>
-    <h2>Which way works best?</h2>
+    <h2>How good are the written answers?</h2>
+    <ul id="answer-scores"></ul>
+    <p class="quiet">This checks that PRISM did the right thing and showed a source. A person still
+      needs to read the wording.</p>
+    <h2 class="next">Which search works best?</h2>
     <p>Each one was tested on the same practice questions, where we already know the right section.</p>
     <table>
       <thead><tr><th scope="col">Search by</th><th scope="col">Right section came first</th>
@@ -148,6 +167,7 @@ const form = document.getElementById("form");
 const question = document.getElementById("question");
 const statusLine = document.getElementById("status");
 const results = document.getElementById("results");
+const answerBox = document.getElementById("answer");
 const NAMES = { keyword: "Same words", semantic: "Meaning", hybrid: "Both together" };
 const EXPLAIN = {
   keyword: "These sections share the most words with your question. Shared words are highlighted.",
@@ -207,11 +227,58 @@ function show() {
     : "No section shares a word with this question. Try searching by meaning.";
 }
 
+const OUTCOMES = {
+  answered: "Answer",
+  conflict: "Two policies disagree",
+  not_found: "The policies don't answer this",
+  unverified: "PRISM isn't sure, so it won't guess",
+};
+
+function fillAnswer(heading, caution, ...children) {
+  answerBox.className = caution ? "caution" : "";
+  answerBox.replaceChildren(element("h2", "", heading), ...children);
+  answerBox.hidden = false;
+}
+
+function showAnswer(a) {
+  const parts = [];
+  if (a.outcome === "not_found") {
+    parts.push(element("p", "", "PRISM read the closest sections below and did not find an answer in them."));
+  } else if (a.outcome === "unverified") {
+    parts.push(element("p", "", `${a.problem} Read the closest sections below instead.`));
+  } else {
+    parts.push(element("p", "reply", a.text),
+      element("h3", "", "Where this comes from"),
+      element("ul", "", ...a.sources.map(s => element("li", "",
+        element("p", "", `“${s.quote}”`),
+        element("p", "quiet", `${s.policy}, section ${s.section}: ${s.heading}`)))));
+    if (a.outcome === "conflict") {
+      parts.push(element("p", "note", "Ask the policy owners which rule to follow."));
+    }
+  }
+  parts.push(element("p", "quiet note",
+    "Written by a small AI model on this computer. It can make mistakes, so check the policy before you rely on it."));
+  fillAnswer(OUTCOMES[a.outcome], a.outcome !== "answered", ...parts);
+}
+
+async function ask(request, text) {
+  fillAnswer("Writing an answer…", false,
+    element("p", "quiet", "PRISM is reading the sections it found. This can take a little while."));
+  try {
+    const content = await getJson("/api/answer?q=" + encodeURIComponent(text));
+    if (request === latest) showAnswer(content);
+  } catch (error) {
+    if (request === latest) fillAnswer("PRISM can't write an answer right now", true, element("p", "", error.message));
+  }
+}
+
 async function search() {
   const request = ++latest;
+  const text = question.value;
   try {
-    const content = await getJson("/api/search?q=" + encodeURIComponent(question.value));
+    const content = await getJson("/api/search?q=" + encodeURIComponent(text));
     if (request !== latest) return;
+    ask(request, text);
     found = content.results;
     for (const radio of radios) radio.disabled = !(radio.value in found);
     if (radios.find(radio => radio.checked).disabled) radios[0].checked = true;
@@ -219,13 +286,23 @@ async function search() {
   } catch (error) {
     if (request !== latest) return;
     found = null;
+    answerBox.hidden = true;
     show();
     results.replaceChildren();
     statusLine.textContent = error.message;
   }
 }
 
-function showScores(scores) {
+const TASKS = {
+  answerable: "Answered questions the policies cover",
+  conflicting: "Pointed out that two policies disagree",
+  unsupported: "Said so when no policy has the answer",
+};
+
+function showScores(scores, answers) {
+  document.getElementById("answer-scores").replaceChildren(
+    ...Object.entries(answers ?? {}).map(([kind, a]) =>
+      element("li", "", `${TASKS[kind]}: ${a.outcome_correct} of ${a.questions}`)));
   const rows = Object.entries(scores).map(([method, s]) => {
     const name = element("th", "", NAMES[method]);
     name.scope = "row";
@@ -253,7 +330,7 @@ if (!location.protocol.startsWith("http")) {
     document.getElementById("policies").textContent =
       `Searching ${policies.length} policies: ${policies.join(", ")}.`;
   }).catch(error => { statusLine.textContent = error.message; });
-  getJson("/api/scores").then(({ scores }) => showScores(scores)).catch(() => {});
+  getJson("/api/scores").then(({ scores, answers }) => showScores(scores, answers)).catch(() => {});
 }
 </script>
 </body>

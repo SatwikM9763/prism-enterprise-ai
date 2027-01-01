@@ -4,7 +4,7 @@ Multimodal enterprise document intelligence and verified RAG.
 
 PRISM answers questions about company policies using only what the policies say. The goal is a system that cites the exact section behind each answer, says so when the documents do not cover a question, and raises a flag when two documents disagree.
 
-**Status: retrieval.** Today PRISM loads policies, extracts metadata, and finds relevant sections by keyword, by meaning, or both. It does not write answers yet.
+**Status: cited answers.** PRISM finds the relevant policy sections, writes a short answer with a model that runs on your own computer, and shows the sentence behind it. It points out when two policies disagree and says so when it finds no answer. It still makes mistakes, which are [measured below](#written-answer-results).
 
 ## Architecture
 
@@ -18,19 +18,20 @@ flowchart TD
     keyword --> hybrid["Hybrid retrieval"]
     vectors --> hybrid
     extract --> hybrid
-    hybrid --> rank["Rank supporting evidence"]
-    rank --> llm["LLM reasoning"]
-    llm --> verified{"Evidence verified?"}
-    verified -->|Yes| answer["Cited answer and decision"]
-    verified -->|No| review["Escalate for human review"]
+    vectors --> read["Read each policy (Qwen3 4B)"]
+    read --> compare["Compare rules between policies"]
+    compare --> verified{"Evidence verified?"}
+    verified -->|Yes| answer["Cited answer or reported conflict"]
+    verified -->|No| withheld["Answer withheld"]
+    withheld --> review["Escalate for human review"]
 
     classDef built fill:#1b7f4d,stroke:#0f5132,color:#ffffff
     classDef planned fill:#57606a,stroke:#32383f,color:#ffffff
-    class docs,parse,chunk,keyword,vectors,question,hybrid built
-    class extract,rank,llm,verified,answer,review planned
+    class docs,parse,chunk,keyword,vectors,question,hybrid,read,compare,verified,answer,withheld built
+    class extract,review planned
 ```
 
-Green is built and tested. Grey is planned. Questions currently go straight to retrieval. [docs/architecture.md](docs/architecture.md) explains the design and the concepts behind it.
+Green is built and tested. Grey is planned. Questions currently go straight to retrieval, and answers use search by meaning. [docs/architecture.md](docs/architecture.md) explains the design and the concepts behind it.
 
 ## Quick start
 
@@ -55,7 +56,14 @@ pip install -e ".[dev,semantic]"
 prism search --method semantic "Can I claim a beer with dinner?"
 ```
 
-To compare the methods in a browser, see [web/README.md](web/README.md).
+To get written answers, install [Ollama](https://ollama.com), then download the model once (2.5 GB):
+
+```bash
+ollama pull qwen3:4b
+prism ask "Can I use public Wi-Fi if the VPN is on?"
+```
+
+To do the same in a browser, see [web/README.md](web/README.md).
 
 Other commands:
 
@@ -63,6 +71,7 @@ Other commands:
 |---|---|
 | `prism ingest` | Writes every chunk and its metadata to `artifacts/chunks.jsonl` |
 | `prism evaluate --method hybrid` | Measures one method (`keyword`, `semantic` or `hybrid`) and writes its file in `reports/` |
+| `prism evaluate-answers` | Writes an answer to all 40 questions and saves them in `reports/answers.json` |
 | `pytest` | Runs the tests |
 | `ruff check .` | Checks code style |
 
@@ -88,25 +97,45 @@ What they show:
 
 - **Semantic search is the best single method here.** It ranks the right section first for "beer", "chatbot" and "doctor's note", which keyword search missed because the policies say "alcohol", "AI tool" and "medical certificate".
 - **Hybrid did not beat semantic search.** It gives both rankings equal weight, so a wrong keyword ranking pulls the right section down. "Beer" still fails. Its one advantage is a single conflicting question, where semantic search placed the second policy fourth. The hybrid settings were fixed before the first run and were not tuned on these questions.
-- **Scores still cannot reveal an unsupported question.** "How many days of paid sick leave do contractors receive?" gets a similarity of 0.75, higher than most answerable questions, although no policy answers it. PRISM needs a separate step that checks the evidence.
+- **Scores still cannot reveal an unsupported question.** "How many days of paid sick leave do contractors receive?" gets a similarity of 0.75, higher than most answerable questions, although no policy answers it. This is why the answering step reads the evidence instead of trusting the score.
 
 Read these numbers with care. The corpus has 47 chunks, one author wrote both the policies and the questions, and one question is worth about 4 percentage points. The results are useful for comparing methods on this dataset, not for predicting performance on real documents.
+
+## Written answer results
+
+These figures come from one run of `prism evaluate-answers` on the 40 questions, with Qwen3 4B on a 16 GB MacBook Air M4. The middle (median) time was 9.8 seconds per question.
+
+| Questions | Right behaviour | What went wrong |
+|---|---|---|
+| 24 answerable | 23 answered | Q24 was withheld, because the draft contained a number its sources did not |
+| 8 conflicting | 7 reported both rules | Q25 was withheld, because the model garbled ₹500 |
+| 8 unsupported | 6 said no answer was found | Q33 and Q37 were answered wrongly |
+
+"Right behaviour" is checked by code. It does not judge the wording, so the AI assistant that built this step also read each answer beside its reference answer. No independent person has reviewed them. That reading found:
+
+- **Two wrong answers were shown with sources.** Q33 says the company does not offer pet insurance, when the policies never mention it. Q37 gives London the limit for "other Indian cities". The checks confirm that a quote and its numbers are real, but not that the reasoning is right.
+- **One answer is incomplete.** Q23 mentions the signed agreement but leaves out encryption.
+- Some answers leave out a condition, such as the purchase order number in Q18.
+
+The prompts were written using 14 separate practice questions about three other made-up policies, in [data/development/](data/development/), and were not changed after the 40-question run. The choice to answer from search by meaning did come from the retrieval results above, on the same 40 questions. On the practice set PRISM chose the right behaviour 14 out of 14 times, but one of those answers was wrong: it told someone who passed their test last year that they could take a pool car.
 
 ## Project structure
 
 ```text
 data/policies/       Six fictional policies
 data/evaluation/     40 questions with the expected evidence
+data/development/    Separate practice policies and questions for writing prompts
 docs/                Architecture and design decisions
 reports/             Measured results
 src/prism/
   models.py          Shared data types
   ingestion/         Loading, metadata validation, chunking
   retrieval/         Retriever contract, BM25, semantic and hybrid retrieval
+  answering/         Local model, answer writing and evidence checks
   evaluation/        Question loading and metrics
   cli.py             The prism command
 tests/               Automated tests
-web/                 Local page for comparing the search methods
+web/                 Local page for asking questions and comparing search methods
 ```
 
 ## Data
@@ -115,6 +144,7 @@ Kaveri Ridge Technologies and its policies are invented for this project. [data/
 
 ## Roadmap
 
-1. Add PDF and image input, starting with receipts.
-2. Generate cited answers with a local Hugging Face model.
-3. Verify each answer against its evidence, and send unsupported or conflicting cases to a person.
+1. Fine-tune the MiniLM search model on new practice questions, then compare before and after.
+2. Add PDF and image input, starting with receipts.
+3. Check the reasoning in an answer, not only its quotes and numbers.
+4. Send unsupported, conflicting and withheld cases to a person.

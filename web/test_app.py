@@ -9,6 +9,8 @@ import numpy as np
 import pytest
 from app import ROOT, PolicySearch, make_handler
 
+from prism.answering import ModelUnavailable
+
 
 class FakeEmbedder:
     """Knows one thing, that beer is alcohol, so the tests run without the real model."""
@@ -20,9 +22,27 @@ class FakeEmbedder:
         return np.array([[float(hit), 0.01] for hit in found])
 
 
+class FakeModel:
+    """Always cites the alcohol rule, unless the question says the model is off."""
+
+    name = "fake"
+
+    def complete(self, system, prompt, schema):
+        if "offline" in prompt:
+            raise ModelUnavailable("Ollama is not running. Open the Ollama app.")
+        lines = [line for line in prompt.splitlines() if line.startswith("[")]
+        numbers = [n for n, line in enumerate(lines, 1) if "Alcohol is not" in line]
+        return {
+            "sentences": numbers,
+            "answers_question": bool(numbers),
+            "answer": "No, alcohol is not paid.",
+        }
+
+
 @pytest.fixture(scope="module")
 def address():
-    handler = make_handler(PolicySearch(ROOT / "data" / "policies", FakeEmbedder()))
+    policies = ROOT / "data" / "policies"
+    handler = make_handler(PolicySearch(policies, FakeEmbedder(), FakeModel()))
     server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{server.server_port}"
@@ -35,9 +55,25 @@ def search(address, question, method="keyword"):
         return json.load(response)["results"][method]
 
 
-def test_page_says_it_does_not_write_answers(address):
-    with urlopen(address) as response:
-        assert "It does not write answers yet" in response.read().decode("utf-8")
+def test_answer_names_its_policy_section(address):
+    with urlopen(f"{address}/api/answer?q={quote('Can I claim a beer?')}") as response:
+        answer = json.load(response)
+    assert (answer["outcome"], answer["text"]) == ("answered", "No, alcohol is not paid.")
+    assert answer["sources"] == [
+        {
+            "policy": "Travel and Expense Policy",
+            "section": "4",
+            "heading": "Meals and daily allowance",
+            "quote": "Alcohol is not reimbursable.",
+        }
+    ]
+
+
+def test_page_is_told_how_to_fix_a_missing_model(address):
+    with pytest.raises(HTTPError) as error:
+        urlopen(f"{address}/api/answer?q=offline")
+    assert error.value.code == 503
+    assert "Open the Ollama app" in json.load(error.value)["error"]
 
 
 def test_search_returns_the_hotel_section_with_matches_marked(address):
@@ -80,4 +116,10 @@ def test_scores_come_from_the_saved_reports(address):
     report = json.loads((ROOT / "reports" / "semantic.json").read_text(encoding="utf-8"))
     rows = [q for q in report["questions"] if q["category"] == "answerable"]
     assert scores["semantic"]["first"] == sum(1 in q["evidence_ranks"] for q in rows)
+    with urlopen(f"{address}/api/scores") as response:
+        answers = json.load(response)["answers"]
+    saved = json.loads((ROOT / "reports" / "answers.json").read_text(encoding="utf-8"))
+    for category, score in answers.items():
+        rows = [q for q in saved["questions"] if q["category"] == category]
+        assert score["outcome_correct"] == sum(q["outcome_correct"] for q in rows)
     assert set(scores) == {"keyword", "semantic", "hybrid"}

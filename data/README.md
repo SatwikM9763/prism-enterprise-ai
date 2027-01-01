@@ -27,6 +27,10 @@ Each question has a `reference_answer` and a list of `evidence`. Evidence is quo
 
 Some answerable questions use everyday words that the policies do not, such as "vacation" for "annual leave". Three need two passages. Two of the unsupported questions are close to real policy text: one asks for a hotel limit in London, and one asks about sick leave for contractors.
 
+## Practice questions
+
+`development/` holds three other invented policies and 14 questions about them. Prompts are written and adjusted using these only, so the 40 evaluation questions stay a fair test.
+
 ## Deliberate contradictions
 
 | Question | Topic | One policy says | Another says |

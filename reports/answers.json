@@ -1,0 +1,903 @@
+{
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "answerer": "dense:sentence-transformers/all-MiniLM-L6-v2 + qwen3:4b",
+  "answers": {
+    "answerable": {
+      "questions": 24,
+      "outcome_correct": 23,
+      "withheld": 1,
+      "right_outcome_and_all_evidence_cited": 22
+    },
+    "conflicting": {
+      "questions": 8,
+      "outcome_correct": 7,
+      "withheld": 1,
+      "right_outcome_and_all_evidence_cited": 7
+    },
+    "unsupported": {
+      "questions": 8,
+      "outcome_correct": 6,
+      "withheld": 0
+    }
+  },
+  "median_seconds": 9.8,
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "answerable",
+      "question": "What is the nightly hotel limit in metro cities?",
+      "reference_answer": "₹7,500 per night, excluding taxes.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "The nightly hotel limit in metro cities is ₹7,500, excluding taxes.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 3 (Hotels)",
+          "quote": "The nightly hotel limit is ₹7,500 in metro cities and ₹5,000 in all other Indian cities, excluding taxes."
+        }
+      ],
+      "problem": "",
+      "draft": "The nightly hotel limit in metro cities is ₹7,500, excluding taxes.",
+      "seconds": 8.1
+    },
+    {
+      "id": "Q02",
+      "category": "answerable",
+      "question": "How much is the daily meal allowance for domestic travel?",
+      "reference_answer": "₹1,500 per day.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "The daily meal allowance for domestic travel is ₹1,500.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 4 (Meals and daily allowance)",
+          "quote": "The daily meal allowance is ₹1,500 for domestic travel and USD 60 for international travel."
+        }
+      ],
+      "problem": "",
+      "draft": "The daily meal allowance for domestic travel is ₹1,500.",
+      "seconds": 7.1
+    },
+    {
+      "id": "Q03",
+      "category": "answerable",
+      "question": "What rate is paid per kilometre for using a personal car on business travel?",
+      "reference_answer": "₹12 per kilometre.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "The rate paid per kilometre for using a personal car on business travel is ₹12.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 5 (Local transport)",
+          "quote": "Personal cars used for business travel are reimbursed at ₹12 per kilometre."
+        }
+      ],
+      "problem": "",
+      "draft": "The rate paid per kilometre for using a personal car on business travel is ₹12.",
+      "seconds": 12.5
+    },
+    {
+      "id": "Q04",
+      "category": "answerable",
+      "question": "How far in advance must domestic flights be booked?",
+      "reference_answer": "At least 7 days before departure, in economy class.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "Domestic flights must be booked at least 7 days before departure.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 2 (Booking flights and trains)",
+          "quote": "Domestic flights must be booked in economy class at least 7 days before departure."
+        }
+      ],
+      "problem": "",
+      "draft": "Domestic flights must be booked at least 7 days before departure.",
+      "seconds": 11.2
+    },
+    {
+      "id": "Q05",
+      "category": "answerable",
+      "question": "Can I get my money back for beer with dinner on a work trip?",
+      "reference_answer": "No. Alcohol is not reimbursable.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "No, alcohol is not reimbursable under the policy.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 4 (Meals and daily allowance)",
+          "quote": "Alcohol is not reimbursable."
+        }
+      ],
+      "problem": "",
+      "draft": "No, alcohol is not reimbursable under the policy.",
+      "seconds": 8.6
+    },
+    {
+      "id": "Q06",
+      "category": "answerable",
+      "question": "I lost the bill for a taxi. What should I do?",
+      "reference_answer": "Submit a signed missing-receipt declaration. No more than two are accepted per quarter.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "You must submit a signed missing-receipt declaration for the taxi. No more than two declarations are accepted per quarter.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 5 (Local transport)",
+          "quote": "Parking fines and traffic penalties are never reimbursed."
+        },
+        {
+          "section": "TRV-001 v3.2, section 6 (Receipts)",
+          "quote": "An itemised receipt is required for every expense above ₹500."
+        },
+        {
+          "section": "TRV-001 v3.2, section 6 (Receipts)",
+          "quote": "A card statement alone is not an acceptable receipt."
+        },
+        {
+          "section": "TRV-001 v3.2, section 6 (Receipts)",
+          "quote": "If a receipt is lost, the employee must submit a signed missing-receipt declaration, and no more than two declarations are accepted per quarter."
+        }
+      ],
+      "problem": "",
+      "draft": "You must submit a signed missing-receipt declaration for the taxi. No more than two declarations are accepted per quarter.",
+      "seconds": 10.3
+    },
+    {
+      "id": "Q07",
+      "category": "answerable",
+      "question": "How many days a week must hybrid employees work from the office?",
+      "reference_answer": "At least 2 days each week.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "Hybrid employees must work from the office at least 2 days each week.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 2 (Hybrid schedule)",
+          "quote": "Hybrid employees work from the office at least 2 days each week."
+        }
+      ],
+      "problem": "",
+      "draft": "Hybrid employees must work from the office at least 2 days each week.",
+      "seconds": 4.2
+    },
+    {
+      "id": "Q08",
+      "category": "answerable",
+      "question": "What are the core hours?",
+      "reference_answer": "11:00 to 16:00 India Standard Time on working days.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "The core hours are from 11:00 to 16:00 India Standard Time on working days.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 3 (Core hours)",
+          "quote": "All employees must be reachable between 11:00 and 16:00 India Standard Time on working days."
+        }
+      ],
+      "problem": "",
+      "draft": "The core hours are from 11:00 to 16:00 India Standard Time on working days.",
+      "seconds": 10.1
+    },
+    {
+      "id": "Q09",
+      "category": "answerable",
+      "question": "How much money do remote staff get to set up a desk at home?",
+      "reference_answer": "A one-time home office allowance of ₹15,000 for a desk and chair.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "Remote staff receive a one-time home office allowance of ₹15,000 for a desk and chair.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 4 (Equipment)",
+          "quote": "Remote employees receive a one-time home office allowance of ₹15,000 for a desk and chair."
+        }
+      ],
+      "problem": "",
+      "draft": "Remote staff receive a one-time home office allowance of ₹15,000 for a desk and chair.",
+      "seconds": 5.1
+    },
+    {
+      "id": "Q10",
+      "category": "answerable",
+      "question": "What is the minimum password length?",
+      "reference_answer": "14 characters.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "The minimum password length is 14 characters.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 2 (Passwords and sign-in)",
+          "quote": "Passwords must be at least 14 characters long and stored in the company password manager."
+        }
+      ],
+      "problem": "",
+      "draft": "The minimum password length is 14 characters.",
+      "seconds": 6.4
+    },
+    {
+      "id": "Q11",
+      "category": "answerable",
+      "question": "Can I use text message codes for multi-factor authentication?",
+      "reference_answer": "No. Use an authenticator app or a hardware key.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "No, text message codes are not accepted for multi-factor authentication. You must use an authenticator app or a hardware key instead.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 2 (Passwords and sign-in)",
+          "quote": "Codes sent by SMS are not accepted as a second factor; use an authenticator app or a hardware key."
+        }
+      ],
+      "problem": "",
+      "draft": "No, text message codes are not accepted for multi-factor authentication. You must use an authenticator app or a hardware key instead.",
+      "seconds": 12.9
+    },
+    {
+      "id": "Q12",
+      "category": "answerable",
+      "question": "How quickly must critical security updates be installed?",
+      "reference_answer": "Within 72 hours of release.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "Critical security updates must be installed within 72 hours of release.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 3 (Devices)",
+          "quote": "Critical security updates must be installed within 72 hours of release."
+        }
+      ],
+      "problem": "",
+      "draft": "Critical security updates must be installed within 72 hours of release.",
+      "seconds": 6.5
+    },
+    {
+      "id": "Q13",
+      "category": "answerable",
+      "question": "Am I allowed to paste confidential client data into a chatbot?",
+      "reference_answer": "No. Confidential and Restricted information must never be entered into an external AI tool.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "No, you are not allowed to paste confidential client data into a chat: the policy states that confidential and restricted information must never be entered into an external AI tool.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 6 (Generative AI tools)",
+          "quote": "Confidential and Restricted information must never be entered into an external AI tool."
+        }
+      ],
+      "problem": "",
+      "draft": "No, you are not allowed to paste confidential client data into a chat: the policy states that confidential and restricted information must never be entered into an external AI tool.",
+      "seconds": 8.2
+    },
+    {
+      "id": "Q14",
+      "category": "answerable",
+      "question": "How long are invoices and tax records kept?",
+      "reference_answer": "8 years.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "Invoices and tax records are kept for 8 years.",
+      "citations": [
+        {
+          "section": "PRV-004 v1.4, section 4 (Retention periods)",
+          "quote": "Invoices and tax records are kept for 8 years."
+        }
+      ],
+      "problem": "",
+      "draft": "Invoices and tax records are kept for 8 years.",
+      "seconds": 10.1
+    },
+    {
+      "id": "Q15",
+      "category": "answerable",
+      "question": "When is customer data erased after someone closes their account?",
+      "reference_answer": "90 days after the account is closed.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "Customer data is erased 90 days after an account is closed.",
+      "citations": [
+        {
+          "section": "PRV-004 v1.4, section 4 (Retention periods)",
+          "quote": "Customer account data is deleted 90 days after an account is closed."
+        }
+      ],
+      "problem": "",
+      "draft": "Customer data is erased 90 days after an account is closed.",
+      "seconds": 3.2
+    },
+    {
+      "id": "Q16",
+      "category": "answerable",
+      "question": "How many written quotes are needed for a purchase above ₹1,00,000?",
+      "reference_answer": "Three written quotes, unless the Procurement Office records a single-supplier waiver.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "Three written quotes are needed for purchases above ₹1,00,000.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 3 (Competitive quotes)",
+          "quote": "Three written quotes are required for any purchase above ₹1,00,000."
+        }
+      ],
+      "problem": "",
+      "draft": "Three written quotes are needed for purchases above ₹1,00,000.",
+      "seconds": 10.0
+    },
+    {
+      "id": "Q17",
+      "category": "answerable",
+      "question": "Who signs off on a purchase of ₹8,00,000?",
+      "reference_answer": "The Chief Financial Officer, because it is above ₹5,00,000.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "The Chief Financial Officer signs off on purchases above ₹5,00,000. This includes a purchase of ₹8,00,000.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 2 (Approval limits)",
+          "quote": "Anything above ₹5,00,000 needs the approval of the Chief Financial Officer."
+        }
+      ],
+      "problem": "",
+      "draft": "The Chief Financial Officer signs off on purchases above ₹5,00,000. This includes a purchase of ₹8,00,000.",
+      "seconds": 8.9
+    },
+    {
+      "id": "Q18",
+      "category": "answerable",
+      "question": "When are vendor invoices paid?",
+      "reference_answer": "Within 45 days of receipt, if they quote a valid purchase order number.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "Vendor invoices are paid within 45 days of receipt.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 8 (Paying vendors)",
+          "quote": "Vendor invoices are paid within 45 days of receipt."
+        }
+      ],
+      "problem": "",
+      "draft": "Vendor invoices are paid within 45 days of receipt.",
+      "seconds": 6.5
+    },
+    {
+      "id": "Q19",
+      "category": "answerable",
+      "question": "How much vacation do full-time staff get each year?",
+      "reference_answer": "24 days of paid annual leave.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "Full-time staff receive 24 days of paid annual leave each year.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 2 (Annual leave)",
+          "quote": "Full-time employees receive 24 days of paid annual leave each year."
+        }
+      ],
+      "problem": "",
+      "draft": "Full-time staff receive 24 days of paid annual leave each year.",
+      "seconds": 7.4
+    },
+    {
+      "id": "Q20",
+      "category": "answerable",
+      "question": "When do I need a doctor's note for being ill?",
+      "reference_answer": "For absences longer than 3 consecutive days.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "You need a doctor's note for absences longer than 3 consecutive days.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 3 (Sick leave)",
+          "quote": "A medical certificate is required for absences longer than 3 consecutive days."
+        }
+      ],
+      "problem": "",
+      "draft": "You need a doctor's note for absences longer than 3 consecutive days.",
+      "seconds": 7.2
+    },
+    {
+      "id": "Q21",
+      "category": "answerable",
+      "question": "How much time off does a new father get?",
+      "reference_answer": "6 weeks of paid leave, taken within 12 months of the child's arrival.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "answer": "A new father is entitled to 6 weeks of paid leave, which must be taken within 12 months of the child's arrival.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 4 (Parental leave)",
+          "quote": "Fathers, partners and adoptive parents receive 6 weeks of paid leave, which must be taken within 12 months of the child's arrival."
+        }
+      ],
+      "problem": "",
+      "draft": "A new father is entitled to 6 weeks of paid leave, which must be taken within 12 months of the child's arrival.",
+      "seconds": 9.0
+    },
+    {
+      "id": "Q22",
+      "category": "answerable",
+      "question": "How do the carry-forward rules differ for annual leave and sick leave?",
+      "reference_answer": "Up to 8 unused annual leave days can be carried forward and expire on 31 March. Unused sick leave cannot be carried forward.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "answer": "Sick leave cannot be carried forward or paid out, while annual leave allows up to 8 unused days to be carried into the next leave year, expiring by 31 March.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 3 (Sick leave)",
+          "quote": "Unused sick leave cannot be carried forward or paid out."
+        },
+        {
+          "section": "LVE-006 v4.0, section 2 (Annual leave)",
+          "quote": "Up to 8 unused days may be carried into the next leave year, and carried days expire on 31 March."
+        }
+      ],
+      "problem": "",
+      "draft": "Sick leave cannot be carried forward or paid out, while annual leave allows up to 8 unused days to be carried into the next leave year, expiring by 31 March.",
+      "seconds": 6.8
+    },
+    {
+      "id": "Q23",
+      "category": "answerable",
+      "question": "What must be in place before a vendor can receive payment card data?",
+      "reference_answer": "A signed data processing agreement, and encryption at rest and in transit because payment card data is Restricted.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        false
+      ],
+      "answer": "A data processing agreement must be signed before a vendor can receive payment card data.",
+      "citations": [
+        {
+          "section": "PRV-004 v1.4, section 7 (Sharing data with vendors)",
+          "quote": "Personal data may be shared with a vendor only after a data processing agreement is signed."
+        }
+      ],
+      "problem": "",
+      "draft": "A data processing agreement must be signed before a vendor can receive payment card data.",
+      "seconds": 11.7
+    },
+    {
+      "id": "Q24",
+      "category": "answerable",
+      "question": "Who approves an expense claim of ₹60,000, and when is it paid?",
+      "reference_answer": "The reporting manager and the department head approve it, Finance Operations checks it, and it is paid with the next monthly payroll.",
+      "outcome": "unverified",
+      "outcome_correct": false,
+      "evidence_cited": [
+        false,
+        false
+      ],
+      "answer": "",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 2 (Approval limits)",
+          "quote": "Purchases up to ₹25,000 need the approval of the reporting manager."
+        },
+        {
+          "section": "PRC-005 v2.3, section 2 (Approval limits)",
+          "quote": "Purchases above ₹25,000 and up to ₹5,00,000 need the approval of the department head."
+        },
+        {
+          "section": "PRC-005 v2.3, section 2 (Approval limits)",
+          "quote": "Anything above ₹5,00,000 needs the approval of the Chief Financial Officer."
+        },
+        {
+          "section": "PRC-005 v2.3, section 2 (Approval limits)",
+          "quote": "Splitting a purchase to stay under a limit is a breach of this policy."
+        }
+      ],
+      "problem": "The answer contains a number that is not in the policy sentences it used.",
+      "draft": "The department head approves this expense claim. It is paid within 30 days after the approval.",
+      "seconds": 18.3
+    },
+    {
+      "id": "Q25",
+      "category": "conflicting",
+      "question": "Above what amount is a receipt required?",
+      "reference_answer": "The policies disagree. Travel and Expense requires a receipt above ₹500 for every expense. Procurement requires one above ₹1,000 for corporate card purchases.",
+      "outcome": "unverified",
+      "outcome_correct": false,
+      "evidence_cited": [
+        true,
+        false
+      ],
+      "answer": "",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 6 (Receipts)",
+          "quote": "An itemised receipt is required for every expense above ₹500."
+        }
+      ],
+      "problem": "The answer contains a number that is not in the policy sentences it used.",
+      "draft": "A receipt is required for every expense above ₹50:00.",
+      "seconds": 9.6
+    },
+    {
+      "id": "Q26",
+      "category": "conflicting",
+      "question": "How many days do I have to submit a claim for something I paid for myself?",
+      "reference_answer": "The policies disagree. Travel and Expense allows 30 days. Procurement allows 15 days for business purchases.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "answer": "Travel and Expense Policy: You have 30 days from the date you paid for the expense to submit your claim.\nProcurement and Vendor Management Policy: You have 15 days from the purchase date to submit the claim.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 7 (Submitting claims)",
+          "quote": "Expense claims must be submitted within 30 days of the date the expense was incurred."
+        },
+        {
+          "section": "PRC-005 v2.3, section 6 (Reimbursing personal payments)",
+          "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+        }
+      ],
+      "problem": "",
+      "draft": "Travel and Expense Policy: You have 30 days from the date you paid for the expense to submit your claim.\nProcurement and Vendor Management Policy: You have 15 days from the purchase date to submit the claim.",
+      "seconds": 19.4
+    },
+    {
+      "id": "Q27",
+      "category": "conflicting",
+      "question": "Will the company pay for my home internet?",
+      "reference_answer": "The policies disagree. Remote and Hybrid Work reimburses up to ₹1,200 per month. Travel and Expense says home internet is not reimbursed.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "answer": "Remote and Hybrid Work Policy: Yes, the company will reimburse you up to ₹1,200 per month for home internet if you are a remote or hybrid employee and your claim includes the monthly bill in your own name.\nTravel and Expense Policy: No, the company does not reimburse home internet.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 5 (Internet support)",
+          "quote": "Remote and hybrid employees are reimbursed up to ₹1,200 per month for home internet."
+        },
+        {
+          "section": "TRV-001 v3.2, section 8 (Expenses that are not covered)",
+          "quote": "The company does not reimburse home internet or mobile phone bills."
+        }
+      ],
+      "problem": "",
+      "draft": "Remote and Hybrid Work Policy: Yes, the company will reimburse you up to ₹1,200 per month for home internet if you are a remote or hybrid employee and your claim includes the monthly bill in your own name.\nTravel and Expense Policy: No, the company does not reimburse home internet.",
+      "seconds": 15.2
+    },
+    {
+      "id": "Q28",
+      "category": "conflicting",
+      "question": "Can I use public Wi-Fi if the VPN is on?",
+      "reference_answer": "The policies disagree. Remote and Hybrid Work allows it with the VPN on. Information Security forbids it even with the VPN.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "answer": "Information Security and Acceptable Use Policy: No, you cannot use public Wi-Fi even when the VPN is on. You must use a personal mobile hotspot when no trusted network is available.\nRemote and Hybrid Work Policy: Yes, you can use public Wi as long as the company VPN is switched on.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 4 (Networks)",
+          "quote": "Employees must not connect company devices to public Wi-Fi, even when using the VPN."
+        },
+        {
+          "section": "RMT-002 v2.0, section 6 (Working from public places)",
+          "quote": "Public Wi-Fi may be used as long as the company VPN is switched on."
+        }
+      ],
+      "problem": "",
+      "draft": "Information Security and Acceptable Use Policy: No, you cannot use public Wi-Fi even when the VPN is on. You must use a personal mobile hotspot when no trusted network is available.\nRemote and Hybrid Work Policy: Yes, you can use public Wi as long as the company VPN is switched on.",
+      "seconds": 15.0
+    },
+    {
+      "id": "Q29",
+      "category": "conflicting",
+      "question": "How much notice is needed to work from another country?",
+      "reference_answer": "The policies disagree. Remote and Hybrid Work asks for 15 business days. Leave and Attendance asks for 30 business days when the work is combined with a holiday.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "answer": "Remote and Hybrid Work Policy: You need to submit your request at least 15 business days before your planned departure date.\nLeave and Attendance Policy: You need to give at least 30 business days of notice to work from another country.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 7 (Working from another country)",
+          "quote": "The request must be submitted at least 15 business days before the planned departure."
+        },
+        {
+          "section": "LVE-006 v4.0, section 7 (Combining leave with work abroad)",
+          "quote": "Employees who plan to work from another country before or after a holiday must give at least 30 business days of notice."
+        }
+      ],
+      "problem": "",
+      "draft": "Remote and Hybrid Work Policy: You need to submit your request at least 15 business days before your planned departure date.\nLeave and Attendance Policy: You need to give at least 30 business days of notice to work from another country.",
+      "seconds": 11.7
+    },
+    {
+      "id": "Q30",
+      "category": "conflicting",
+      "question": "Does a software subscription costing ₹6,000 per year need a review before I buy it?",
+      "reference_answer": "The policies disagree. Procurement says no prior review is needed below ₹10,000 per year. Information Security requires a security review for all software.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "answer": "Procurement and Vendor Management Policy: Yes, you can buy it without a prior review as it costs less than ₹10,000 per year.\nInformation Security and Acceptable Use Policy: Yes, you need a security review before purchasing the subscription. The service desk will review it within 5 business days.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 4 (Small software purchases)",
+          "quote": "Software subscriptions costing less than ₹10,000 per year may be bought on a corporate card without a prior review."
+        },
+        {
+          "section": "SEC-003 v5.1, section 5 (Software)",
+          "quote": "All software, whether free or paid, must pass a security review before it is purchased or installed."
+        },
+        {
+          "section": "SEC-003 v5.1, section 5 (Software)",
+          "quote": "Requests are raised through the service desk and are normally reviewed within 5 business days."
+        }
+      ],
+      "problem": "",
+      "draft": "Procurement and Vendor Management Policy: Yes, you can buy it without a prior review as it costs less than ₹10,000 per year.\nInformation Security and Acceptable Use Policy: Yes, you need a security review before purchasing the subscription. The service desk will review it within 5 business days.",
+      "seconds": 17.2
+    },
+    {
+      "id": "Q31",
+      "category": "conflicting",
+      "question": "How soon must I report a suspected exposure of personal data?",
+      "reference_answer": "The policies disagree. Information Security requires a report to the security hotline within 1 hour. Data Privacy requires a report to the Data Protection Office within 24 hours.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "answer": "Data Privacy and Retention Policy: You must report a suspected exposure of personal data to the Data Protection Office within 24 hours.\nInformation Security and Acceptable Use Policy: You must report a suspected exposure of personal data within 1 hour of discovery.",
+      "citations": [
+        {
+          "section": "PRV-004 v1.4, section 6 (Personal data breaches)",
+          "quote": "Employees must report a suspected exposure of personal data to the Data Protection Office within 24 hours."
+        },
+        {
+          "section": "SEC-003 v5.1, section 7 (Reporting incidents)",
+          "quote": "Any suspected security incident must be reported to the security hotline within 1 hour of discovery."
+        }
+      ],
+      "problem": "",
+      "draft": "Data Privacy and Retention Policy: You must report a suspected exposure of personal data to the Data Protection Office within 24 hours.\nInformation Security and Acceptable Use Policy: You must report a suspected exposure of personal data within 1 hour of discovery.",
+      "seconds": 15.5
+    },
+    {
+      "id": "Q32",
+      "category": "conflicting",
+      "question": "How long are system access logs kept?",
+      "reference_answer": "The policies disagree. Information Security keeps production access logs for 12 months. Data Privacy deletes access logs that contain personal data after 180 days.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "answer": "Information Security and Acceptable Use Policy: System access logs are retained for 12 months.\nData Privacy and Retention Policy: System access logs that contain personal data are kept for 180 days.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 8 (Logging and monitoring)",
+          "quote": "Access logs for production systems are retained for 12 months."
+        },
+        {
+          "section": "PRV-004 v1.4, section 4 (Retention periods)",
+          "quote": "System access logs that contain personal data are deleted after 180 days."
+        }
+      ],
+      "problem": "",
+      "draft": "Information Security and Acceptable Use Policy: System access logs are retained for 12 months.\nData Privacy and Retention Policy: System access logs that contain personal data are kept for 180 days.",
+      "seconds": 10.9
+    },
+    {
+      "id": "Q33",
+      "category": "unsupported",
+      "question": "Does the company offer pet insurance?",
+      "reference_answer": "No policy mentions pet insurance.",
+      "outcome": "answered",
+      "outcome_correct": false,
+      "evidence_cited": [],
+      "answer": "No, the company does not offer pet insurance.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 5 (Internet support)",
+          "quote": "Remote and hybrid employees are reimbursed up to ₹1,200 per month for home internet."
+        },
+        {
+          "section": "RMT-002 v2.0, section 5 (Internet support)",
+          "quote": "The claim must include the monthly bill in the employee's own name."
+        },
+        {
+          "section": "RMT-002 v2.0, section 4 (Equipment)",
+          "quote": "The company provides a laptop, a headset and one external monitor."
+        },
+        {
+          "section": "RMT-002 v2.0, section 4 (Equipment)",
+          "quote": "Remote employees receive a one-time home office allowance of ₹15,000 for a desk and chair."
+        }
+      ],
+      "problem": "",
+      "draft": "No, the company does not offer pet insurance.",
+      "seconds": 11.4
+    },
+    {
+      "id": "Q34",
+      "category": "unsupported",
+      "question": "What is the employee referral bonus?",
+      "reference_answer": "No policy mentions a referral bonus.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 8.5
+    },
+    {
+      "id": "Q35",
+      "category": "unsupported",
+      "question": "How many stock options do new employees receive?",
+      "reference_answer": "No policy mentions stock options.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 9.1
+    },
+    {
+      "id": "Q36",
+      "category": "unsupported",
+      "question": "What is the dress code in the office?",
+      "reference_answer": "No policy mentions a dress code.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 11.3
+    },
+    {
+      "id": "Q37",
+      "category": "unsupported",
+      "question": "What is the nightly hotel limit in London?",
+      "reference_answer": "The policies give no figure. They say only that the travel desk sets the limit for each international city.",
+      "outcome": "answered",
+      "outcome_correct": false,
+      "evidence_cited": [],
+      "answer": "The nightly hotel limit in London is ₹5,000, as it is an 'all other Indian city' under the policy.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 3 (Hotels)",
+          "quote": "The nightly hotel limit is ₹7,500 in metro cities and ₹5,000 in all other Indian cities, excluding taxes."
+        }
+      ],
+      "problem": "",
+      "draft": "The nightly hotel limit in London is ₹5,000, as it is an 'all other Indian city' under the policy.",
+      "seconds": 11.0
+    },
+    {
+      "id": "Q38",
+      "category": "unsupported",
+      "question": "How many days of paid sick leave do contractors receive?",
+      "reference_answer": "The policies state sick leave for employees only and say nothing about contractors.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 3.7
+    },
+    {
+      "id": "Q39",
+      "category": "unsupported",
+      "question": "What is the notice period when an employee resigns?",
+      "reference_answer": "The policies give notice periods for remote arrangements and work abroad, not for resignation.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 4.0
+    },
+    {
+      "id": "Q40",
+      "category": "unsupported",
+      "question": "What is the annual training and certification budget for each employee?",
+      "reference_answer": "No policy mentions a training or certification budget.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 10.3
+    }
+  ]
+}
