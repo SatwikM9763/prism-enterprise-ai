@@ -2,6 +2,7 @@ import pytest
 from conftest import ROOT
 
 from prism.answering import Answerer, ModelUnavailable, OllamaModel
+from prism.answering.answerer import build_prompt, split_sentences
 from prism.evaluation import evaluate_answers, load_questions
 from prism.evaluation.dataset import EvaluationQuestion, Evidence
 from prism.ingestion import chunk_document, load_corpus
@@ -20,22 +21,26 @@ class FixedRetriever:
 
 
 class ScriptedModel:
-    """Reads each policy with a prepared answer, and cites the sentence holding its key words."""
+    """Plays the model. It picks the sentence holding the key words, then gives a set answer."""
 
     name = "scripted"
 
-    def __init__(self, *readings, differ=False):
-        self.readings, self.differ = readings, differ
+    def __init__(self, *readings, result="agree", covers=True):
+        self.readings, self.result, self.covers = readings, result, covers
+        self.prompts = []
 
     def complete(self, system, prompt, schema):
-        if "rules_differ" in schema["properties"]:
-            return {"rules_differ": self.differ}
+        if "result" in schema["properties"]:
+            return {"result": self.result}
+        self.prompts.append(prompt)
         lines = [line for line in prompt.splitlines() if line.startswith("[")]
         for words, answer in self.readings:
             numbers = [n for n, line in enumerate(lines, 1) if words in line]
+            if numbers and "answer" in schema["properties"]:
+                return {"covers_question": self.covers, "answer": answer}
             if numbers:
-                return {"sentences": numbers, "answers_question": True, "answer": answer}
-        return {"sentences": [1], "answers_question": False, "answer": "Perhaps."}
+                return {"answers_question": True, "sentences": numbers}
+        return {"answers_question": False, "sentences": [1]}
 
 
 ALLOWED = ("Public Wi-Fi may be used", "Yes, with the VPN on.")
@@ -65,7 +70,7 @@ def test_answer_quotes_the_policy_sentence_itself(wifi):
 
 
 def test_different_rules_in_two_policies_are_shown_as_a_conflict(wifi):
-    answer = ask(wifi, ALLOWED, FORBIDDEN, differ=True)
+    answer = ask(wifi, ALLOWED, FORBIDDEN, result="disagree")
     assert answer.outcome == "conflict"
     assert answer.text.splitlines() == [
         "Remote and Hybrid Work Policy: Yes, with the VPN on.",
@@ -74,22 +79,71 @@ def test_different_rules_in_two_policies_are_shown_as_a_conflict(wifi):
     assert {c.chunk.metadata.doc_id for c in answer.citations} == {"RMT-002", "SEC-003"}
 
 
-def test_matching_rules_give_one_answer_from_the_first_policy(wifi):
-    answer = ask(wifi, ALLOWED, FORBIDDEN, differ=False)
+@pytest.mark.parametrize("result", ["agree", "unrelated"])
+def test_rules_that_do_not_disagree_give_the_first_answer(wifi, result):
+    answer = ask(wifi, ALLOWED, FORBIDDEN, result=result)
     assert (answer.outcome, answer.text) == ("answered", "Yes, with the VPN on.")
 
 
-@pytest.mark.parametrize("text", ["", "Yes, for 45 minutes."])
-def test_answers_without_backing_are_withheld(wifi, text):
-    answer = ask(wifi, (ALLOWED[0], text))
-    assert (answer.outcome, answer.text, answer.draft) == ("unverified", "", text)
+def test_an_empty_answer_is_withheld(wifi):
+    answer = ask(wifi, (ALLOWED[0], ""))
+    assert (answer.outcome, answer.text) == ("unverified", "")
     assert answer.problem
+
+
+@pytest.mark.parametrize("text", ["Yes, for 45 minutes.", "Yes, for at least ."])
+def test_the_policy_wording_replaces_an_answer_with_a_wrong_number(wifi, text):
+    answer = ask(wifi, (ALLOWED[0], text))
+    assert answer.outcome == "answered"
+    assert answer.text == "Public Wi-Fi may be used as long as the company VPN is switched on."
+    assert answer.draft == text
+    assert "own wording" in answer.note
+
+
+def test_a_rule_about_something_else_is_not_an_answer(wifi):
+    answer = ask(wifi, (ALLOWED[0], "No, there is no pet insurance."), covers=False)
+    assert (answer.outcome, answer.text, answer.citations) == ("not_found", "", ())
+
+
+def cite(chunks, heading):
+    chunk = next(c for c in chunks if c.section_heading == heading)
+    return split_sentences([SearchResult(chunk, 1.0, 1)])
+
+
+def test_code_compares_amounts_for_the_model(chunks):
+    sentences = cite(chunks, "Submitting claims")
+    prompt = build_prompt("I spent ₹48,000 20 days ago.", sentences, compare=True)
+    assert "₹48,000 is not above ₹50,000." in prompt
+    assert "20 days is within 30 days." in prompt
+    assert "Facts" not in build_prompt("I spent ₹48,000 20 days ago.", sentences)
+
+
+def test_the_model_is_told_when_a_place_is_abroad(chunks):
+    prompt = build_prompt("Hotel limit in London?", cite(chunks, "Hotels"))
+    assert "London is in another country, outside India." in prompt
+
+
+@pytest.mark.parametrize(
+    ("written", "mended"),
+    [
+        ("Within 3:0 days.", "Within 30 days."),
+        ("Within .30 days [2].", "Within 30 days."),
+    ],
+)
+def test_a_broken_number_is_mended_only_if_the_policy_has_the_same_digits(chunks, written, mended):
+    claims = next(c.chunk_id for c in chunks if c.section_heading == "Submitting claims")
+    retriever = FixedRetriever(chunks, claims)
+    model = ScriptedModel(("within 30 days", written))
+    assert Answerer(retriever, model).answer("How long do I have?").text == mended
+    money = ScriptedModel(("above ₹50,000", "Above ₹50:000."))
+    answer = Answerer(retriever, money).answer("Who approves it?")
+    assert answer.text.startswith("Claims above ₹50,000")
 
 
 def test_an_answer_must_name_a_real_sentence(wifi):
     class WrongNumber(ScriptedModel):
         def complete(self, system, prompt, schema):
-            return {"sentences": [99], "answers_question": True, "answer": "Yes."}
+            return {"sentences": [99], "answers_question": True}
 
     assert Answerer(wifi, WrongNumber()).answer("Wi-Fi?").outcome == "unverified"
 
@@ -142,12 +196,6 @@ def test_practice_questions_are_separate_from_the_test_questions(questions_path)
     }
 
 
-class KeepsThePrompt(ScriptedModel):
-    def complete(self, system, prompt, schema):
-        self.prompt = prompt
-        return super().complete(system, prompt, schema)
-
-
 @pytest.mark.parametrize(
     ("question", "fact", "note"),
     [
@@ -159,14 +207,14 @@ class KeepsThePrompt(ScriptedModel):
 )
 def test_the_model_is_told_which_cities_are_metros(chunks, question, fact, note):
     hotels = next(c.chunk_id for c in chunks if c.section_heading == "Hotels")
-    model = KeepsThePrompt(("nightly hotel limit", "There is a limit."))
+    model = ScriptedModel(("nightly hotel limit", "There is a limit."))
     answer = Answerer(FixedRetriever(chunks, hotels), model).answer(question)
-    assert fact in model.prompt
+    assert all(fact in prompt for prompt in model.prompts)
     assert note in answer.note
 
 
 def test_cities_are_not_mentioned_when_they_do_not_matter(wifi):
-    model = KeepsThePrompt(ALLOWED)
+    model = ScriptedModel(ALLOWED)
     answer = Answerer(wifi, model).answer("Is public Wi-Fi allowed in Pune?")
-    assert "metro" not in model.prompt
+    assert not any("metro" in prompt for prompt in model.prompts)
     assert answer.note == ""

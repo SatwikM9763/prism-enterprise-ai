@@ -46,6 +46,7 @@ class FakeModel:
         return {
             "sentences": numbers,
             "answers_question": bool(numbers),
+            "covers_question": bool(numbers),
             "answer": "No, alcohol is not paid.",
         }
 
