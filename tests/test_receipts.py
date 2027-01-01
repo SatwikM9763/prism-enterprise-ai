@@ -73,19 +73,31 @@ def test_a_wrong_sum_is_noticed():
 def test_a_rupee_sign_read_as_a_digit_is_corrected():
     photo = [
         *rows("Test Cabs", "21 Nov 2026"),
-        Row("Ride 8742.00", "Ride 742.00م"),
-        Row("Toll 780.00", "Toll 80.00م"),
-        Row("Discount -₴50.00", "Discount 50.00-"),
-        Row("Paid £772.00", "Paid 772.00م"),
+        Row("Ride 81,742.00", "Ride き1,742,00"),
+        Row("Toll 780.00", "Toll ¥80.00"),
+        Row("Discount -₴50.00", "Discount -¥50.00"),
+        Row("Paid £1,772.00", "Paid き1,772.00"),
     ]
     receipt = ReceiptReader(FakeModel()).read(photo)
-    assert (receipt.total, receipt.currency, receipt.adds_up) == (Decimal("772.00"), "INR", True)
+    assert (receipt.total, receipt.currency, receipt.adds_up) == (Decimal("1772"), "INR", True)
     assert receipt.extras[0].amount == -50
 
 
-def test_a_second_reading_that_lost_a_digit_is_ignored_when_the_first_adds_up():
+def test_a_digit_is_kept_unless_the_second_reading_saw_a_currency_sign():
     photo = [*MEAL[:5], Row("Total 567", "Total 67")]
     assert ReceiptReader(FakeModel()).read(photo).total == 567
+
+
+def test_taxes_and_payments_are_not_items():
+    bill = [*MEAL, *rows("Cash 600", "Change 33")]
+    receipt = ReceiptReader(FakeModel(item_lines=[3, 4, 5], extra_lines=[6, 7, 8])).read(bill)
+    assert [item.name for item in receipt.items] == ["Dosa", "Cold Beer"]
+    assert [extra.name for extra in receipt.extras] == ["GST"]
+    assert receipt.adds_up
+
+
+def test_priced_items_and_a_total_outweigh_an_unsure_model():
+    assert ReceiptReader(FakeModel(is_receipt=False)).read(MEAL).total == 567
 
 
 def test_subtotals_units_and_bad_line_numbers_are_left_out():
@@ -104,7 +116,7 @@ def test_problems_are_explained():
     with pytest.raises(NotAReceipt):
         ReceiptReader(FakeModel()).read(rows("Meeting notes", "Bring a cap"))
     with pytest.raises(NotAReceipt):
-        ReceiptReader(FakeModel(is_receipt=False)).read(MEAL)
+        ReceiptReader(FakeModel(is_receipt=False, total_line=0)).read(MEAL)
     with pytest.raises(CannotRead, match="total"):
         ReceiptReader(FakeModel(total_line=0)).read(MEAL)
 
@@ -142,10 +154,10 @@ def test_suggested_questions_fit_the_receipt():
 
 def test_sample_records_match_their_files():
     samples = [json.loads(line) for line in SAMPLES.read_text(encoding="utf-8").splitlines()]
-    assert len(samples) == 12
+    assert len(samples) == 22
     for sample in samples:
         assert (SAMPLES.parent / sample["file"]).is_file()
-        assert ["SAMPLE - NOT A REAL RECEIPT"] in sample["lines"]
+        assert any(line[0].startswith("SAMPLE - ") for line in sample["lines"])
 
 
 def test_scores_count_each_field(tmp_path):

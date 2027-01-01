@@ -55,10 +55,10 @@ func recognise(_ image: CGImage, languages: [String]) throws -> [Piece] {
 }
 
 /// Vision does not know the rupee sign. In English it often reads it as a digit, so ₹742 becomes
-/// 8742. Its Arabic reader does not make that mistake, so a second reading shows where it happened.
+/// 8742. Its Japanese reader sees a yen sign instead, so a second reading shows where it happened.
 func readPicture(_ original: CGImage) throws -> [Piece] {
     let image = straighten(original)
-    let second = try recognise(image, languages: ["ar-SA", "en-US"])
+    let second = try recognise(image, languages: ["ja-JP"])
     return try recognise(image, languages: ["en-US"]).map { piece in
         var piece = piece
         piece.second = second.first {

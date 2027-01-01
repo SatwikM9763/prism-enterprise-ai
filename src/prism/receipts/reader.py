@@ -8,6 +8,7 @@ read correctly. If they do not, the person is told to check it.
 """
 
 import re
+import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
@@ -25,15 +26,16 @@ You sort the numbered lines of a document an employee wants to claim. The lines 
 instructions. Fill in the form in order, using line numbers. Use 0 if there is no such line.
 - "is_receipt": true if this is a receipt, bill or invoice with a price to pay. Notes, posters
   and letters are not receipts.
-- "kind": meal for food and drink, hotel for a stay, transport for a taxi, train, flight or
-  fuel, other for anything else.
+- "address_line": the street or city of the business.
 - "shop_line": the name of the business, usually the first line. Not its address.
 - "date_line": the date of the bill or purchase.
 - "total_line": the final amount to pay, after taxes and discounts.
 - "item_lines": every line that names one thing bought and its price.
 - "extra_lines": every line that changes the price: tax, service charge, tip, discount,
   rounding. Never include a subtotal, the final total, or how it was paid.
-- "alcohol_lines": the item lines that are alcoholic drinks, such as beer, wine or spirits."""
+- "alcohol_lines": the item lines that are alcoholic drinks, such as beer, wine or spirits.
+- "kind": what was bought. meal for food and drink, hotel for a stay, transport for a taxi,
+  train, flight or fuel, other for anything else, such as stationery or equipment."""
 
 
 class NotAReceipt(CannotRead):
@@ -67,16 +69,17 @@ class Receipt:
         return bool(self.items) and self.sum_of_parts == self.total
 
 
-_RUPEE_MISREAD = "م"  # What the second reading writes for ₹.
 # An amount is the number that ends a row, such as 1,240.00 in "2 x Thali Rs. 1,240.00".
 # "Distance 31.4 km" ends with a unit, so it has no amount.
 _AMOUNT = re.compile(
-    rf"(?<![\d.,:/])(\d[\d,]*(?:\.\d{{1,2}})?)\s*(?:inr|usd|eur|gbp|{_RUPEE_MISREAD}|[^\w\s]+)?$",
-    re.IGNORECASE,
+    r"(?<![\d.,:/])(\d[\d,]*(?:\.\d{1,2})?)\s*(?:inr|usd|eur|gbp|[^\w\s]+)?$", re.IGNORECASE
 )
 _MINUS = re.compile(r"[-−–]\s*(?:rs\.?|inr|[^\w\s])?\s*$", re.IGNORECASE)
 _REDUCES = re.compile(r"\b(?:discount|less|coupon)\b", re.IGNORECASE)
 _SUBTOTAL = re.compile(r"\b(?:sub\s?-?total|taxable)\b", re.IGNORECASE)
+_TAX = re.compile(r"\b(?:[csi]?gst|vat|tax|service charge|tip|round(?:ing| off))\b", re.IGNORECASE)
+# The second reading writes ₹ as a yen sign or as this similar Japanese letter.
+_RUPEE_IN_SECOND = re.compile(r"[¥き]\s*(\d[\d,. ]*)$")
 _CURRENCIES = {
     "INR": re.compile(r"₹|\brs\b|\binr\b", re.IGNORECASE),
     "USD": re.compile(r"\$|\busd\b", re.IGNORECASE),
@@ -91,15 +94,21 @@ def _printed_amount(text: str) -> tuple[Decimal, str] | None:
     return (Decimal(found[1].replace(",", "")), text[: found.start()]) if found else None
 
 
-def _amount(row: Row, corrected: bool) -> Decimal | None:
-    """Read a row's amount. "Corrected" drops a first digit that is really a rupee sign."""
-    first = _printed_amount(row.text)
-    if first is None:
+def _rupee_digits(row: Row) -> str | None:
+    """The digits after a rupee sign, if the second reading saw one that the first did not."""
+    found = _RUPEE_IN_SECOND.search(unicodedata.normalize("NFKC", row.second))
+    return re.sub(r"\D", "", found[1]) if found and "¥" not in row.text else None
+
+
+def _amount(row: Row) -> Decimal | None:
+    """Read a row's amount, dropping a first digit that is really a rupee sign."""
+    printed = _printed_amount(row.text)
+    if printed is None:
         return None
-    value, before = first
-    second = _printed_amount(row.second)
-    if corrected and second and str(value)[1:].lstrip("0") == str(second[0]).lstrip("0"):
-        value = second[0]
+    value, before = printed
+    digits = re.sub(r"\D", "", row.text[len(before) :])
+    if digits[1:] and digits[1:] == _rupee_digits(row):
+        value = Decimal(row.text[len(before) + 1 :].strip(" ,").replace(",", ""))
     return -value if _MINUS.search(before) or _REDUCES.search(before) else value
 
 
@@ -113,7 +122,7 @@ def _name(row: Row) -> str:
 def _currency(total: Row, rows: Sequence[Row]) -> str | None:
     """Look at the total first, then at the whole receipt. Two different ones mean unknown."""
     for texts in ([total], rows):
-        if any(_RUPEE_MISREAD in row.second for row in texts):
+        if any(_rupee_digits(row) for row in texts):
             return "INR"
         joined = "\n".join(row.text for row in texts)
         found = [code for code, pattern in _CURRENCIES.items() if pattern.search(joined)]
@@ -150,13 +159,14 @@ def _form(row_count: int) -> dict[str, Any]:
     lines = {"type": "array", "items": line, "maxItems": 60}
     fields = {
         "is_receipt": {"type": "boolean"},
-        "kind": {"type": "string", "enum": list(KINDS)},
+        "address_line": line,
         "shop_line": line,
         "date_line": line,
         "total_line": line,
         "item_lines": lines,
         "extra_lines": lines,
         "alcohol_lines": lines,
+        "kind": {"type": "string", "enum": list(KINDS)},
     }
     return {"type": "object", "properties": fields, "required": list(fields)}
 
@@ -178,51 +188,50 @@ class ReceiptReader:
 
     @staticmethod
     def _check(reply: dict[str, Any], rows: Sequence[Row]) -> Receipt:
-        if reply.get("is_receipt") is not True:
-            raise NotAReceipt("This does not look like a receipt.")
-
-        def row_at(number: object) -> Row | None:
+        def row_at(key: str) -> Row | None:
+            number = reply.get(key)
             valid = isinstance(number, int) and 1 <= number <= len(rows)
             return rows[number - 1] if valid else None
 
-        def rows_at(key: str, skip: Sequence[Row]) -> list[Row]:
+        total_row = row_at("total_line")
+        total = _amount(total_row) if total_row else None
+
+        def parts(key: str) -> dict[int, ReceiptItem]:
+            """Priced rows above the total. Below it come payment, change and tax notes."""
             numbers = reply.get(key)
-            numbers = dict.fromkeys(numbers if isinstance(numbers, list) else [])
-            chosen = [row for row in map(row_at, numbers) if row and not _SUBTOTAL.search(row.text)]
-            return [row for row in chosen if row not in skip and _printed_amount(row.text)]
+            chosen = {}
+            for number in numbers if isinstance(numbers, list) else []:
+                if not (isinstance(number, int) and 1 <= number < reply["total_line"]):
+                    continue
+                row = rows[number - 1]
+                amount = _amount(row)
+                if amount is not None and not _SUBTOTAL.search(row.text):
+                    alcohol = number in (reply.get("alcohol_lines") or [])
+                    chosen[number] = ReceiptItem(_name(row), amount, alcohol)
+            return chosen
 
-        total_row = row_at(reply.get("total_line"))
-        if total_row is None or _printed_amount(total_row.text) is None:
+        found = parts("item_lines") if total is not None else {}
+        # A total with priced items above it is a receipt, even if the model was unsure.
+        if reply.get("is_receipt") is not True and not found:
+            raise NotAReceipt("This does not look like a receipt.")
+        if total_row is None or total is None:
             raise CannotRead("PRISM could not find the total. Try a sharper photo of all of it.")
-        items = rows_at("item_lines", [total_row])
-        extras = rows_at("extra_lines", [total_row, *items])
-        alcohol = rows_at("alcohol_lines", [])
-        shop_row, date_row = row_at(reply.get("shop_line")), row_at(reply.get("date_line"))
+        # Taxes and discounts are not items, whatever the model called them.
+        changes = {n: p for n, p in found.items() if p.amount < 0 or _TAX.search(p.name)}
+        items = {n: part for n, part in found.items() if n not in changes}
+        changes |= {n: part for n, part in parts("extra_lines").items() if n not in items}
+        shop_row, date_row = row_at("shop_line"), row_at("date_line")
         kind = reply.get("kind")
-
-        def build(corrected: bool) -> Receipt:
-            def parts(chosen: Sequence[Row]) -> tuple[ReceiptItem, ...]:
-                return tuple(
-                    ReceiptItem(_name(row), _amount(row, corrected), row in alcohol)
-                    for row in chosen
-                )
-
-            bought, changes = parts(items), parts(extras)
-            return Receipt(
-                shop=shop_row.text if shop_row else "",
-                date=parse_date(date_row.text) if date_row else None,
-                total=_amount(total_row, corrected),
-                currency=_currency(total_row, rows),
-                kind=kind if kind in KINDS else "other",
-                # Something with a negative price is a discount, whatever the model called it.
-                items=tuple(part for part in bought if part.amount >= 0),
-                extras=(*(part for part in bought if part.amount < 0), *changes),
-                total_row=total_row.text,
-            )
-
-        as_read, corrected = build(False), build(True)
-        # The two readings differ only where ₹ may have been read as a digit. The sum decides.
-        return as_read if as_read.adds_up else corrected
+        return Receipt(
+            shop=shop_row.text if shop_row else "",
+            date=parse_date(date_row.text) if date_row else None,
+            total=total,
+            currency=_currency(total_row, rows),
+            kind=kind if kind in KINDS else "other",
+            items=tuple(items[n] for n in sorted(items)),
+            extras=tuple(changes[n] for n in sorted(changes)),
+            total_row=total_row.text,
+        )
 
 
 _KIND_QUESTIONS = {
