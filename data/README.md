@@ -31,6 +31,8 @@ Some answerable questions use everyday words that the policies do not, such as "
 
 `development/` holds three other invented policies and 14 questions about them. Prompts are written and adjusted using these only, so the 40 evaluation questions stay a fair test.
 
+`training/practice.jsonl` holds 162 questions about 75 sentences in the six main policies, used to fine-tune the search model. An AI assistant wrote them. A test checks that none of those sentences is evidence for an evaluation question. As an extra check, every practice question was compared with the 40 by meaning. The closest pair, with a similarity of 0.67, asks how often the logs are checked and how long they are kept.
+
 ## Deliberate contradictions
 
 | Question | Topic | One policy says | Another says |

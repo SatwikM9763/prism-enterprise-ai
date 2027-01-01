@@ -70,7 +70,8 @@ Other commands:
 | Command | What it does |
 |---|---|
 | `prism ingest` | Writes every chunk and its metadata to `artifacts/chunks.jsonl` |
-| `prism evaluate --method hybrid` | Measures one method (`keyword`, `semantic` or `hybrid`) and writes its file in `reports/` |
+| `prism evaluate --method hybrid` | Measures one method (`keyword`, `semantic`, `hybrid` or `trained`) and writes its file in `reports/` |
+| `prism train` | Fine-tunes a copy of MiniLM on the practice questions |
 | `prism evaluate-answers` | Writes an answer to all 40 questions and saves them in `reports/answers.json` |
 | `pytest` | Runs the tests |
 | `ruff check .` | Checks code style |
@@ -101,6 +102,17 @@ What they show:
 
 Read these numbers with care. The corpus has 47 chunks, one author wrote both the policies and the questions, and one question is worth about 4 percentage points. The results are useful for comparing methods on this dataset, not for predicting performance on real documents.
 
+## Fine-tuning result
+
+MiniLM was fine-tuned on 162 new practice questions about rules the 40 evaluation questions do not ask about. It improved on held-out practice questions but not on the evaluation set, so **PRISM keeps the original model**.
+
+| Right section ranked first | Original | Trained |
+|---|---|---|
+| 162 practice questions, held out from training | 116 | **123** |
+| 24 answerable evaluation questions | **22** | 20 |
+
+The trained model did find both sides of all 8 conflicts in the top 3, against 7 for the original. The rule for choosing was written down before the test. [docs/training.md](docs/training.md) has the method, the full results and the likely reasons.
+
 ## Written answer results
 
 These figures come from one run of `prism evaluate-answers` on the 40 questions, with Qwen3 4B on a 16 GB MacBook Air M4. The middle (median) time was 9.8 seconds per question.
@@ -125,7 +137,8 @@ The prompts were written using 14 separate practice questions about three other 
 data/policies/       Six fictional policies
 data/evaluation/     40 questions with the expected evidence
 data/development/    Separate practice policies and questions for writing prompts
-docs/                Architecture and design decisions
+data/training/       162 practice questions for fine-tuning
+docs/                Architecture, design decisions and the fine-tuning experiment
 reports/             Measured results
 src/prism/
   models.py          Shared data types
@@ -133,6 +146,7 @@ src/prism/
   retrieval/         Retriever contract, BM25, semantic and hybrid retrieval
   answering/         Local model, answer writing and evidence checks
   evaluation/        Question loading and metrics
+  training/          Practice questions and fine-tuning
   cli.py             The prism command
 tests/               Automated tests
 web/                 Local page for asking questions and comparing search methods
@@ -144,7 +158,6 @@ Kaveri Ridge Technologies and its policies are invented for this project. [data/
 
 ## Roadmap
 
-1. Fine-tune the MiniLM search model on new practice questions, then compare before and after.
-2. Add PDF and image input, starting with receipts.
-3. Check the reasoning in an answer, not only its quotes and numbers.
-4. Send unsupported, conflicting and withheld cases to a person.
+1. Add PDF and image input, starting with receipts.
+2. Check the reasoning in an answer, not only its quotes and numbers.
+3. Send unsupported, conflicting and withheld cases to a person.
