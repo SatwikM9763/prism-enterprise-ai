@@ -99,3 +99,20 @@ def test_baseline_evaluation_runs_and_is_repeatable(questions_path, chunks):
     first = evaluate(questions, BM25Retriever(chunks), chunks)
     assert first == evaluate(questions, BM25Retriever(chunks), chunks)
     assert len(first["questions"]) == 40
+
+
+def test_fresh_questions_are_new_and_quote_the_policies(questions_path, chunks):
+    fresh = load_questions(questions_path.with_name("fresh_questions.jsonl"))
+    counts = {"answerable": 20, "conflicting": 8, "unsupported": 16}
+    assert Counter(q.category for q in fresh) == counts
+    assert not {q.question for q in fresh} & {q.question for q in load_questions(questions_path)}
+    for q in fresh:
+        assert all(any(e.is_in(chunk) for chunk in chunks) for e in q.evidence), q.id
+        assert all(q.facts_in(q.reference_answer)), q.id
+
+
+def test_facts_ignore_commas_and_capitals_but_not_other_numbers():
+    evidence = (Evidence("TRV-001", "text"),)
+    q = EvaluationQuestion("Q1", "answerable", "Who?", "A.", evidence, ("5000", "team lead|boss"))
+    assert q.facts_in("Your Boss may approve ₹5,000.") == [True, True]
+    assert q.facts_in("Nobody may approve ₹15,000.") == [False, False]

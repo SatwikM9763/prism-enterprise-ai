@@ -1,6 +1,7 @@
 """Load and validate evaluation questions."""
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -35,6 +36,16 @@ class EvaluationQuestion:
     question: str
     reference_answer: str
     evidence: tuple[Evidence, ...]
+    # Patterns that a complete answer must contain, such as "travel desk" or "12 months|a year".
+    facts: tuple[str, ...] = ()
+
+    def facts_in(self, text: str) -> list[bool]:
+        """Say which facts the answer contains. Commas in numbers and capitals do not matter."""
+        plain = re.sub(r"(?<=\d),(?=\d)", "", text)
+        return [
+            re.search(rf"(?<!\w)(?:{fact})", plain, re.IGNORECASE) is not None
+            for fact in self.facts
+        ]
 
     @property
     def expected_behavior(self) -> str:
@@ -62,7 +73,8 @@ def load_questions(path: Path) -> list[EvaluationQuestion]:
         try:
             record = json.loads(line)
             evidence = tuple(Evidence(**item) for item in record.pop("evidence"))
-            questions.append(EvaluationQuestion(evidence=evidence, **record))
+            facts = tuple(record.pop("facts", ()))
+            questions.append(EvaluationQuestion(evidence=evidence, facts=facts, **record))
         except (KeyError, TypeError, ValueError) as error:
             raise ValueError(f"{path.name} line {number}: {error}") from error
     if not questions:

@@ -34,6 +34,7 @@ def _score_question(question: EvaluationQuestion, answerer: Answerer) -> dict[st
             any(item.is_in(citation.chunk) for citation in answer.citations)
             for item in question.evidence
         ],
+        "facts_stated": question.facts_in(answer.text),
         "answer": answer.text,
         "citations": [{"section": c.chunk.citation, "quote": c.quote} for c in answer.citations],
         "problem": answer.problem,
@@ -66,6 +67,10 @@ def evaluate_answers(
         if category != "unsupported":
             summary[category]["right_outcome_and_all_evidence_cited"] = sum(
                 row["outcome_correct"] and all(row["evidence_cited"]) for row in group
+            )
+        if any(row["facts_stated"] for row in group):
+            summary[category]["right_outcome_and_all_facts_stated"] = sum(
+                row["outcome_correct"] and all(row["facts_stated"]) for row in group
             )
     return {
         "answerer": answerer.name,
