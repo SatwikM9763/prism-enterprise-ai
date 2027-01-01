@@ -10,6 +10,8 @@ On a Mac, double-click `open-prism.command` in this folder. Or run this from the
 .venv/bin/python web/app.py
 ```
 
+Do not open `index.html` directly. It is only the front of the page, and the search needs `app.py` running behind it.
+
 The page opens at http://127.0.0.1:8127. Keep the Terminal window open while you use it, and press Control + C there to stop.
 
 ## Files

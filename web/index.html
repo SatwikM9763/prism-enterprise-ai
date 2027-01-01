@@ -50,6 +50,9 @@
     margin-bottom: 14px; padding: 18px 20px; background: var(--panel);
     border: 1px solid var(--line); border-radius: 10px;
   }
+  #start-help { padding: 20px; background: var(--mark); border-radius: 10px; }
+  #start-help ol { margin: 8px 0 0; padding-left: 24px; }
+  [hidden] { display: none !important; }
   .text { white-space: pre-line; }
   .source { margin-top: 12px; }
   mark { background: var(--mark); color: inherit; border-radius: 3px; }
@@ -64,12 +67,23 @@
   <p class="intro">Type a question to see the policy sections that share its words.
     PRISM finds sections. It does not write answers yet.</p>
 
+  <section id="start-help" hidden>
+    <h2>Search can't work from this file</h2>
+    <p>You opened the page by itself, so the PRISM program that does the searching
+      isn't connected.</p>
+    <ol>
+      <li>Close this tab and go back to the <strong>web</strong> folder in Finder.</li>
+      <li>Double-click <strong>open-prism.command</strong>.</li>
+      <li>Keep the Terminal window open, and use the new page that appears.</li>
+    </ol>
+  </section>
+
   <form id="form">
     <input id="question" type="text" maxlength="500" required autofocus autocomplete="off"
       aria-label="Your question" placeholder="What is the hotel limit in metro cities?">
     <button>Search</button>
   </form>
-  <div class="examples">
+  <div class="examples" id="examples">
     <span class="quiet">Try:</span>
     <button type="button">What is the nightly hotel limit in metro cities?</button>
     <button type="button">How many days of annual leave do I get?</button>
@@ -117,7 +131,7 @@ async function getJson(path) {
   try {
     response = await fetch(path);
   } catch {
-    throw new Error("PRISM is not running. Start it again, then search once more.");
+    throw new Error("PRISM has stopped. Double-click open-prism.command in the web folder, then search again.");
   }
   const content = await response.json();
   if (!response.ok) throw new Error(content.error);
@@ -145,10 +159,16 @@ form.addEventListener("submit", event => { event.preventDefault(); search(); });
 document.querySelectorAll(".examples button").forEach(button =>
   button.addEventListener("click", () => { question.value = button.textContent; search(); }));
 
-getJson("/api/policies").then(({ policies }) => {
-  document.getElementById("policies").textContent =
-    `Searching ${policies.length} policies: ${policies.join(", ")}.`;
-}).catch(error => { statusLine.textContent = error.message; });
+if (!location.protocol.startsWith("http")) {
+  // Opened as a file, from Finder or a preview: there is no program behind the page to ask.
+  document.getElementById("start-help").hidden = false;
+  form.hidden = document.getElementById("examples").hidden = true;
+} else {
+  getJson("/api/policies").then(({ policies }) => {
+    document.getElementById("policies").textContent =
+      `Searching ${policies.length} policies: ${policies.join(", ")}.`;
+  }).catch(error => { statusLine.textContent = error.message; });
+}
 </script>
 </body>
 </html>

@@ -11,6 +11,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 # Lets the page find PRISM even if the project folder has moved since it was installed.
@@ -102,14 +103,27 @@ def make_handler(policy_search: PolicySearch) -> type[BaseHTTPRequestHandler]:
     return Handler
 
 
+def already_running(address: str) -> bool:
+    try:
+        with urlopen(f"{address}/api/policies", timeout=2) as response:
+            return "policies" in json.load(response)
+    except (OSError, ValueError):
+        return False
+
+
 def main() -> int:
     address = f"http://{HOST}:{PORT}"
     handler = make_handler(PolicySearch(ROOT / "data" / "policies"))
     try:
         server = ThreadingHTTPServer((HOST, PORT), handler)
-    except OSError:
-        print(f"Could not start. PRISM may already be running: try opening {address}")
-        return 1
+    except OSError as error:
+        if not already_running(address):
+            print(f"Could not start PRISM: {error}")
+            return 1
+        print(f"PRISM is already running at {address}")
+        if "--no-browser" not in sys.argv:
+            webbrowser.open(address)
+        return 0
     print(f"PRISM is running at {address}")
     print("Keep this window open while you use the page. To stop, press Control + C.")
     if "--no-browser" not in sys.argv:
