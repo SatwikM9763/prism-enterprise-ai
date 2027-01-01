@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prism-enterprise-ai"
+version = "0.1.0"
+description = "Multimodal enterprise document intelligence and verified RAG"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0,<3",
+    "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10", "ruff>=0.17,<0.18"]
+# Large download (includes PyTorch). Only needed for semantic retrieval.
+semantic = ["sentence-transformers>=6.3,<7"]
+
+[project.scripts]
+prism = "prism.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prism"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
