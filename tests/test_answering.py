@@ -140,3 +140,33 @@ def test_practice_questions_are_separate_from_the_test_questions(questions_path)
     assert not {q.question for q in questions} & {
         q.question for q in load_questions(questions_path)
     }
+
+
+class KeepsThePrompt(ScriptedModel):
+    def complete(self, system, prompt, schema):
+        self.prompt = prompt
+        return super().complete(system, prompt, schema)
+
+
+@pytest.mark.parametrize(
+    ("question", "fact", "note"),
+    [
+        ("Hotel limit in Hyderabad?", "Hyderabad is a metro city.", "PRISM counts these"),
+        ("Hotel limit in Bangalore?", "Bengaluru is a metro city.", "PRISM counts these"),
+        ("Hotel limit in Jaipur?", "but not a metro city", "PRISM counts these"),
+        ("Hotel limit in Pune?", "not known if Pune", "ask a person"),
+    ],
+)
+def test_the_model_is_told_which_cities_are_metros(chunks, question, fact, note):
+    hotels = next(c.chunk_id for c in chunks if c.section_heading == "Hotels")
+    model = KeepsThePrompt(("nightly hotel limit", "There is a limit."))
+    answer = Answerer(FixedRetriever(chunks, hotels), model).answer(question)
+    assert fact in model.prompt
+    assert note in answer.note
+
+
+def test_cities_are_not_mentioned_when_they_do_not_matter(wifi):
+    model = KeepsThePrompt(ALLOWED)
+    answer = Answerer(wifi, model).answer("Is public Wi-Fi allowed in Pune?")
+    assert "metro" not in model.prompt
+    assert answer.note == ""

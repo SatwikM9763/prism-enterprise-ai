@@ -86,7 +86,7 @@ Ollama keeps recent prompts in memory, and its process grew to about 9 GB during
 
 **When something is unknown, PRISM works out the lowest and highest possible amount.** If both are inside the limit, it fits. If both are over, it is a problem. Otherwise a person decides. For example, a ₹4,000 room is fine in any Indian city, so it does not matter that the city is unreadable.
 
-**Metro cities.** The policy gives metros a higher limit but never lists them. PRISM treats Delhi, Mumbai, Kolkata and Chennai as metros. For Bengaluru, Hyderabad, Pune and Ahmedabad, where lists differ, it asks a person if the price is between the two limits. This is a choice made in the code, and Finance should confirm it.
+**Metro cities.** The policy gives metros a higher limit but never lists them. The project owner decided that PRISM counts six: Delhi, Mumbai, Kolkata, Chennai, Hyderabad and Bengaluru. Lists differ on Pune and Ahmedabad, so for those it asks a person if the price is between the two limits. The list is in `src/prism/places.py`. Written answers use it too: the model is told which kind of city the question names, because it wrongly treated Bengaluru and Hyderabad as other cities when left to decide. The answer then says which list was used.
 
 **Disagreeing policies.** The travel policy allows 30 days to claim and the procurement policy 15. Between day 16 and day 30, PRISM shows both and does not pick one.
 

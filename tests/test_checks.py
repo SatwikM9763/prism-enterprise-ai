@@ -43,9 +43,13 @@ def test_every_rule_is_found_in_the_policies(checker):
         ("Mumbai", "7501", "problem"),
         ("Jaipur", "5000", "fits"),
         ("Jaipur", "5001", "problem"),
-        ("Bangalore", "5000", "fits"),
-        ("Bengaluru", "7000", "check"),  # The policy does not say if it is a metro city.
+        ("Bangalore", "7500", "fits"),
         ("Bengaluru", "7501", "problem"),
+        ("Hyderabad", "7500", "fits"),
+        ("Hyderabad", "7501", "problem"),
+        ("Pune", "5000", "fits"),
+        ("Pune", "7000", "check"),  # The policy does not say if it is a metro city.
+        ("Pune", "7501", "problem"),
         ("Somewhere", "7000", "check"),
         ("London", "3000", "check"),  # The Indian limits must never be used here.
         ("Delhi Road, Pune", "6000", "check"),  # Two cities, so PRISM cannot tell.

@@ -86,6 +86,7 @@ def describe_answer(answer: Answer) -> dict:
         "outcome": answer.outcome,
         "text": answer.text,
         "problem": answer.problem,
+        "note": answer.note,
         "sources": [
             {
                 "policy": c.chunk.metadata.title,

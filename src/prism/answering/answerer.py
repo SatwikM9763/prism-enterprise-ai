@@ -19,6 +19,7 @@ from typing import Any
 
 from prism.answering.model import LanguageModel
 from prism.models import Chunk, SearchResult
+from prism.places import MAYBE_METROS, METROS, OTHER_CITIES, indian_cities
 from prism.retrieval.base import Retriever
 
 ANSWERED = "answered"
@@ -88,6 +89,7 @@ class Answer:
     citations: tuple[Citation, ...]
     problem: str = ""  # Why an unverified answer was withheld.
     draft: str = ""  # What the model wrote, kept for reports and never shown as an answer.
+    note: str = ""  # Something PRISM assumed, which the person should know.
 
 
 def split_sentences(results: Sequence[SearchResult]) -> list[Citation]:
@@ -108,6 +110,32 @@ def _figures(text: str) -> set[str]:
     return {figure.replace(",", "") for figure in re.findall(r"\d+(?:[,.:]\d+)*", text)}
 
 
+def _city_facts(question: str) -> str:
+    """The policy never lists the metro cities, and the model guesses wrongly if it must choose."""
+    facts = {
+        **dict.fromkeys(METROS, "{} is a metro city."),
+        **dict.fromkeys(OTHER_CITIES, "{} is an Indian city, but not a metro city."),
+        **dict.fromkeys(
+            MAYBE_METROS,
+            "It is not known if {} is a metro city. "
+            "State the limit if it is, and the limit if it is not.",
+        ),
+    }
+    return " ".join(facts[city].format(city) for city in sorted(indian_cities(question)))
+
+
+def _city_note(question: str, citations: Sequence[Citation]) -> str:
+    """Tell the person which metro list was used, if the answer depends on it."""
+    cities = indian_cities(question)
+    if not cities or not any("metro" in citation.quote.lower() for citation in citations):
+        return ""
+    if unsure := cities & MAYBE_METROS:
+        names = " and ".join(sorted(unsure))
+        return f"The policy does not say if {names} counts as a metro city, so ask a person."
+    metros = ", ".join(sorted(METROS))
+    return f"The policy does not list the metro cities. PRISM counts these: {metros}."
+
+
 def build_prompt(question: str, sentences: Sequence[Citation]) -> str:
     lines: list[str] = []
     section = None
@@ -117,6 +145,8 @@ def build_prompt(question: str, sentences: Sequence[Citation]) -> str:
             metadata = sentence.chunk.metadata
             lines.append(f"\n{metadata.title}, section: {sentence.chunk.section_heading}")
         lines.append(f"[{number}] {sentence.quote}")
+    if (facts := _city_facts(question)) and any("metro" in s.quote.lower() for s in sentences):
+        lines.append(f"\nFact: {facts}")
     return "\n".join([*lines, f"\nQuestion: {question}"]).strip()
 
 
@@ -138,7 +168,7 @@ def _check(reply: dict[str, Any], question: str, sentences: Sequence[Citation]) 
         problem = "The answer contains a number that is not in the policy sentences it used."
     if problem:
         return Answer(UNVERIFIED, "", citations, problem, draft=text)
-    return Answer(ANSWERED, text, citations, draft=text)
+    return Answer(ANSWERED, text, citations, draft=text, note=_city_note(question, citations))
 
 
 def _rule(answer: Answer) -> str:

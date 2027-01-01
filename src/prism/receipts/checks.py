@@ -18,6 +18,7 @@ from decimal import Decimal
 
 from prism.answering import Citation
 from prism.models import Chunk
+from prism.places import METROS, OTHER_CITIES, indian_cities, places_abroad
 from prism.receipts.reader import Receipt, ReceiptItem, parse_date
 
 PROBLEM = "problem"
@@ -57,40 +58,6 @@ _RULES = {
     "finance chief": rf"Anything above {_RUPEES} needs the approval of the Chief Financial",
     "quotes": rf"written quotes are required for any purchase above {_RUPEES}",
 }
-
-# The policy does not say which cities are metros. Everyone counts these four, and some lists add
-# the next four, so PRISM asks a person about those instead of choosing.
-_METROS = {"Delhi", "Mumbai", "Kolkata", "Chennai"}
-_MAYBE_METROS = {"Bengaluru", "Hyderabad", "Pune", "Ahmedabad"}
-# fmt: off
-_OTHER_CITIES = {
-    "Agra", "Amritsar", "Aurangabad", "Bhopal", "Bhubaneswar", "Chandigarh", "Coimbatore",
-    "Dehradun", "Goa", "Gurugram", "Guwahati", "Indore", "Jaipur", "Jodhpur", "Kanpur", "Kochi",
-    "Kozhikode", "Lucknow", "Madurai", "Mangaluru", "Mysuru", "Nagpur", "Nashik", "Noida",
-    "Patna", "Puducherry", "Raipur", "Rajkot", "Ranchi", "Shimla", "Surat", "Thiruvananthapuram",
-    "Tirupati", "Udaipur", "Vadodara", "Varanasi", "Vijayawada", "Visakhapatnam", "Warangal",
-}
-# fmt: on
-_OLD_NAMES = {
-    "Bombay": "Mumbai",
-    "Calcutta": "Kolkata",
-    "Madras": "Chennai",
-    "Bangalore": "Bengaluru",
-    "Cochin": "Kochi",
-    "Gurgaon": "Gurugram",
-    "Mysore": "Mysuru",
-    "Mangalore": "Mangaluru",
-    "Pondicherry": "Puducherry",
-    "Trivandrum": "Thiruvananthapuram",
-    "Vizag": "Visakhapatnam",
-}
-_INDIAN = {name: name for name in _METROS | _MAYBE_METROS | _OTHER_CITIES} | _OLD_NAMES
-_ABROAD = (
-    "Abu Dhabi|Amsterdam|Bangkok|Barcelona|Berlin|Boston|Chicago|Colombo|Dhaka|Doha|Dubai|Dublin|"
-    "Frankfurt|Hong Kong|Kathmandu|Kuala Lumpur|London|Madrid|Melbourne|Milan|New York|Paris|Rome|"
-    "San Francisco|Seattle|Seoul|Shanghai|Singapore|Sydney|Tokyo|Toronto|Zurich|"
-    "Australia|Canada|France|Germany|Italy|Japan|Nepal|Spain|Sri Lanka|Switzerland|UAE|UK|USA"
-)
 
 _ROOM = re.compile(r"\b(?:rooms?|suite|stay|accommodation|lodging|nights?)\b", re.IGNORECASE)
 _NOT_ROOM = re.compile(r"\b(?:service|dining)\b", re.IGNORECASE)
@@ -138,10 +105,7 @@ def _place(receipt: Receipt) -> _Place:
     """Find the city in the printed rows, leaving out what was bought."""
     bought = {part.row for part in (*receipt.items, *receipt.extras)}
     text = "\n".join(row for row in receipt.rows if row not in bought)
-    cities = {
-        city for name, city in _INDIAN.items() if re.search(rf"\b{name}\b", text, re.IGNORECASE)
-    }
-    abroad = re.search(rf"\b(?:{_ABROAD})\b", text, re.IGNORECASE) is not None
+    cities, abroad = indian_cities(text), bool(places_abroad(text))
     foreign_money = receipt.currency not in (None, "INR")
     if cities and (abroad or foreign_money):
         return _Place(None, None)
@@ -258,9 +222,9 @@ class PolicyChecker:
         lowest = Decimal(0) if unknown else (cost + discounts) / nights
 
         note = ""
-        if place.city in _METROS:
+        if place.city in METROS:
             limits, where = (metro_limit,), f"for {place.city}"
-        elif place.city in _OTHER_CITIES:
+        elif place.city in OTHER_CITIES:
             limits, where = (other_limit,), f"for {place.city}"
         else:
             limits, where = (other_limit, metro_limit), "in India"

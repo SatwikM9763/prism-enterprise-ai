@@ -82,6 +82,8 @@ def _ask(args: argparse.Namespace) -> None:
         print(f"Reason: {answer.problem}")
     if answer.text:
         print(answer.text)
+        if answer.note:
+            print(answer.note)
         for citation in answer.citations:
             print(f'\n- {citation.chunk.citation}\n  "{citation.quote}"')
 

@@ -162,14 +162,14 @@ Read this with care too. The same AI assistant built the reader and drew the rec
 
 ## Policy check results
 
-These figures come from one run of `prism evaluate-checks` on 10 new made-up receipts. The expected results were written before the run.
+These figures come from `prism evaluate-checks` on 10 made-up receipts. The expected results were written before the first run. It was run again after Bengaluru and Hyderabad were added to the metro cities, which changed the expected result for one Bengaluru hotel from "a person should check" to "fits". The score was 28 of 30 both times.
 
 | Expected result | Right |
 |---|---|
 | Problem, such as a hotel over the limit | 5 of 5 |
 | Two policies disagree | 1 of 1 |
-| A person should check | 6 of 7 |
-| Fits the policy | 16 of 17 |
+| A person should check | 5 of 6 |
+| Fits the policy | 17 of 18 |
 | **All checks** | **28 of 30** |
 
 Both misses are on one hotel bill. PRISM read its total but not its room charge, so it asked for a person to check instead of comparing the amount. No expected problem was missed, and nothing was wrongly called a problem.
@@ -188,6 +188,7 @@ docs/                Architecture, design decisions and the fine-tuning experime
 reports/             Measured results
 src/prism/
   models.py          Shared data types
+  places.py          Which cities are metros, and which places are outside India
   ingestion/         Loading, metadata validation, chunking
   retrieval/         Retriever contract, BM25, semantic and hybrid retrieval
   answering/         Local model, answer writing and evidence checks

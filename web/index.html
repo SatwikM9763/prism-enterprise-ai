@@ -169,7 +169,7 @@
       <span class="quiet">Or try a made-up one:</span>
       <button type="button" data-sample="practice-dinner.jpg">Dinner photo</button>
       <button type="button" data-sample="policy-hotel-over.pdf">Expensive hotel</button>
-      <button type="button" data-sample="policy-hotel-metro-unsure.jpg">Unclear hotel</button>
+      <button type="button" data-sample="practice-hotel-pune.jpg">Unclear hotel</button>
       <button type="button" data-sample="practice-wrong-sum.jpg">Wrong total</button>
     </div>
     <div id="receipt" hidden>
@@ -306,6 +306,7 @@ function showAnswer(a) {
     parts.push(element("p", "", `${a.problem} Read the closest sections below instead.`));
   } else {
     parts.push(element("p", "reply", a.text),
+      ...(a.note ? [element("p", "quiet", a.note)] : []),
       element("h3", "", "Where this comes from"),
       element("ul", "", ...a.sources.map(s => element("li", "",
         element("p", "", `“${s.quote}”`),

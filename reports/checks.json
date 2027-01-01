@@ -11,12 +11,12 @@
       "correct": 5
     },
     "fits": {
-      "expected": 17,
-      "correct": 16
+      "expected": 18,
+      "correct": 17
     },
     "check": {
-      "expected": 7,
-      "correct": 6
+      "expected": 6,
+      "correct": 5
     },
     "conflict": {
       "expected": 1,
@@ -187,10 +187,10 @@
       "problem": ""
     },
     {
-      "id": "policy-hotel-metro-unsure",
+      "id": "policy-hotel-bengaluru",
       "look": "photo",
       "expected": {
-        "Hotel limit": "check",
+        "Hotel limit": "fits",
         "Itemised receipt": "fits",
         "Claim deadline": "fits"
       },
@@ -215,12 +215,12 @@
         ],
         "alcohol": [],
         "adds_up": true,
-        "headline": "No problem found, but a person should check",
+        "headline": "This fits the rules PRISM checked",
         "findings": [
           {
             "topic": "Hotel limit",
-            "verdict": "check",
-            "text": "₹6,800 a night before tax is over the ₹5,000 limit but within the ₹7,500 metro limit. The policy does not say if Bengaluru is a metro city.",
+            "verdict": "fits",
+            "text": "₹6,800 a night before tax is within the ₹7,500 limit for Bengaluru.",
             "sources": [
               {
                 "policy": "Travel and Expense Policy",

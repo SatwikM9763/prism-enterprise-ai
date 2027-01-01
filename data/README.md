@@ -35,9 +35,9 @@ Some answerable questions use everyday words that the policies do not, such as "
 
 ## Receipts
 
-`receipts/receipts.jsonl` lists 32 made-up files: 28 receipts and 4 that are not receipts, to check that PRISM refuses them. Each record holds the printed lines and the details PRISM should find. The shops do not exist, and every file says "SAMPLE". Three receipts have a wrong total on purpose.
+`receipts/receipts.jsonl` lists 33 made-up files: 29 receipts and 4 that are not receipts, to check that PRISM refuses them. Each record holds the printed lines and the details PRISM should find. The shops do not exist, and every file says "SAMPLE". Three receipts have a wrong total on purpose.
 
-Twelve are for practice and ten are for testing the reader. The ten named `policy-` test the comparison with the policies: each also holds the expected result of every check and the date to check it on, because a claim that is in time today is late next month. To draw the files again, run `swift data/receipts/make_samples.swift` from the project folder.
+Thirteen are for practice and ten are for testing the reader. The ten named `policy-` test the comparison with the policies: each also holds the expected result of every check and the date to check it on, because a claim that is in time today is late next month. To draw the files again, run `swift data/receipts/make_samples.swift` from the project folder.
 
 ## Deliberate contradictions
 
