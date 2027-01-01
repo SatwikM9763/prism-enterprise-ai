@@ -2,70 +2,70 @@
   "model": "qwen3:4b",
   "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
   "group": "test",
-  "receipts": 7,
+  "receipts": 8,
   "fields_correct": {
-    "shop": 5,
-    "date": 6,
-    "total": 5,
-    "currency": 5,
-    "kind": 5,
-    "items": 4,
-    "alcohol": 6,
-    "adds_up": 4
+    "shop": 8,
+    "date": 8,
+    "total": 8,
+    "currency": 8,
+    "kind": 8,
+    "items": 7,
+    "alcohol": 8,
+    "adds_up": 8
   },
-  "fully_correct": 1,
-  "not_receipts": 1,
-  "not_receipts_rejected": 1,
-  "median_seconds": 3.05,
+  "fully_correct": 7,
+  "not_receipts": 2,
+  "not_receipts_rejected": 2,
+  "median_seconds": 3.25,
   "results": [
     {
-      "id": "test-lunch",
+      "id": "test-dhaba",
       "look": "photo",
       "expected": {
-        "shop": "MANGO LEAF MESS",
-        "date": "2026-12-05",
-        "total": "420.00",
-        "currency": null,
+        "shop": "SLEEPY PEACOCK DHABA",
+        "date": "2026-12-02",
+        "total": "285.00",
+        "currency": "INR",
         "kind": "meal",
         "items": [
           [
-            "South Meals",
-            "300.00"
+            "Rajma Chawal",
+            "180.00"
           ],
           [
-            "Filter Coffee",
-            "80.00"
+            "Tandoori Roti",
+            "45.00"
           ],
           [
-            "Buttermilk",
-            "40.00"
+            "Masala Chaas",
+            "60.00"
           ]
         ],
         "alcohol": [],
         "adds_up": true
       },
       "found": {
-        "shop": "MANGO LEAF MESS",
-        "date": "2026-12-05",
-        "total": "420.00",
-        "currency": null,
+        "shop": "SLEEPY PEACOCK DHABA",
+        "date": "2026-12-02",
+        "total": "285.00",
+        "currency": "INR",
         "kind": "meal",
         "items": [
           [
-            "South Meals",
-            "300.00"
+            "Rajma Chawal",
+            "180.00"
           ],
           [
-            "Filter Coffee",
-            "80.00"
+            "Tandoori Roti",
+            "45.00"
           ],
           [
-            "Buttermilk",
-            "40.00"
+            "Masala Chaas",
+            "60.00"
           ]
         ],
         "alcohol": [],
-        "adds_up": false
+        "adds_up": true
       },
       "problem": "",
       "correct": {
@@ -76,116 +76,122 @@
         "kind": true,
         "items": true,
         "alcohol": true,
-        "adds_up": false
+        "adds_up": true
       },
-      "seconds": 3.6
+      "seconds": 3.2
     },
     {
-      "id": "test-dinner-wine",
+      "id": "test-bar",
       "look": "photo",
       "expected": {
-        "shop": "OLIVE & EMBER",
-        "date": "2026-12-09",
-        "total": "1860.00",
+        "shop": "The Upside Down Umbrella",
+        "date": "2026-12-19",
+        "total": "1260.00",
         "currency": "INR",
         "kind": "meal",
         "items": [
           [
-            "Mushroom Risotto",
-            "640.00"
+            "Fish Fingers",
+            "420.00"
           ],
           [
-            "Garlic Bread",
-            "220.00"
+            "Lime Soda",
+            "90.00"
           ],
           [
-            "House Red Wine",
-            "750.00"
+            "Dark Rum 60 ml",
+            "310.00"
+          ],
+          [
+            "Lager Pint",
+            "280.00"
           ]
         ],
         "alcohol": [
-          "House Red Wine"
+          "Dark Rum 60 ml",
+          "Lager Pint"
         ],
         "adds_up": true
       },
       "found": {
-        "shop": "OLIVE & EMBER",
-        "date": "2026-12-09",
-        "total": "81860.00",
-        "currency": null,
+        "shop": "The Upside Down Umbrella",
+        "date": "2026-12-19",
+        "total": "1260.00",
+        "currency": "INR",
         "kind": "meal",
         "items": [
           [
-            "Mushroom Risotto",
-            "2640.00"
+            "Fish Fingers",
+            "420.00"
           ],
           [
-            "Garlic Bread",
-            "2220.00"
+            "Lime Soda",
+            "90.00"
           ],
           [
-            "House Red Wine",
-            "2750.00"
+            "Dark Rum 60 ml",
+            "310.00"
+          ],
+          [
+            "Lager Pint",
+            "280.00"
           ]
         ],
         "alcohol": [
-          "House Red Wine"
+          "Dark Rum 60 ml",
+          "Lager Pint"
         ],
-        "adds_up": false
+        "adds_up": true
       },
       "problem": "",
       "correct": {
         "shop": true,
         "date": true,
-        "total": false,
-        "currency": false,
+        "total": true,
+        "currency": true,
         "kind": true,
-        "items": false,
+        "items": true,
         "alcohol": true,
-        "adds_up": false
+        "adds_up": true
       },
-      "seconds": 3.9
+      "seconds": 4.1
     },
     {
-      "id": "test-hotel",
-      "look": "pdf",
+      "id": "test-lodge",
+      "look": "photo",
       "expected": {
-        "shop": "Silver Heron Residency",
-        "date": "2026-12-08",
-        "total": "11536.00",
+        "shop": "Moonbeam Lodge",
+        "date": "2026-12-13",
+        "total": "17136.00",
         "currency": "INR",
         "kind": "hotel",
         "items": [
           [
-            "Room charges (2 nights)",
-            "9600.00"
+            "Deluxe Room",
+            "14400.00"
           ],
           [
-            "Breakfast",
-            "700.00"
+            "Airport pickup",
+            "900.00"
           ]
         ],
         "alcohol": [],
         "adds_up": true
       },
       "found": {
-        "shop": "Silver Heron Residency",
-        "date": "2026-12-08",
-        "total": "11536.00",
+        "shop": "Moonbeam Lodge",
+        "date": "2026-12-13",
+        "total": "17136.00",
         "currency": "INR",
         "kind": "hotel",
         "items": [
           [
-            "Room charges (2 nights)",
-            "9600.00"
+            "Deluxe Room",
+            "14400.00"
           ],
           [
-            "Breakfast",
-            "700.00"
-          ],
-          [
-            "GST 12%",
-            "1236.00"
+            "Airport pickup",
+            "900.00"
           ]
         ],
         "alcohol": [],
@@ -198,96 +204,56 @@
         "total": true,
         "currency": true,
         "kind": true,
-        "items": false,
+        "items": true,
         "alcohol": true,
         "adds_up": true
       },
-      "seconds": 3.0
+      "seconds": 4.0
     },
     {
-      "id": "test-auto",
-      "look": "photo",
+      "id": "test-train",
+      "look": "pdf",
       "expected": {
-        "shop": "Tuk Tuk Tomorrow",
-        "date": "2026-12-18",
-        "total": "188.00",
+        "shop": "Starlight Rail",
+        "date": "2026-12-01",
+        "total": "2173.50",
         "currency": "INR",
         "kind": "transport",
         "items": [
           [
             "Base fare",
-            "30.00"
+            "1985.00"
           ],
           [
-            "Distance fare",
-            "146.00"
+            "Reservation charge",
+            "40.00"
           ],
           [
-            "Waiting",
-            "12.00"
-          ]
-        ],
-        "alcohol": [],
-        "adds_up": true
-      },
-      "found": null,
-      "problem": "This does not look like a receipt.",
-      "correct": {
-        "shop": false,
-        "date": false,
-        "total": false,
-        "currency": false,
-        "kind": false,
-        "items": false,
-        "alcohol": false,
-        "adds_up": false
-      },
-      "seconds": 3.0
-    },
-    {
-      "id": "test-stationery",
-      "look": "scan",
-      "expected": {
-        "shop": "INKWELL & SONS",
-        "date": "2026-12-22",
-        "total": "1800.00",
-        "currency": "INR",
-        "kind": "other",
-        "items": [
-          [
-            "A4 Paper 5 reams",
-            "1450.00"
-          ],
-          [
-            "Whiteboard Markers",
-            "240.00"
-          ],
-          [
-            "Stapler",
-            "185.00"
+            "Superfast charge",
+            "45.00"
           ]
         ],
         "alcohol": [],
         "adds_up": true
       },
       "found": {
-        "shop": "INKWELL & SONS",
-        "date": "2026-12-22",
-        "total": "1800.00",
+        "shop": "Starlight Rail",
+        "date": "2026-12-01",
+        "total": "2173.50",
         "currency": "INR",
-        "kind": "meal",
+        "kind": "transport",
         "items": [
           [
-            "A4 Paper 5 reams",
-            "1450.00"
+            "Base fare",
+            "1985.00"
           ],
           [
-            "Whiteboard Markers",
-            "240.00"
+            "Reservation charge",
+            "40.00"
           ],
           [
-            "Stapler",
-            "185.00"
+            "Superfast charge",
+            "45.00"
           ]
         ],
         "alcohol": [],
@@ -299,7 +265,61 @@
         "date": true,
         "total": true,
         "currency": true,
-        "kind": false,
+        "kind": true,
+        "items": true,
+        "alcohol": true,
+        "adds_up": true
+      },
+      "seconds": 3.3
+    },
+    {
+      "id": "test-cables",
+      "look": "scan",
+      "expected": {
+        "shop": "GIZMO BURROW",
+        "date": "2026-12-28",
+        "total": "1706.28",
+        "currency": "INR",
+        "kind": "other",
+        "items": [
+          [
+            "USB-C Cable",
+            "897.00"
+          ],
+          [
+            "HDMI Adapter",
+            "649.00"
+          ]
+        ],
+        "alcohol": [],
+        "adds_up": true
+      },
+      "found": {
+        "shop": "GIZMO BURROW",
+        "date": "2026-12-28",
+        "total": "1706.28",
+        "currency": "INR",
+        "kind": "other",
+        "items": [
+          [
+            "USB-C Cable",
+            "897.00"
+          ],
+          [
+            "HDMI Adapter",
+            "649.00"
+          ]
+        ],
+        "alcohol": [],
+        "adds_up": true
+      },
+      "problem": "",
+      "correct": {
+        "shop": true,
+        "date": true,
+        "total": true,
+        "currency": true,
+        "kind": true,
         "items": true,
         "alcohol": true,
         "adds_up": true
@@ -307,44 +327,102 @@
       "seconds": 3.4
     },
     {
-      "id": "test-usd-cafe",
-      "look": "pdf",
+      "id": "test-fuel",
+      "look": "photo",
       "expected": {
-        "shop": "Pretend Bean Cafe",
-        "date": "2026-12-11",
-        "total": "18.26",
-        "currency": "USD",
-        "kind": "meal",
+        "shop": "ROCKET FUEL STOP",
+        "date": "2026-12-24",
+        "total": "2152.50",
+        "currency": "INR",
+        "kind": "transport",
         "items": [
           [
-            "Bagel Sandwich",
-            "9.50"
-          ],
-          [
-            "Flat White",
-            "5.25"
+            "Petrol 20.50 L",
+            "2152.50"
           ]
         ],
         "alcohol": [],
         "adds_up": true
       },
       "found": {
-        "shop": "Pretend Bean Cafe",
-        "date": "2026-12-11",
-        "total": "18.26",
-        "currency": "USD",
-        "kind": "meal",
+        "shop": "ROCKET FUEL STOP",
+        "date": "2026-12-24",
+        "total": "2152.50",
+        "currency": "INR",
+        "kind": "transport",
         "items": [
           [
-            "Bagel Sandwich",
-            "9.50"
-          ],
-          [
-            "Flat White",
-            "5.25"
+            "Petrol 20.50 L",
+            "2152.50"
           ]
         ],
         "alcohol": [],
+        "adds_up": true
+      },
+      "problem": "",
+      "correct": {
+        "shop": true,
+        "date": true,
+        "total": true,
+        "currency": true,
+        "kind": true,
+        "items": true,
+        "alcohol": true,
+        "adds_up": true
+      },
+      "seconds": 3.1
+    },
+    {
+      "id": "test-euro",
+      "look": "pdf",
+      "expected": {
+        "shop": "Cafe Nulle Part",
+        "date": "2026-12-16",
+        "total": "19.90",
+        "currency": "EUR",
+        "kind": "meal",
+        "items": [
+          [
+            "Croissant",
+            "2.40"
+          ],
+          [
+            "Omelette",
+            "11.50"
+          ],
+          [
+            "Verre de vin rouge",
+            "6.00"
+          ]
+        ],
+        "alcohol": [
+          "Verre de vin rouge"
+        ],
+        "adds_up": true
+      },
+      "found": {
+        "shop": "Cafe Nulle Part",
+        "date": "2026-12-16",
+        "total": "19.90",
+        "currency": "EUR",
+        "kind": "meal",
+        "items": [
+          [
+            "Croissant",
+            "2.40"
+          ],
+          [
+            "Omelette",
+            "11.50"
+          ],
+          [
+            "Verre de vin rouge",
+            "6.00"
+          ]
+        ],
+        "alcohol": [
+          "Verre de vin rouge"
+        ],
         "adds_up": true
       },
       "problem": "",
@@ -361,49 +439,45 @@
       "seconds": 2.7
     },
     {
-      "id": "test-wrong-sum",
+      "id": "test-bad-total",
       "look": "photo",
       "expected": {
-        "shop": "CURRY COMET",
-        "date": "2026-12-27",
-        "total": "614.50",
+        "shop": "Waffle Weather",
+        "date": "2026-12-30",
+        "total": "490.00",
         "currency": "INR",
         "kind": "meal",
         "items": [
           [
-            "Dal Makhani",
-            "290.00"
+            "Honey Waffle",
+            "210.00"
           ],
           [
-            "Butter Naan",
-            "90.00"
+            "Hot Chocolate",
+            "160.00"
           ],
           [
-            "Sweet Lassi",
-            "110.00"
+            "Packing",
+            "20.00"
           ]
         ],
         "alcohol": [],
         "adds_up": false
       },
       "found": {
-        "shop": "Unreal Circle, Delhi",
-        "date": "2026-12-27",
-        "total": "614.50",
+        "shop": "Waffle Weather",
+        "date": "2026-12-30",
+        "total": "490.00",
         "currency": "INR",
         "kind": "meal",
         "items": [
           [
-            "Dal Makhani",
-            "290.00"
+            "Honey Waffle",
+            "210.00"
           ],
           [
-            "Butter Naan",
-            "90.00"
-          ],
-          [
-            "Sweet Lassi",
-            "110.00"
+            "Hot Chocolate",
+            "160.00"
           ]
         ],
         "alcohol": [],
@@ -411,19 +485,19 @@
       },
       "problem": "",
       "correct": {
-        "shop": false,
+        "shop": true,
         "date": true,
         "total": true,
         "currency": true,
         "kind": true,
-        "items": true,
+        "items": false,
         "alcohol": true,
         "adds_up": true
       },
       "seconds": 3.1
     },
     {
-      "id": "test-poster",
+      "id": "test-price-list",
       "look": "photo",
       "expected": null,
       "found": null,
@@ -431,7 +505,18 @@
       "correct": {
         "rejected": true
       },
-      "seconds": 2.5
+      "seconds": 3.5
+    },
+    {
+      "id": "test-letter",
+      "look": "pdf",
+      "expected": null,
+      "found": null,
+      "problem": "This does not look like a receipt.",
+      "correct": {
+        "rejected": true
+      },
+      "seconds": 2.2
     }
   ]
 }

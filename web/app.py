@@ -1,6 +1,7 @@
-"""A small local web page for asking PRISM questions and comparing its search methods.
+"""A small local web page for asking PRISM questions, reading receipts and comparing searches.
 
-It uses the same code as `prism ask` and `prism search`, and runs only on this computer.
+It uses the same code as `prism ask`, `prism receipt` and `prism search`, and runs only on this
+computer. A receipt is saved for the few seconds it takes to read it, then deleted.
 Written answers need Ollama, and searching by meaning needs the [semantic] packages. Without
 them the page still offers keyword search.
 """
@@ -8,6 +9,7 @@ them the page still offers keyword search.
 import json
 import re
 import sys
+import tempfile
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -19,8 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from prism.answering import Answer, Answerer, LanguageModel, ModelUnavailable, OllamaModel  # noqa: E402
+from prism.evaluation import describe_receipt  # noqa: E402
 from prism.ingestion import chunk_document, load_corpus  # noqa: E402
 from prism.models import SearchResult  # noqa: E402
+from prism.receipts import CannotRead, ReceiptReader, questions_for, read_rows  # noqa: E402
 from prism.retrieval import (  # noqa: E402
     BM25Retriever,
     DenseRetriever,
@@ -33,6 +37,10 @@ from prism.retrieval.keyword import tokenize  # noqa: E402
 HOST, PORT = "127.0.0.1", 8127  # 127.0.0.1 means other computers cannot open the page.
 RESULT_COUNT = 3
 MAX_QUESTION_LENGTH = 500
+MAX_RECEIPT_BYTES = 20_000_000
+SAMPLES = ROOT / "data" / "receipts"
+# Other websites cannot send this type to the page without permission, which PRISM never gives.
+RECEIPT_TYPE = "application/octet-stream"
 REPORTS = {
     "keyword": ROOT / "reports" / "keyword_baseline.json",
     "semantic": ROOT / "reports" / "semantic.json",
@@ -100,10 +108,24 @@ class PolicySearch:
             self._retrievers["semantic"] = dense
             self._retrievers["hybrid"] = HybridRetriever([keyword, dense])
         best = self._retrievers.get("semantic", keyword)
-        self._answerer = Answerer(best, model or OllamaModel())
+        model = model or OllamaModel()
+        self._answerer = Answerer(best, model)
+        self._receipt_reader = ReceiptReader(model)
 
     def answer(self, question: str) -> dict:
         return describe_answer(self._answerer.answer(question))
+
+    def receipt(self, content: bytes) -> dict:
+        with tempfile.NamedTemporaryFile(prefix="prism-") as file:  # Deleted on leaving.
+            file.write(content)
+            file.flush()
+            receipt = self._receipt_reader.read(read_rows(Path(file.name)))
+        return describe_receipt(receipt) | {
+            "extras": [[part.name, str(part.amount)] for part in receipt.extras],
+            "sum_of_parts": str(receipt.sum_of_parts),
+            "total_row": receipt.total_row,
+            "questions": questions_for(receipt),
+        }
 
     def search(self, question: str) -> dict[str, list[dict]]:
         """Return the results of every available method, so the page can compare them."""
@@ -145,6 +167,18 @@ def read_answer_scores() -> dict[str, dict] | None:
     return json.loads(path.read_text(encoding="utf-8"))["answers"] if path.is_file() else None
 
 
+def read_receipt_scores() -> dict | None:
+    path = ROOT / "reports" / "receipts.json"
+    if not path.is_file():
+        return None
+    report = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        "receipts": report["receipts"],
+        "totals": report["fields_correct"]["total"],
+        "fully_correct": report["fully_correct"],
+    }
+
+
 def make_handler(policy_search: PolicySearch) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self) -> None:
@@ -155,7 +189,17 @@ def make_handler(policy_search: PolicySearch) -> type[BaseHTTPRequestHandler]:
             elif url.path == "/api/policies":
                 self._send_json(200, {"policies": policy_search.policies})
             elif url.path == "/api/scores":
-                self._send_json(200, {"scores": read_scores(), "answers": read_answer_scores()})
+                scores = {"scores": read_scores(), "answers": read_answer_scores()}
+                self._send_json(200, scores | {"receipts": read_receipt_scores()})
+            elif url.path.startswith("/samples/"):
+                # Only names in this folder's list are served, so no other file can be asked for.
+                names = {path.name: path for path in SAMPLES.glob("*.*")}
+                sample = names.get(url.path.removeprefix("/samples/"))
+                if sample is None or sample.suffix not in (".jpg", ".pdf"):
+                    self._send_json(404, {"error": "There is no such sample."})
+                else:
+                    kind = "application/pdf" if sample.suffix == ".pdf" else "image/jpeg"
+                    self._send(200, kind, sample.read_bytes())
             elif url.path in ("/api/search", "/api/answer"):
                 question = parse_qs(url.query).get("q", [""])[0].strip()
                 if not question or len(question) > MAX_QUESTION_LENGTH:
@@ -171,13 +215,35 @@ def make_handler(policy_search: PolicySearch) -> type[BaseHTTPRequestHandler]:
             else:
                 self._send_json(404, {"error": "Page not found."})
 
+        def do_POST(self) -> None:
+            length = self.headers.get("Content-Length", "")
+            size = int(length) if length.isdecimal() else 0
+            if self.path != "/api/receipt":
+                self._send_json(404, {"error": "Page not found."})
+            elif self.headers.get("Content-Type") != RECEIPT_TYPE or not size:
+                self._send_json(400, {"error": "Choose a photo or PDF of a receipt."})
+            elif size > MAX_RECEIPT_BYTES:
+                self._send_json(413, {"error": "This file is over 20 MB. Choose a smaller one."})
+            else:
+                try:
+                    self._send_json(200, policy_search.receipt(self.rfile.read(size)))
+                except CannotRead as error:
+                    self._send_json(422, {"error": str(error)})
+                except ValueError:
+                    message = "The model did not finish reading this receipt. Try again."
+                    self._send_json(422, {"error": message})
+                except RuntimeError as error:  # Ollama or Apple's command line tools are missing.
+                    self._send_json(503, {"error": str(error)})
+
         def _send_json(self, status: int, content: dict) -> None:
             body = json.dumps(content, ensure_ascii=False).encode("utf-8")
             self._send(status, "application/json", body)
 
         def _send(self, status: int, content_type: str, body: bytes) -> None:
             self.send_response(status)
-            self.send_header("Content-Type", f"{content_type}; charset=utf-8")
+            is_text = content_type.startswith("text/") or content_type == "application/json"
+            charset = "; charset=utf-8" if is_text else ""
+            self.send_header("Content-Type", content_type + charset)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.end_headers()

@@ -33,6 +33,12 @@ Some answerable questions use everyday words that the policies do not, such as "
 
 `training/practice.jsonl` holds 162 questions about 75 sentences in the six main policies, used to fine-tune the search model. An AI assistant wrote them. A test checks that none of those sentences is evidence for an evaluation question. As an extra check, every practice question was compared with the 40 by meaning. The closest pair, with a similarity of 0.67, asks how often the logs are checked and how long they are kept.
 
+## Receipts
+
+`receipts/receipts.jsonl` lists 22 made-up files: 18 receipts and 4 that are not receipts, to check that PRISM refuses them. Each record holds the printed lines and the details PRISM should find. The shops do not exist, and every file says "SAMPLE". Two receipts have a wrong total on purpose.
+
+Twelve are for practice and ten are for testing. To draw the files again, run `swift data/receipts/make_samples.swift` from the project folder.
+
 ## Deliberate contradictions
 
 | Question | Topic | One policy says | Another says |

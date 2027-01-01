@@ -3,13 +3,15 @@ import threading
 from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
 from urllib.parse import quote
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
+import app
 import numpy as np
 import pytest
 from app import ROOT, PolicySearch, make_handler
 
 from prism.answering import ModelUnavailable
+from prism.receipts import CannotRead, Row
 
 
 class FakeEmbedder:
@@ -28,6 +30,15 @@ class FakeModel:
     name = "fake"
 
     def complete(self, system, prompt, schema):
+        if "total_line" in schema["properties"]:
+            return {
+                "is_receipt": True,
+                "kind": "meal",
+                "shop_line": 1,
+                "total_line": 3,
+                "item_lines": [2],
+                "alcohol_lines": [2],
+            }
         if "offline" in prompt:
             raise ModelUnavailable("Ollama is not running. Open the Ollama app.")
         lines = [line for line in prompt.splitlines() if line.startswith("[")]
@@ -123,3 +134,51 @@ def test_scores_come_from_the_saved_reports(address):
         rows = [q for q in saved["questions"] if q["category"] == category]
         assert score["outcome_correct"] == sum(q["outcome_correct"] for q in rows)
     assert set(scores) == {"keyword", "semantic", "hybrid"}
+
+
+def send_receipt(address, content, kind="application/octet-stream"):
+    request = Request(f"{address}/api/receipt", content, {"Content-Type": kind})
+    with urlopen(request) as response:
+        return json.load(response)
+
+
+def test_a_receipt_comes_back_with_questions_and_is_then_deleted(address, monkeypatch):
+    seen = []
+
+    def fake_read(path):
+        seen.append((path, path.read_bytes()))
+        return [Row(text, text) for text in ("Test Bar", "Beer 300.00", "Total Rs. 300.00")]
+
+    monkeypatch.setattr(app, "read_rows", fake_read)
+    receipt = send_receipt(address, b"a photo")
+    assert (receipt["shop"], receipt["total"], receipt["adds_up"]) == ("Test Bar", "300.00", True)
+    assert "Is alcohol reimbursable?" in receipt["questions"]
+    path, content = seen[0]
+    assert content == b"a photo"
+    assert not path.exists()
+
+
+def test_receipt_problems_reach_the_page(address, monkeypatch):
+    def refuse(path):
+        raise CannotRead("This PDF has a password.")
+
+    monkeypatch.setattr(app, "read_rows", refuse)
+    with pytest.raises(HTTPError) as error:
+        send_receipt(address, b"locked")
+    assert error.value.code == 422
+    assert json.load(error.value)["error"] == "This PDF has a password."
+
+
+def test_other_websites_cannot_send_receipts(address):
+    with pytest.raises(HTTPError) as error:
+        send_receipt(address, b"a photo", kind="text/plain")
+    assert error.value.code == 400
+
+
+def test_only_sample_receipts_are_served(address):
+    with urlopen(f"{address}/samples/practice-dinner.jpg") as response:
+        assert response.headers["Content-Type"] == "image/jpeg"
+    for name in ("receipts.jsonl", "..%2F..%2FREADME.md", "missing.jpg"):
+        with pytest.raises(HTTPError) as error:
+            urlopen(f"{address}/samples/{name}")
+        assert error.value.code == 404

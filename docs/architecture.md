@@ -8,6 +8,8 @@
 4. **Search.** Any retriever takes a question and returns ranked chunks, each with a citation such as `TRV-001 v3.2, section 6 (Receipts)`.
 5. **Answer.** `answering/answerer.py` takes the five closest sections, asks a local language model to read each policy separately, compares the rules if two policies answer, and checks the result.
 
+A receipt takes its own path, described under [Receipts](#receipts).
+
 ## Concepts
 
 **Retrieval-augmented generation (RAG).** A language model on its own answers from memory and can invent policy. RAG first finds relevant passages, then asks the model to answer from those passages. If retrieval misses the right passage, the answer cannot be grounded, so PRISM builds and measures retrieval first.
@@ -19,6 +21,8 @@
 **Embeddings.** A model turns text into a list of numbers so that texts with similar meaning sit close together. This can match "vacation" with "annual leave", which BM25 cannot.
 
 **Reciprocal rank fusion (RRF).** Keyword and semantic scores use different scales, so they cannot be added directly. RRF uses positions instead: each method gives a chunk 1 / (60 + rank) points, and the points are added up.
+
+**Optical character recognition (OCR).** Turning a picture of text into text a program can use. It gives words and their positions, but not their meaning: it cannot tell a total from a phone number.
 
 **Hit rate, completeness and MRR.** Hit@k asks whether at least one expected passage is in the top k results. Complete@k asks whether all of them are, which matters for conflicts because one side alone is misleading. Mean reciprocal rank (MRR) rewards placing the first correct passage near the top.
 
@@ -50,9 +54,25 @@ Qwen3 4B runs on this computer through Ollama. Three choices matter most:
 
 Ollama keeps recent prompts in memory, and its process grew to about 9 GB during testing. PRISM asks it to unload two minutes after the last question, and every ten questions during an evaluation.
 
+## Receipts
+
+1. **Read the text.** `receipts/read_text.swift` uses Vision and PDFKit, which are part of macOS. It finds the paper in a photo and straightens it. A normal PDF already contains its text, so that is used directly. The program is compiled once, into `artifacts/`.
+2. **Rebuild the rows.** `receipts/text.py` joins an item and its price when they sit at the same height.
+3. **Find the fields.** Qwen3 4B sees numbered rows and answers only with row numbers: which one is the total, which are items, and so on. Code then copies the words and amounts from those rows, so the model cannot invent a figure.
+4. **Check the sum.** Code adds the items, taxes and discounts. If they do not give the printed total, PRISM asks the person to check.
+5. **Suggest questions.** A person picks one, and it goes through the normal answering steps.
+
+**The rupee sign.** Vision does not know ₹. Its English reader often sees a digit, so ₹742 becomes 8742. Its Japanese reader sees a yen sign in the same place. PRISM reads each photo both ways and drops the first digit only when the Japanese reading shows a currency sign followed by the remaining digits.
+
+**Why the questions are fixed.** The first idea was to ask "Can I claim ...?" about every item. On a practice receipt, PRISM answered "No, because Paneer Tikka is not alcohol", which is wrong. A short list of general questions was more reliable.
+
 ## Known limits
 
-- Only Markdown files are supported. PDF, image and receipt parsers will register in `ingestion/loader.py` and return the same `Document` type.
+- Policies must be Markdown files. Only receipts can be photos or PDFs.
+- Receipts can be read only on a Mac, and have been tested only on made-up ones.
+- A correct sum is strong evidence but not proof. If one item and its total are misread in the same way, they still match.
+- PRISM does not yet compare a receipt's amounts or date with the policy limits.
+- A date such as 05/12/2026 is read as 5 December, as in India.
 - Search does not enforce document classification. Access control is needed before any real use.
 - Answers can be wrong even with a real quote. The checks cover quotes and numbers, not reasoning.
 - "No policy mentions this" can turn into a confident "no", as in Q33.

@@ -4,7 +4,7 @@ Multimodal enterprise document intelligence and verified RAG.
 
 PRISM answers questions about company policies using only what the policies say. The goal is a system that cites the exact section behind each answer, says so when the documents do not cover a question, and raises a flag when two documents disagree.
 
-**Status: cited answers.** PRISM finds the relevant policy sections, writes a short answer with a model that runs on your own computer, and shows the sentence behind it. It points out when two policies disagree and says so when it finds no answer. It still makes mistakes, which are [measured below](#written-answer-results).
+**Status: cited answers and receipts.** PRISM finds the relevant policy sections, writes a short answer with a model that runs on your own computer, and shows the sentence behind it. It points out when two policies disagree and says so when it finds no answer. It also reads photos and PDFs of receipts and suggests policy questions about them. It still makes mistakes, which are [measured below](#written-answer-results).
 
 ## Architecture
 
@@ -14,10 +14,12 @@ flowchart TD
     parse --> chunk["Chunk and add metadata"]
     chunk --> keyword["Keyword index (BM25)"]
     chunk --> vectors["Vector embeddings (MiniLM)"]
-    question["User question or receipt"] --> extract["Extract relevant information"]
+    receipt["Receipt photo or PDF"] --> extract["Read text (macOS) and find fields (Qwen3 4B)"]
+    extract --> sums["Check that the amounts add up"]
+    sums --> question["User question"]
     keyword --> hybrid["Hybrid retrieval"]
     vectors --> hybrid
-    extract --> hybrid
+    question --> hybrid
     vectors --> read["Read each policy (Qwen3 4B)"]
     read --> compare["Compare rules between policies"]
     compare --> verified{"Evidence verified?"}
@@ -27,11 +29,11 @@ flowchart TD
 
     classDef built fill:#1b7f4d,stroke:#0f5132,color:#ffffff
     classDef planned fill:#57606a,stroke:#32383f,color:#ffffff
-    class docs,parse,chunk,keyword,vectors,question,hybrid,read,compare,verified,answer,withheld built
-    class extract,review planned
+    class docs,parse,chunk,keyword,vectors,receipt,extract,sums,question,hybrid,read,compare,verified,answer,withheld built
+    class review planned
 ```
 
-Green is built and tested. Grey is planned. Questions currently go straight to retrieval, and answers use search by meaning. [docs/architecture.md](docs/architecture.md) explains the design and the concepts behind it.
+Green is built and tested. Grey is planned. Answers use search by meaning. A receipt leads to suggested questions, and a person chooses which to ask. [docs/architecture.md](docs/architecture.md) explains the design and the concepts behind it.
 
 ## Quick start
 
@@ -63,6 +65,12 @@ ollama pull qwen3:4b
 prism ask "Can I use public Wi-Fi if the VPN is on?"
 ```
 
+Read a receipt (Mac only, and nothing extra to download if you have Apple's command line tools):
+
+```bash
+prism receipt data/receipts/practice-dinner.jpg
+```
+
 To do the same in a browser, see [web/README.md](web/README.md).
 
 Other commands:
@@ -73,6 +81,7 @@ Other commands:
 | `prism evaluate --method hybrid` | Measures one method (`keyword`, `semantic`, `hybrid` or `trained`) and writes its file in `reports/` |
 | `prism train` | Fine-tunes a copy of MiniLM on the practice questions |
 | `prism evaluate-answers` | Writes an answer to all 40 questions and saves them in `reports/answers.json` |
+| `prism evaluate-receipts` | Reads the test receipts and saves the scores in `reports/receipts.json` |
 | `pytest` | Runs the tests |
 | `ruff check .` | Checks code style |
 
@@ -131,12 +140,29 @@ These figures come from one run of `prism evaluate-answers` on the 40 questions,
 
 The prompts were written using 14 separate practice questions about three other made-up policies, in [data/development/](data/development/), and were not changed after the 40-question run. The choice to answer from search by meaning did come from the retrieval results above, on the same 40 questions. On the practice set PRISM chose the right behaviour 14 out of 14 times, but one of those answers was wrong: it told someone who passed their test last year that they could take a pool car.
 
+## Receipt results
+
+These figures come from `prism evaluate-receipts` on 8 made-up test receipts: 5 photos, 2 PDFs and 1 scan. The middle (median) time was 3.3 seconds.
+
+| Detail | Exactly right |
+|---|---|
+| Shop, date, total, currency, kind of expense, alcohol, whether the amounts add up | 8 of 8 each |
+| Every item with its price | 7 of 8 |
+| **Every detail right** | **7 of 8** |
+
+The miss left a packing charge out of the items. PRISM also refused both files that were not receipts.
+
+**The first version did much worse.** Its one test run got every detail right on only 1 of 7 receipts, and that run is kept in [reports/receipts-first-run.json](reports/receipts-first-run.json). The biggest problem was the rupee sign: macOS does not know it and read ₹640 as 2640. Those receipts then became practice material for the fixes, and 10 new files were drawn for the second test, which was run once. [docs/architecture.md](docs/architecture.md#receipts) explains the fix.
+
+Read this with care too. The same AI assistant built the reader and drew the receipts, and it had seen the first failures. The photos are computer-made: tilted, shaded and slightly blurred, but not crumpled, faded or handwritten. Real receipts will be harder.
+
 ## Project structure
 
 ```text
 data/policies/       Six fictional policies
 data/evaluation/     40 questions with the expected evidence
 data/development/    Separate practice policies and questions for writing prompts
+data/receipts/       Made-up receipts with the right details, and the script that draws them
 data/training/       162 practice questions for fine-tuning
 docs/                Architecture, design decisions and the fine-tuning experiment
 reports/             Measured results
@@ -145,11 +171,12 @@ src/prism/
   ingestion/         Loading, metadata validation, chunking
   retrieval/         Retriever contract, BM25, semantic and hybrid retrieval
   answering/         Local model, answer writing and evidence checks
+  receipts/          Reading photos and PDFs of receipts
   evaluation/        Question loading and metrics
   training/          Practice questions and fine-tuning
   cli.py             The prism command
 tests/               Automated tests
-web/                 Local page for asking questions and comparing search methods
+web/                 Local page for asking questions, reading receipts and comparing searches
 ```
 
 ## Data
@@ -158,6 +185,7 @@ Kaveri Ridge Technologies and its policies are invented for this project. [data/
 
 ## Roadmap
 
-1. Add PDF and image input, starting with receipts.
+1. Compare a receipt's amounts and dates with the policy limits automatically.
 2. Check the reasoning in an answer, not only its quotes and numbers.
-3. Send unsupported, conflicting and withheld cases to a person.
+3. Read policies from PDF files.
+4. Send unsupported, conflicting and withheld cases to a person.
