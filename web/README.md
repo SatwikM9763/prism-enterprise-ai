@@ -1,6 +1,6 @@
 # PRISM search page
 
-A local web page for asking PRISM questions. It writes a short answer and shows the policy sentence behind it. Below that, you can compare three ways to search: by the same words, by meaning, and both together. You can also choose a photo or PDF of a receipt. PRISM lists the shop, date, items and total, checks the sum, and suggests policy questions to ask. The scores at the bottom come from the saved files in `reports/`.
+A local web page for asking PRISM questions. It writes a short answer and shows the policy sentence behind it. Below that, you can compare three ways to search: by the same words, by meaning, and both together. You can also choose a photo or PDF of a receipt. PRISM lists the shop, date, items and total, checks the sum, and compares the receipt with the policy limits. Each result is marked as a problem, a disagreement between policies, something to check, or a fit, with the policy rule behind it. The scores at the bottom come from the saved files in `reports/`.
 
 Written answers need the Ollama app and its `qwen3:4b` model. An answer usually takes 5 to 20 seconds.
 
@@ -24,7 +24,7 @@ The page opens at http://127.0.0.1:8127. Keep the Terminal window open while you
 
 | File | What it does |
 |---|---|
-| `app.py` | Runs the search, writes the answers, reads receipts and serves the page, on this computer only |
+| `app.py` | Runs the search, writes the answers, reads and checks receipts, and serves the page, on this computer only |
 | `index.html` | The page you see |
 | `open-prism.command` | Starts `app.py` with a double-click |
 | `test_app.py` | Tests: `.venv/bin/python -m pytest web` |

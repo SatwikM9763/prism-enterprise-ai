@@ -1,0 +1,836 @@
+{
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "group": "policy-test",
+  "receipts": 10,
+  "checks": 30,
+  "checks_correct": 28,
+  "by_verdict": {
+    "problem": {
+      "expected": 5,
+      "correct": 5
+    },
+    "fits": {
+      "expected": 17,
+      "correct": 16
+    },
+    "check": {
+      "expected": 7,
+      "correct": 6
+    },
+    "conflict": {
+      "expected": 1,
+      "correct": 1
+    }
+  },
+  "unexpected_findings": 1,
+  "receipts_all_correct": 9,
+  "results": [
+    {
+      "id": "policy-hotel-over",
+      "look": "pdf",
+      "expected": {
+        "Hotel limit": "problem",
+        "Itemised receipt": "fits",
+        "Claim deadline": "fits"
+      },
+      "correct": {
+        "Hotel limit": true,
+        "Itemised receipt": true,
+        "Claim deadline": true
+      },
+      "unexpected": {},
+      "read_correctly": true,
+      "found": {
+        "shop": "Velvet Pelican Hotel",
+        "date": "2026-12-23",
+        "total": "20060.00",
+        "currency": "INR",
+        "kind": "hotel",
+        "items": [
+          [
+            "Room, 2 nights",
+            "17000.00"
+          ]
+        ],
+        "alcohol": [],
+        "adds_up": true,
+        "headline": "1 problem found",
+        "findings": [
+          {
+            "topic": "Hotel limit",
+            "verdict": "problem",
+            "text": "₹8,500 a night before tax is ₹1,000 over the ₹7,500 limit for Mumbai.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "3",
+                "heading": "Hotels",
+                "quote": "The nightly hotel limit is ₹7,500 in metro cities and ₹5,000 in all other Indian cities, excluding taxes."
+              }
+            ]
+          },
+          {
+            "topic": "Itemised receipt",
+            "verdict": "fits",
+            "text": "It lists what was bought, as required above ₹500.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "6",
+                "heading": "Receipts",
+                "quote": "An itemised receipt is required for every expense above ₹500."
+              }
+            ]
+          },
+          {
+            "topic": "Claim deadline",
+            "verdict": "fits",
+            "text": "Claim it by 7 January 2027. That meets both the 15-day and 30-day deadlines.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "7",
+                "heading": "Submitting claims",
+                "quote": "Expense claims must be submitted within 30 days of the date the expense was incurred."
+              },
+              {
+                "policy": "Procurement and Vendor Management Policy",
+                "section": "6",
+                "heading": "Reimbursing personal payments",
+                "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+              }
+            ]
+          }
+        ]
+      },
+      "problem": ""
+    },
+    {
+      "id": "policy-hotel-small-city",
+      "look": "photo",
+      "expected": {
+        "Hotel limit": "problem",
+        "Itemised receipt": "fits",
+        "Claim deadline": "fits"
+      },
+      "correct": {
+        "Hotel limit": true,
+        "Itemised receipt": true,
+        "Claim deadline": true
+      },
+      "unexpected": {},
+      "read_correctly": true,
+      "found": {
+        "shop": "Marigold Sparrow Inn",
+        "date": "2026-12-22",
+        "total": "21948.00",
+        "currency": "INR",
+        "kind": "hotel",
+        "items": [
+          [
+            "Standard Room",
+            "18600.00"
+          ]
+        ],
+        "alcohol": [],
+        "adds_up": true,
+        "headline": "1 problem found",
+        "findings": [
+          {
+            "topic": "Hotel limit",
+            "verdict": "problem",
+            "text": "₹6,200 a night before tax is ₹1,200 over the ₹5,000 limit for Lucknow.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "3",
+                "heading": "Hotels",
+                "quote": "The nightly hotel limit is ₹7,500 in metro cities and ₹5,000 in all other Indian cities, excluding taxes."
+              }
+            ]
+          },
+          {
+            "topic": "Itemised receipt",
+            "verdict": "fits",
+            "text": "It lists what was bought, as required above ₹500.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "6",
+                "heading": "Receipts",
+                "quote": "An itemised receipt is required for every expense above ₹500."
+              }
+            ]
+          },
+          {
+            "topic": "Claim deadline",
+            "verdict": "fits",
+            "text": "Claim it by 6 January 2027. That meets both the 15-day and 30-day deadlines.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "7",
+                "heading": "Submitting claims",
+                "quote": "Expense claims must be submitted within 30 days of the date the expense was incurred."
+              },
+              {
+                "policy": "Procurement and Vendor Management Policy",
+                "section": "6",
+                "heading": "Reimbursing personal payments",
+                "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+              }
+            ]
+          }
+        ]
+      },
+      "problem": ""
+    },
+    {
+      "id": "policy-hotel-metro-unsure",
+      "look": "photo",
+      "expected": {
+        "Hotel limit": "check",
+        "Itemised receipt": "fits",
+        "Claim deadline": "fits"
+      },
+      "correct": {
+        "Hotel limit": true,
+        "Itemised receipt": true,
+        "Claim deadline": true
+      },
+      "unexpected": {},
+      "read_correctly": true,
+      "found": {
+        "shop": "Cactus Comet Suites",
+        "date": "2026-12-28",
+        "total": "8024.00",
+        "currency": "INR",
+        "kind": "hotel",
+        "items": [
+          [
+            "Room charge, 1 night",
+            "6800.00"
+          ]
+        ],
+        "alcohol": [],
+        "adds_up": true,
+        "headline": "No problem found, but a person should check",
+        "findings": [
+          {
+            "topic": "Hotel limit",
+            "verdict": "check",
+            "text": "₹6,800 a night before tax is over the ₹5,000 limit but within the ₹7,500 metro limit. The policy does not say if Bengaluru is a metro city.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "3",
+                "heading": "Hotels",
+                "quote": "The nightly hotel limit is ₹7,500 in metro cities and ₹5,000 in all other Indian cities, excluding taxes."
+              }
+            ]
+          },
+          {
+            "topic": "Itemised receipt",
+            "verdict": "fits",
+            "text": "It lists what was bought, as required above ₹500.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "6",
+                "heading": "Receipts",
+                "quote": "An itemised receipt is required for every expense above ₹500."
+              }
+            ]
+          },
+          {
+            "topic": "Claim deadline",
+            "verdict": "fits",
+            "text": "Claim it by 12 January 2027. That meets both the 15-day and 30-day deadlines.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "7",
+                "heading": "Submitting claims",
+                "quote": "Expense claims must be submitted within 30 days of the date the expense was incurred."
+              },
+              {
+                "policy": "Procurement and Vendor Management Policy",
+                "section": "6",
+                "heading": "Reimbursing personal payments",
+                "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+              }
+            ]
+          }
+        ]
+      },
+      "problem": ""
+    },
+    {
+      "id": "policy-hotel-london",
+      "look": "pdf",
+      "expected": {
+        "Hotel limit": "check",
+        "Claim deadline": "fits"
+      },
+      "correct": {
+        "Hotel limit": true,
+        "Claim deadline": true
+      },
+      "unexpected": {},
+      "read_correctly": true,
+      "found": {
+        "shop": "The Foggy Teapot Hotel",
+        "date": "2026-12-18",
+        "total": "170.40",
+        "currency": "GBP",
+        "kind": "hotel",
+        "items": [
+          [
+            "Double room, 1 night",
+            "142.00"
+          ]
+        ],
+        "alcohol": [],
+        "adds_up": true,
+        "headline": "No problem found, but a person should check",
+        "findings": [
+          {
+            "topic": "Hotel limit",
+            "verdict": "check",
+            "text": "This hotel is outside India. The policy gives no amount, so ask the travel desk what limit it set for this city.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "3",
+                "heading": "Hotels",
+                "quote": "For international trips, the travel desk sets the limit for each city before booking."
+              }
+            ]
+          },
+          {
+            "topic": "Claim deadline",
+            "verdict": "fits",
+            "text": "Claim it by 2 January 2027. That meets both the 15-day and 30-day deadlines.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "7",
+                "heading": "Submitting claims",
+                "quote": "Expense claims must be submitted within 30 days of the date the expense was incurred."
+              },
+              {
+                "policy": "Procurement and Vendor Management Policy",
+                "section": "6",
+                "heading": "Reimbursing personal payments",
+                "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+              }
+            ]
+          }
+        ]
+      },
+      "problem": ""
+    },
+    {
+      "id": "policy-hotel-no-nights",
+      "look": "scan",
+      "expected": {
+        "Hotel limit": "check",
+        "Itemised receipt": "fits",
+        "Claim deadline": "fits"
+      },
+      "correct": {
+        "Hotel limit": false,
+        "Itemised receipt": false,
+        "Claim deadline": true
+      },
+      "unexpected": {
+        "Amounts": "check"
+      },
+      "read_correctly": false,
+      "found": {
+        "shop": "Painted Camel Lodge",
+        "date": "2026-12-29",
+        "total": "13440.00",
+        "currency": "INR",
+        "kind": "hotel",
+        "items": [],
+        "alcohol": [],
+        "adds_up": false,
+        "headline": "No problem found, but a person should check",
+        "findings": [
+          {
+            "topic": "Amounts",
+            "verdict": "check",
+            "text": "PRISM found a total but no items, so PRISM did not compare them with any limit.",
+            "sources": []
+          },
+          {
+            "topic": "Itemised receipt",
+            "verdict": "check",
+            "text": "An itemised receipt is needed above ₹500, and PRISM found no items.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "6",
+                "heading": "Receipts",
+                "quote": "An itemised receipt is required for every expense above ₹500."
+              }
+            ]
+          },
+          {
+            "topic": "Claim deadline",
+            "verdict": "fits",
+            "text": "Claim it by 13 January 2027. That meets both the 15-day and 30-day deadlines.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "7",
+                "heading": "Submitting claims",
+                "quote": "Expense claims must be submitted within 30 days of the date the expense was incurred."
+              },
+              {
+                "policy": "Procurement and Vendor Management Policy",
+                "section": "6",
+                "heading": "Reimbursing personal payments",
+                "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+              }
+            ]
+          }
+        ]
+      },
+      "problem": ""
+    },
+    {
+      "id": "policy-dinner-beer",
+      "look": "photo",
+      "expected": {
+        "Alcohol": "problem",
+        "Meal allowance": "fits",
+        "Itemised receipt": "fits",
+        "Claim deadline": "fits"
+      },
+      "correct": {
+        "Alcohol": true,
+        "Meal allowance": true,
+        "Itemised receipt": true,
+        "Claim deadline": true
+      },
+      "unexpected": {},
+      "read_correctly": true,
+      "found": {
+        "shop": "BISCUIT & BRASS",
+        "date": "2026-12-26",
+        "total": "1722.00",
+        "currency": "INR",
+        "kind": "meal",
+        "items": [
+          [
+            "Chicken Steak",
+            "780.00"
+          ],
+          [
+            "Caesar Salad",
+            "410.00"
+          ],
+          [
+            "Wheat Beer",
+            "450.00"
+          ]
+        ],
+        "alcohol": [
+          "Wheat Beer"
+        ],
+        "adds_up": true,
+        "headline": "1 problem found",
+        "findings": [
+          {
+            "topic": "Alcohol",
+            "verdict": "problem",
+            "text": "Leave out Wheat Beer (₹450). Alcohol is not paid back.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "4",
+                "heading": "Meals and daily allowance",
+                "quote": "Alcohol is not reimbursable."
+              }
+            ]
+          },
+          {
+            "topic": "Meal allowance",
+            "verdict": "fits",
+            "text": "Without the alcohol, ₹1,272 is within the ₹1,500 daily allowance. Your other meals that day count towards it too.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "4",
+                "heading": "Meals and daily allowance",
+                "quote": "The daily meal allowance is ₹1,500 for domestic travel and USD 60 for international travel."
+              }
+            ]
+          },
+          {
+            "topic": "Itemised receipt",
+            "verdict": "fits",
+            "text": "It lists what was bought, as required above ₹500.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "6",
+                "heading": "Receipts",
+                "quote": "An itemised receipt is required for every expense above ₹500."
+              }
+            ]
+          },
+          {
+            "topic": "Claim deadline",
+            "verdict": "fits",
+            "text": "Claim it by 10 January 2027. That meets both the 15-day and 30-day deadlines.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "7",
+                "heading": "Submitting claims",
+                "quote": "Expense claims must be submitted within 30 days of the date the expense was incurred."
+              },
+              {
+                "policy": "Procurement and Vendor Management Policy",
+                "section": "6",
+                "heading": "Reimbursing personal payments",
+                "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+              }
+            ]
+          }
+        ]
+      },
+      "problem": ""
+    },
+    {
+      "id": "policy-dinner-over",
+      "look": "photo",
+      "expected": {
+        "Meal allowance": "problem",
+        "Itemised receipt": "fits",
+        "Claim deadline": "fits"
+      },
+      "correct": {
+        "Meal allowance": true,
+        "Itemised receipt": true,
+        "Claim deadline": true
+      },
+      "unexpected": {},
+      "read_correctly": true,
+      "found": {
+        "shop": "Thunder Tamarind",
+        "date": "2026-12-30",
+        "total": "2677.50",
+        "currency": "INR",
+        "kind": "meal",
+        "items": [
+          [
+            "Seafood Platter",
+            "1650.00"
+          ],
+          [
+            "Prawn Curry",
+            "720.00"
+          ],
+          [
+            "Steamed Rice",
+            "180.00"
+          ]
+        ],
+        "alcohol": [],
+        "adds_up": true,
+        "headline": "1 problem found",
+        "findings": [
+          {
+            "topic": "Meal allowance",
+            "verdict": "problem",
+            "text": "₹2,677.50 is ₹1,177.50 over the ₹1,500 daily allowance for one person. The receipt does not say how many people ate.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "4",
+                "heading": "Meals and daily allowance",
+                "quote": "The daily meal allowance is ₹1,500 for domestic travel and USD 60 for international travel."
+              }
+            ]
+          },
+          {
+            "topic": "Itemised receipt",
+            "verdict": "fits",
+            "text": "It lists what was bought, as required above ₹500.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "6",
+                "heading": "Receipts",
+                "quote": "An itemised receipt is required for every expense above ₹500."
+              }
+            ]
+          },
+          {
+            "topic": "Claim deadline",
+            "verdict": "fits",
+            "text": "Claim it by 14 January 2027. That meets both the 15-day and 30-day deadlines.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "7",
+                "heading": "Submitting claims",
+                "quote": "Expense claims must be submitted within 30 days of the date the expense was incurred."
+              },
+              {
+                "policy": "Procurement and Vendor Management Policy",
+                "section": "6",
+                "heading": "Reimbursing personal payments",
+                "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+              }
+            ]
+          }
+        ]
+      },
+      "problem": ""
+    },
+    {
+      "id": "policy-taxi-old",
+      "look": "photo",
+      "expected": {
+        "Travel": "check",
+        "Claim deadline": "conflict"
+      },
+      "correct": {
+        "Travel": true,
+        "Claim deadline": true
+      },
+      "unexpected": {},
+      "read_correctly": true,
+      "found": {
+        "shop": "Purple Otter Taxis",
+        "date": "2026-12-11",
+        "total": "447.00",
+        "currency": "INR",
+        "kind": "transport",
+        "items": [
+          [
+            "Trip fare",
+            "412.00"
+          ],
+          [
+            "Toll",
+            "35.00"
+          ]
+        ],
+        "alcohol": [],
+        "adds_up": true,
+        "headline": "Two policies disagree about this",
+        "findings": [
+          {
+            "topic": "Claim deadline",
+            "verdict": "conflict",
+            "text": "This is 21 days old and the policies give different deadlines. Procurement and Vendor Management Policy: 15 days. Travel and Expense Policy: 30 days, which ends on 10 January 2027. Ask Finance which applies.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "7",
+                "heading": "Submitting claims",
+                "quote": "Expense claims must be submitted within 30 days of the date the expense was incurred."
+              },
+              {
+                "policy": "Procurement and Vendor Management Policy",
+                "section": "6",
+                "heading": "Reimbursing personal payments",
+                "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+              }
+            ]
+          },
+          {
+            "topic": "Travel",
+            "verdict": "check",
+            "text": "There is no money limit for taxis, but only trips between the airport, hotel and work site are covered. Check that this was one.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "5",
+                "heading": "Local transport",
+                "quote": "Employees may claim taxis and ride-hailing trips between the airport, hotel and work site."
+              }
+            ]
+          }
+        ]
+      },
+      "problem": ""
+    },
+    {
+      "id": "policy-chairs",
+      "look": "pdf",
+      "expected": {
+        "Claim deadline": "problem",
+        "Approval": "check",
+        "Items": "check",
+        "Itemised receipt": "fits"
+      },
+      "correct": {
+        "Claim deadline": true,
+        "Approval": true,
+        "Items": true,
+        "Itemised receipt": true
+      },
+      "unexpected": {},
+      "read_correctly": false,
+      "found": {
+        "shop": "Wobble-Free Furniture",
+        "date": "2026-11-15",
+        "total": "36344.00",
+        "currency": "INR",
+        "kind": "other",
+        "items": [
+          [
+            "Office chair x",
+            "30000.00"
+          ]
+        ],
+        "alcohol": [],
+        "adds_up": true,
+        "headline": "1 problem found",
+        "findings": [
+          {
+            "topic": "Claim deadline",
+            "verdict": "problem",
+            "text": "This is 47 days old. Even the longer deadline of 30 days ended on 15 December 2026.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "7",
+                "heading": "Submitting claims",
+                "quote": "Expense claims must be submitted within 30 days of the date the expense was incurred."
+              },
+              {
+                "policy": "Procurement and Vendor Management Policy",
+                "section": "6",
+                "heading": "Reimbursing personal payments",
+                "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+              }
+            ]
+          },
+          {
+            "topic": "Approval",
+            "verdict": "check",
+            "text": "₹36,344 needs the approval of the department head.",
+            "sources": [
+              {
+                "policy": "Procurement and Vendor Management Policy",
+                "section": "2",
+                "heading": "Approval limits",
+                "quote": "Purchases above ₹25,000 and up to ₹5,00,000 need the approval of the department head."
+              }
+            ]
+          },
+          {
+            "topic": "Items",
+            "verdict": "check",
+            "text": "PRISM checks the amount and date of a purchase, not what was bought. Ask it a question about the item above.",
+            "sources": []
+          },
+          {
+            "topic": "Itemised receipt",
+            "verdict": "fits",
+            "text": "It lists what was bought, as required above ₹500.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "6",
+                "heading": "Receipts",
+                "quote": "An itemised receipt is required for every expense above ₹500."
+              }
+            ]
+          }
+        ]
+      },
+      "problem": ""
+    },
+    {
+      "id": "policy-lunch-bad-total",
+      "look": "photo",
+      "expected": {
+        "Amounts": "check",
+        "Itemised receipt": "fits",
+        "Claim deadline": "fits"
+      },
+      "correct": {
+        "Amounts": true,
+        "Itemised receipt": true,
+        "Claim deadline": true
+      },
+      "unexpected": {},
+      "read_correctly": true,
+      "found": {
+        "shop": "NOODLE NEBULA",
+        "date": "2026-12-31",
+        "total": "790.00",
+        "currency": "INR",
+        "kind": "meal",
+        "items": [
+          [
+            "Hakka Noodles",
+            "340.00"
+          ],
+          [
+            "Spring Rolls",
+            "260.00"
+          ],
+          [
+            "Lemon Tea",
+            "90.00"
+          ]
+        ],
+        "alcohol": [],
+        "adds_up": false,
+        "headline": "No problem found, but a person should check",
+        "findings": [
+          {
+            "topic": "Amounts",
+            "verdict": "check",
+            "text": "The amounts on this receipt do not add up to its total, so PRISM did not compare them with any limit.",
+            "sources": []
+          },
+          {
+            "topic": "Itemised receipt",
+            "verdict": "fits",
+            "text": "It lists what was bought, as required above ₹500.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "6",
+                "heading": "Receipts",
+                "quote": "An itemised receipt is required for every expense above ₹500."
+              }
+            ]
+          },
+          {
+            "topic": "Claim deadline",
+            "verdict": "fits",
+            "text": "Claim it by 15 January 2027. That meets both the 15-day and 30-day deadlines.",
+            "sources": [
+              {
+                "policy": "Travel and Expense Policy",
+                "section": "7",
+                "heading": "Submitting claims",
+                "quote": "Expense claims must be submitted within 30 days of the date the expense was incurred."
+              },
+              {
+                "policy": "Procurement and Vendor Management Policy",
+                "section": "6",
+                "heading": "Reimbursing personal payments",
+                "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+              }
+            ]
+          }
+        ]
+      },
+      "problem": ""
+    }
+  ]
+}

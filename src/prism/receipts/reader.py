@@ -47,6 +47,7 @@ class ReceiptItem:
     name: str
     amount: Decimal
     alcohol: bool = False  # Worth pointing out, because travel policies often exclude it.
+    row: str = ""  # The whole printed row, which may hold a quantity such as "3 x".
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,6 +60,7 @@ class Receipt:
     items: tuple[ReceiptItem, ...]
     extras: tuple[ReceiptItem, ...]  # Taxes, charges and discounts. Discounts are negative.
     total_row: str  # The printed row, so a person can compare it with the receipt.
+    rows: tuple[str, ...] = ()  # Everything printed, to look up details such as the city.
 
     @property
     def sum_of_parts(self) -> Decimal:
@@ -207,7 +209,7 @@ class ReceiptReader:
                 amount = _amount(row)
                 if amount is not None and not _SUBTOTAL.search(row.text):
                     alcohol = number in (reply.get("alcohol_lines") or [])
-                    chosen[number] = ReceiptItem(_name(row), amount, alcohol)
+                    chosen[number] = ReceiptItem(_name(row), amount, alcohol, row.text)
             return chosen
 
         found = parts("item_lines") if total is not None else {}
@@ -231,6 +233,7 @@ class ReceiptReader:
             items=tuple(items[n] for n in sorted(items)),
             extras=tuple(changes[n] for n in sorted(changes)),
             total_row=total_row.text,
+            rows=tuple(row.text for row in rows),
         )
 
 

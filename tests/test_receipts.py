@@ -154,7 +154,7 @@ def test_suggested_questions_fit_the_receipt():
 
 def test_sample_records_match_their_files():
     samples = [json.loads(line) for line in SAMPLES.read_text(encoding="utf-8").splitlines()]
-    assert len(samples) == 22
+    assert len(samples) == 32
     for sample in samples:
         assert (SAMPLES.parent / sample["file"]).is_file()
         assert any(line[0].startswith("SAMPLE - ") for line in sample["lines"])

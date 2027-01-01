@@ -153,6 +153,9 @@ def test_a_receipt_comes_back_with_questions_and_is_then_deleted(address, monkey
     receipt = send_receipt(address, b"a photo")
     assert (receipt["shop"], receipt["total"], receipt["adds_up"]) == ("Test Bar", "300.00", True)
     assert "Is alcohol reimbursable?" in receipt["questions"]
+    alcohol = receipt["checks"]["findings"][0]
+    assert (alcohol["topic"], alcohol["verdict"]) == ("Alcohol", "problem")
+    assert alcohol["sources"][0]["quote"] == "Alcohol is not reimbursable."
     path, content = seen[0]
     assert content == b"a photo"
     assert not path.exists()

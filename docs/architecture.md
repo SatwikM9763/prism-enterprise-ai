@@ -60,18 +60,46 @@ Ollama keeps recent prompts in memory, and its process grew to about 9 GB during
 2. **Rebuild the rows.** `receipts/text.py` joins an item and its price when they sit at the same height.
 3. **Find the fields.** Qwen3 4B sees numbered rows and answers only with row numbers: which one is the total, which are items, and so on. Code then copies the words and amounts from those rows, so the model cannot invent a figure.
 4. **Check the sum.** Code adds the items, taxes and discounts. If they do not give the printed total, PRISM asks the person to check.
-5. **Suggest questions.** A person picks one, and it goes through the normal answering steps.
+5. **Compare with the policies.** Code checks the amounts and the date against the policy limits, as described below.
+6. **Suggest questions.** A person picks one, and it goes through the normal answering steps.
 
 **The rupee sign.** Vision does not know ₹. Its English reader often sees a digit, so ₹742 becomes 8742. Its Japanese reader sees a yen sign in the same place. PRISM reads each photo both ways and drops the first digit only when the Japanese reading shows a currency sign followed by the remaining digits.
 
 **Why the questions are fixed.** The first idea was to ask "Can I claim ...?" about every item. On a practice receipt, PRISM answered "No, because Paneer Tikka is not alcohol", which is wrong. A short list of general questions was more reliable.
+
+## Comparing a receipt with the policies
+
+`receipts/checks.py` does this without an AI model. The model is useful for reading, but "is 8,500 more than 7,500?" is a question that code always gets right.
+
+**The limits are not written in the code.** PRISM finds the sentence that holds each limit and reads the number from it. If Finance changes ₹7,500 to ₹9,000 in the policy, the check changes too. If a sentence is reworded so much that PRISM no longer finds it, PRISM says that it did not check that rule.
+
+| Check | Rule | When a person is asked |
+|---|---|---|
+| Hotel | Nightly limit, before tax | City, nights, rooms or tax are unclear and it matters, or the hotel is abroad |
+| Meal | Daily allowance, without alcohol | The country or currency is unclear, or the money is not rupees or US dollars |
+| Alcohol | Not reimbursable | |
+| Travel | Taxi, own car, train and flight, and fines | Always, except for fines, because the receipt does not show the reason for the trip |
+| Purchase | Who must approve it | Above the reporting manager's limit, and always about what was bought |
+| Large claim | Above ₹50,000 | The department head must approve it too |
+| Itemised receipt | Above ₹500 | PRISM found no items |
+| Deadline | 15 or 30 days | The date is missing or in the future |
+
+**When something is unknown, PRISM works out the lowest and highest possible amount.** If both are inside the limit, it fits. If both are over, it is a problem. Otherwise a person decides. For example, a ₹4,000 room is fine in any Indian city, so it does not matter that the city is unreadable.
+
+**Metro cities.** The policy gives metros a higher limit but never lists them. PRISM treats Delhi, Mumbai, Kolkata and Chennai as metros. For Bengaluru, Hyderabad, Pune and Ahmedabad, where lists differ, it asks a person if the price is between the two limits. This is a choice made in the code, and Finance should confirm it.
+
+**Disagreeing policies.** The travel policy allows 30 days to claim and the procurement policy 15. Between day 16 and day 30, PRISM shows both and does not pick one.
 
 ## Known limits
 
 - Policies must be Markdown files. Only receipts can be photos or PDFs.
 - Receipts can be read only on a Mac, and have been tested only on made-up ones.
 - A correct sum is strong evidence but not proof. If one item and its total are misread in the same way, they still match.
-- PRISM does not yet compare a receipt's amounts or date with the policy limits.
+- Only the rules in the table above are checked on a receipt. Others, such as the rules on software or home internet, are not.
+- Receipts are checked one at a time, so PRISM does not add up several meals from one day or notice a purchase that was split.
+- A meal is compared with the allowance for one person.
+- A receipt in rupees is taken to be from India unless it names a foreign place that PRISM knows.
+- If the reader misses an alcoholic drink, the check misses it too.
 - A date such as 05/12/2026 is read as 5 December, as in India.
 - Search does not enforce document classification. Access control is needed before any real use.
 - Answers can be wrong even with a real quote. The checks cover quotes and numbers, not reasoning.

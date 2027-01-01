@@ -4,7 +4,7 @@ Multimodal enterprise document intelligence and verified RAG.
 
 PRISM answers questions about company policies using only what the policies say. The goal is a system that cites the exact section behind each answer, says so when the documents do not cover a question, and raises a flag when two documents disagree.
 
-**Status: cited answers and receipts.** PRISM finds the relevant policy sections, writes a short answer with a model that runs on your own computer, and shows the sentence behind it. It points out when two policies disagree and says so when it finds no answer. It also reads photos and PDFs of receipts and suggests policy questions about them. It still makes mistakes, which are [measured below](#written-answer-results).
+**Status: cited answers and receipt checks.** PRISM finds the relevant policy sections, writes a short answer with a model that runs on your own computer, and shows the sentence behind it. It points out when two policies disagree and says so when it finds no answer. It also reads photos and PDFs of receipts and compares them with the policy limits, such as the nightly hotel limit. It still makes mistakes, which are [measured below](#written-answer-results).
 
 ## Architecture
 
@@ -16,7 +16,10 @@ flowchart TD
     chunk --> vectors["Vector embeddings (MiniLM)"]
     receipt["Receipt photo or PDF"] --> extract["Read text (macOS) and find fields (Qwen3 4B)"]
     extract --> sums["Check that the amounts add up"]
-    sums --> question["User question"]
+    sums --> limits["Compare with policy limits (code)"]
+    parse --> limits
+    limits --> findings["Problem, fits, or ask a person"]
+    question["User question"]
     keyword --> hybrid["Hybrid retrieval"]
     vectors --> hybrid
     question --> hybrid
@@ -29,11 +32,11 @@ flowchart TD
 
     classDef built fill:#1b7f4d,stroke:#0f5132,color:#ffffff
     classDef planned fill:#57606a,stroke:#32383f,color:#ffffff
-    class docs,parse,chunk,keyword,vectors,receipt,extract,sums,question,hybrid,read,compare,verified,answer,withheld built
+    class docs,parse,chunk,keyword,vectors,receipt,extract,sums,limits,findings,question,hybrid,read,compare,verified,answer,withheld built
     class review planned
 ```
 
-Green is built and tested. Grey is planned. Answers use search by meaning. A receipt leads to suggested questions, and a person chooses which to ask. [docs/architecture.md](docs/architecture.md) explains the design and the concepts behind it.
+Green is built and tested. Grey is planned. Answers use search by meaning. A receipt is compared with the policy limits by plain code, and PRISM also suggests questions to ask about it. [docs/architecture.md](docs/architecture.md) explains the design and the concepts behind it.
 
 ## Quick start
 
@@ -65,7 +68,7 @@ ollama pull qwen3:4b
 prism ask "Can I use public Wi-Fi if the VPN is on?"
 ```
 
-Read a receipt (Mac only, and nothing extra to download if you have Apple's command line tools):
+Read a receipt and check it against the policies (Mac only, and nothing extra to download if you have Apple's command line tools):
 
 ```bash
 prism receipt data/receipts/practice-dinner.jpg
@@ -82,6 +85,7 @@ Other commands:
 | `prism train` | Fine-tunes a copy of MiniLM on the practice questions |
 | `prism evaluate-answers` | Writes an answer to all 40 questions and saves them in `reports/answers.json` |
 | `prism evaluate-receipts` | Reads the test receipts and saves the scores in `reports/receipts.json` |
+| `prism evaluate-checks` | Compares 10 more receipts with the policies and saves the scores in `reports/checks.json` |
 | `pytest` | Runs the tests |
 | `ruff check .` | Checks code style |
 
@@ -156,6 +160,22 @@ The miss left a packing charge out of the items. PRISM also refused both files t
 
 Read this with care too. The same AI assistant built the reader and drew the receipts, and it had seen the first failures. The photos are computer-made: tilted, shaded and slightly blurred, but not crumpled, faded or handwritten. Real receipts will be harder.
 
+## Policy check results
+
+These figures come from one run of `prism evaluate-checks` on 10 new made-up receipts. The expected results were written before the run.
+
+| Expected result | Right |
+|---|---|
+| Problem, such as a hotel over the limit | 5 of 5 |
+| Two policies disagree | 1 of 1 |
+| A person should check | 6 of 7 |
+| Fits the policy | 16 of 17 |
+| **All checks** | **28 of 30** |
+
+Both misses are on one hotel bill. PRISM read its total but not its room charge, so it asked for a person to check instead of comparing the amount. No expected problem was missed, and nothing was wrongly called a problem.
+
+The comparison itself is ordinary code, so these results mostly show how well the receipts were read. The same AI assistant wrote the code, the receipts and the expected results, so this is not an independent test. PRISM also does not check every rule. [docs/architecture.md](docs/architecture.md#comparing-a-receipt-with-the-policies) lists what it covers.
+
 ## Project structure
 
 ```text
@@ -171,7 +191,7 @@ src/prism/
   ingestion/         Loading, metadata validation, chunking
   retrieval/         Retriever contract, BM25, semantic and hybrid retrieval
   answering/         Local model, answer writing and evidence checks
-  receipts/          Reading photos and PDFs of receipts
+  receipts/          Reading receipts and comparing them with policy limits
   evaluation/        Question loading and metrics
   training/          Practice questions and fine-tuning
   cli.py             The prism command
@@ -185,7 +205,6 @@ Kaveri Ridge Technologies and its policies are invented for this project. [data/
 
 ## Roadmap
 
-1. Compare a receipt's amounts and dates with the policy limits automatically.
-2. Check the reasoning in an answer, not only its quotes and numbers.
-3. Read policies from PDF files.
-4. Send unsupported, conflicting and withheld cases to a person.
+1. Check the reasoning in an answer, not only its quotes and numbers.
+2. Read policies from PDF files.
+3. Send unsupported, conflicting and withheld cases to a person.

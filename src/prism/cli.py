@@ -4,13 +4,20 @@ import argparse
 import json
 import sys
 from collections.abc import Sequence
+from datetime import date
 from pathlib import Path
 
 from prism.answering import CONFLICT, NOT_FOUND, UNVERIFIED, Answerer, OllamaModel
-from prism.evaluation import evaluate, evaluate_answers, evaluate_receipts, load_questions
+from prism.evaluation import (
+    evaluate,
+    evaluate_answers,
+    evaluate_checks,
+    evaluate_receipts,
+    load_questions,
+)
 from prism.ingestion import chunk_document, load_corpus
 from prism.models import Chunk
-from prism.receipts import ReceiptReader, questions_for, read_rows
+from prism.receipts import PolicyChecker, ReceiptReader, headline, questions_for, read_rows
 from prism.retrieval import METHODS, SentenceTransformerEmbedder, build_retriever
 from prism.retrieval.semantic import TRAINED_MODEL
 
@@ -101,6 +108,12 @@ def _receipt(args: argparse.Namespace) -> None:
         print("The amounts add up to the total.")
     else:
         print(f"Check this receipt: the amounts add up to {receipt.sum_of_parts:,}, not the total.")
+    findings = PolicyChecker(_load_chunks(args.data)).check(receipt, date.today())
+    print(f"\n{headline(findings)}:")
+    for finding in findings:
+        print(f"- {finding.topic} [{finding.verdict}]: {finding.text}")
+        for citation in finding.citations:
+            print(f'    {citation.chunk.citation}: "{citation.quote}"')
     print("\nQuestions to ask with prism ask:")
     for question in questions_for(receipt):
         print(f"- {question}")
@@ -110,6 +123,16 @@ def _evaluate_receipts(args: argparse.Namespace) -> None:
     model = OllamaModel()
     report = {"model": model.name, "model_digest": model.digest()}
     report |= evaluate_receipts(args.samples, args.group, ReceiptReader(model), read_rows)
+    _write(args.output, json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps({k: v for k, v in report.items() if k != "results"}, indent=2))
+    print(f"Full report: {args.output}")
+
+
+def _evaluate_checks(args: argparse.Namespace) -> None:
+    model = OllamaModel()
+    checker = PolicyChecker(_load_chunks(args.data))
+    report = {"model": model.name, "model_digest": model.digest()}
+    report |= evaluate_checks(args.samples, args.group, ReceiptReader(model), read_rows, checker)
     _write(args.output, json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "results"}, indent=2))
     print(f"Full report: {args.output}")
@@ -184,13 +207,20 @@ def _build_parser() -> argparse.ArgumentParser:
     answers.add_argument("--questions", type=Path, default=QUESTIONS)
     answers.add_argument("--output", type=Path, default=Path("reports/answers.json"))
 
-    receipt = add("receipt", _receipt, "read a photo or PDF of a receipt (Mac only)")
+    receipt = add(
+        "receipt", _receipt, "read a receipt and check it against the policies (Mac only)"
+    )
     receipt.add_argument("file", type=Path)
 
     receipts = add("evaluate-receipts", _evaluate_receipts, "measure receipt reading")
     receipts.add_argument("--samples", type=Path, default=Path("data/receipts/receipts.jsonl"))
     receipts.add_argument("--group", choices=("practice", "test"), default="test")
     receipts.add_argument("--output", type=Path, default=Path("reports/receipts.json"))
+
+    checks = add("evaluate-checks", _evaluate_checks, "measure the policy check of receipts")
+    checks.add_argument("--samples", type=Path, default=Path("data/receipts/receipts.jsonl"))
+    checks.add_argument("--group", default="policy-test")
+    checks.add_argument("--output", type=Path, default=Path("reports/checks.json"))
 
     train = add("train", _train, "fine-tune the search model on the practice questions")
     train.add_argument("--practice", type=Path, default=Path("data/training/practice.jsonl"))

@@ -11,6 +11,7 @@ import re
 import sys
 import tempfile
 import webbrowser
+from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -21,10 +22,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from prism.answering import Answer, Answerer, LanguageModel, ModelUnavailable, OllamaModel  # noqa: E402
-from prism.evaluation import describe_receipt  # noqa: E402
+from prism.evaluation import describe_findings, describe_receipt  # noqa: E402
 from prism.ingestion import chunk_document, load_corpus  # noqa: E402
 from prism.models import SearchResult  # noqa: E402
-from prism.receipts import CannotRead, ReceiptReader, questions_for, read_rows  # noqa: E402
+from prism.receipts import (  # noqa: E402
+    CannotRead,
+    PolicyChecker,
+    ReceiptReader,
+    questions_for,
+    read_rows,
+)
 from prism.retrieval import (  # noqa: E402
     BM25Retriever,
     DenseRetriever,
@@ -111,6 +118,7 @@ class PolicySearch:
         model = model or OllamaModel()
         self._answerer = Answerer(best, model)
         self._receipt_reader = ReceiptReader(model)
+        self._checker = PolicyChecker(chunks)
 
     def answer(self, question: str) -> dict:
         return describe_answer(self._answerer.answer(question))
@@ -120,7 +128,9 @@ class PolicySearch:
             file.write(content)
             file.flush()
             receipt = self._receipt_reader.read(read_rows(Path(file.name)))
+        findings = self._checker.check(receipt, date.today())
         return describe_receipt(receipt) | {
+            "checks": describe_findings(findings),
             "extras": [[part.name, str(part.amount)] for part in receipt.extras],
             "sum_of_parts": str(receipt.sum_of_parts),
             "total_row": receipt.total_row,
@@ -179,6 +189,14 @@ def read_receipt_scores() -> dict | None:
     }
 
 
+def read_check_scores() -> dict | None:
+    path = ROOT / "reports" / "checks.json"
+    if not path.is_file():
+        return None
+    report = json.loads(path.read_text(encoding="utf-8"))
+    return {key: report[key] for key in ("receipts", "checks", "checks_correct")}
+
+
 def make_handler(policy_search: PolicySearch) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self) -> None:
@@ -190,7 +208,8 @@ def make_handler(policy_search: PolicySearch) -> type[BaseHTTPRequestHandler]:
                 self._send_json(200, {"policies": policy_search.policies})
             elif url.path == "/api/scores":
                 scores = {"scores": read_scores(), "answers": read_answer_scores()}
-                self._send_json(200, scores | {"receipts": read_receipt_scores()})
+                scores |= {"receipts": read_receipt_scores(), "checks": read_check_scores()}
+                self._send_json(200, scores)
             elif url.path.startswith("/samples/"):
                 # Only names in this folder's list are served, so no other file can be asked for.
                 names = {path.name: path for path in SAMPLES.glob("*.*")}

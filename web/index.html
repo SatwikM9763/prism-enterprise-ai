@@ -16,7 +16,8 @@
     --accent: light-dark(#1b6b45, #6fcf9b);
     --on-accent: light-dark(#ffffff, #10211a);
     --mark: light-dark(#ffe9a3, #5c4a12);
-    --caution: light-dark(#b45f06, #e5a04b);
+    --caution: light-dark(#a35400, #e5a04b);
+    --bad: light-dark(#b3261e, #ff9a90);
   }
   * { box-sizing: border-box; }
   body {
@@ -99,6 +100,19 @@
   #receipt .total > * { padding-top: 9px; font-weight: 700; border-top: 1px solid var(--line); }
   .check { padding-left: 12px; border-left: 4px solid var(--accent); }
   .check.caution { border-left-color: var(--caution); }
+  #checks { margin-top: 24px; grid-column: 1 / -1; }
+  #checks ul { margin: 0; padding: 0; list-style: none; }
+  #checks li { padding: 14px 0; border-top: 1px solid var(--line); }
+  #checks h4 { margin: 0 0 2px; font-size: 17px; }
+  #checks .verdict {
+    display: inline-block; margin-right: 8px; padding: 1px 9px; font-size: 14px; font-weight: 600;
+    border: 1px solid; border-radius: 20px;
+  }
+  .verdict.problem { color: var(--bad); }
+  .verdict.conflict, .verdict.check-it { color: var(--caution); }
+  .verdict.fits { color: var(--accent); }
+  #checks summary { margin-top: 4px; font-size: 15px; color: var(--quiet); cursor: pointer; }
+  #checks blockquote { margin: 8px 0 0; padding-left: 12px; border-left: 3px solid var(--line); }
   .tag { margin-left: 6px; padding: 1px 7px; font-size: 14px; background: var(--mark); border-radius: 4px; }
   #start-help { padding: 20px; background: var(--mark); border-radius: 10px; }
   #start-help ol { margin: 8px 0 0; padding-left: 24px; }
@@ -147,18 +161,21 @@
 
   <section class="add-receipt" id="add-receipt">
     <h2>Read a receipt</h2>
-    <p class="quiet">Choose a photo or PDF. PRISM finds the shop, date, items and total.</p>
+    <p class="quiet">Choose a photo or PDF. PRISM finds the shop, date, items and total,
+      then compares them with the company policies.</p>
     <div class="examples">
       <input id="file" type="file" accept="image/*,application/pdf">
       <label class="choose" for="file">Choose a receipt</label>
       <span class="quiet">Or try a made-up one:</span>
       <button type="button" data-sample="practice-dinner.jpg">Dinner photo</button>
-      <button type="button" data-sample="practice-hotel.pdf">Hotel PDF</button>
+      <button type="button" data-sample="policy-hotel-over.pdf">Expensive hotel</button>
+      <button type="button" data-sample="policy-hotel-metro-unsure.jpg">Unclear hotel</button>
       <button type="button" data-sample="practice-wrong-sum.jpg">Wrong total</button>
     </div>
     <div id="receipt" hidden>
       <div id="preview"></div>
       <div id="details" aria-live="polite"></div>
+      <div id="checks" aria-live="polite" hidden></div>
     </div>
   </section>
 
@@ -185,6 +202,7 @@
     <p class="quiet">This checks that PRISM did the right thing and showed a source. A person still
       needs to read the wording.</p>
     <p class="quiet" id="receipt-scores"></p>
+    <p class="quiet" id="check-scores"></p>
     <h2 class="next">Which search works best?</h2>
     <p>Each one was tested on the same practice questions, where we already know the right section.</p>
     <table>
@@ -357,6 +375,36 @@ function askAbout(text) {
   answerBox.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
+const VERDICTS = {
+  problem: ["Problem", "problem"],
+  conflict: ["Policies disagree", "conflict"],
+  check: ["Please check", "check-it"],
+  fits: ["Fits", "fits"],
+};
+const checksBox = document.getElementById("checks");
+
+function showChecks({ headline, findings }) {
+  checksBox.replaceChildren(
+    element("h2", "", headline),
+    element("ul", "", ...findings.map(f => {
+      const [label, className] = VERDICTS[f.verdict];
+      const item = element("li", "",
+        element("h4", "", element("span", `verdict ${className}`, label), f.topic),
+        element("p", "", f.text));
+      if (f.sources.length) {
+        item.append(element("details", "",
+          element("summary", "", f.sources.length > 1 ? "Show the policy rules" : "Show the policy rule"),
+          ...f.sources.map(s => element("blockquote", "",
+            element("p", "", `“${s.quote}”`),
+            element("p", "quiet", `${s.policy}, section ${s.section}: ${s.heading}`)))));
+      }
+      return item;
+    })),
+    element("p", "quiet source",
+      "Checked with plain code, using what PRISM read from the receipt. Compare that with the picture first."));
+  checksBox.hidden = false;
+}
+
 function showReceipt(r) {
   const line = (name, amount, className, ...tags) => {
     const label = element("th", "", name, ...tags);
@@ -388,6 +436,7 @@ function showReceipt(r) {
     check,
     element("p", "quiet source", "Ask the policies about it:"),
     element("div", "examples", ...buttons));
+  showChecks(r.checks);
 }
 
 async function readReceipt(file) {
@@ -407,6 +456,7 @@ async function readReceipt(file) {
   picture.src = address;
   document.getElementById("preview").replaceChildren(picture);
   document.getElementById("receipt").hidden = false;
+  checksBox.hidden = true;
   details.replaceChildren(element("h2", "", "Reading your receipt…"),
     element("p", "quiet", "This usually takes a few seconds."));
   try {
@@ -421,7 +471,12 @@ async function readReceipt(file) {
   }
 }
 
-function showScores(scores, answers, receipts) {
+function showScores(scores, answers, receipts, checks) {
+  if (checks) {
+    document.getElementById("check-scores").textContent =
+      `Policy checks: on ${checks.receipts} other made-up receipts, ${checks.checks_correct} of ` +
+      `${checks.checks} checks gave the expected result.`;
+  }
   if (receipts) {
     document.getElementById("receipt-scores").textContent =
       `Receipts: on ${receipts.receipts} made-up test receipts, PRISM found the right total on ` +
@@ -467,7 +522,7 @@ if (!location.protocol.startsWith("http")) {
     document.getElementById("policies").textContent =
       `Searching ${policies.length} policies: ${policies.join(", ")}.`;
   }).catch(error => { statusLine.textContent = error.message; });
-  getJson("/api/scores").then(({ scores, answers, receipts }) => showScores(scores, answers, receipts)).catch(() => {});
+  getJson("/api/scores").then(s => showScores(s.scores, s.answers, s.receipts, s.checks)).catch(() => {});
 }
 </script>
 </body>
