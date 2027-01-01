@@ -10,12 +10,14 @@ from prism.answering import CONFLICT, NOT_FOUND, UNVERIFIED, Answerer, OllamaMod
 from prism.evaluation import evaluate, evaluate_answers, load_questions
 from prism.ingestion import chunk_document, load_corpus
 from prism.models import Chunk
-from prism.retrieval import METHODS, build_retriever
+from prism.retrieval import METHODS, SentenceTransformerEmbedder, build_retriever
+from prism.retrieval.semantic import TRAINED_MODEL
 
 REPORTS = {
     "keyword": Path("reports/keyword_baseline.json"),
     "semantic": Path("reports/semantic.json"),
     "hybrid": Path("reports/hybrid.json"),
+    "trained": Path("reports/trained.json"),
 }
 QUESTIONS = Path("data/evaluation/questions.jsonl")
 OUTCOME_LABELS = {
@@ -87,6 +89,35 @@ def _evaluate_answers(args: argparse.Namespace) -> None:
     print(f"Full report: {args.output}")
 
 
+def _train(args: argparse.Namespace) -> None:
+    from prism.training import (
+        cross_validate,
+        fine_tune,
+        load_practice,
+        summarise_folds,
+        to_questions,
+    )
+
+    chunks = _load_chunks(args.data)
+    facts = load_practice(args.practice)
+    embedder = SentenceTransformerEmbedder()
+    rows = cross_validate(embedder, facts, chunks)
+    summary = summarise_folds(rows)
+    # The earliest best score wins, so the model is changed no more than it needs to be.
+    best = max(summary, key=lambda line: line["mrr@5"])
+    report = {"chosen_epochs": best["epochs"], "by_epochs": summary, "questions": rows}
+    _write(args.report, json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    for line in summary:
+        print(line)
+    print(f"Full report: {args.report}")
+    if not best["epochs"]:
+        print("Training did not help on the practice questions, so no model was saved.")
+        return
+    fine_tune(embedder, to_questions(facts), chunks, best["epochs"])
+    embedder.model.save_pretrained(str(TRAINED_MODEL))
+    print(f"Trained for {best['epochs']} epochs and saved to {TRAINED_MODEL}")
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="prism", description="Search enterprise policies.")
     commands = parser.add_subparsers(required=True)
@@ -102,7 +133,7 @@ def _build_parser() -> argparse.ArgumentParser:
             "--method",
             choices=METHODS,
             default=default,
-            help=f"semantic and hybrid need the [semantic] packages (default: {default})",
+            help=f"all except keyword need the [semantic] packages (default: {default})",
         )
 
     ingest = add("ingest", _ingest, "write all chunks and metadata to a JSONL file")
@@ -126,6 +157,10 @@ def _build_parser() -> argparse.ArgumentParser:
     add_method(answers, default="semantic")
     answers.add_argument("--questions", type=Path, default=QUESTIONS)
     answers.add_argument("--output", type=Path, default=Path("reports/answers.json"))
+
+    train = add("train", _train, "fine-tune the search model on the practice questions")
+    train.add_argument("--practice", type=Path, default=Path("data/training/practice.jsonl"))
+    train.add_argument("--report", type=Path, default=Path("reports/training.json"))
     return parser
 
 

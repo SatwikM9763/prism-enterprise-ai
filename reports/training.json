@@ -1,0 +1,2500 @@
+{
+  "chosen_epochs": 2,
+  "by_epochs": [
+    {
+      "epochs": 0,
+      "questions": 162,
+      "first": 116,
+      "top3": 142,
+      "mrr@5": 0.7925
+    },
+    {
+      "epochs": 1,
+      "questions": 162,
+      "first": 120,
+      "top3": 145,
+      "mrr@5": 0.8193
+    },
+    {
+      "epochs": 2,
+      "questions": 162,
+      "first": 123,
+      "top3": 146,
+      "mrr@5": 0.8284
+    },
+    {
+      "epochs": 3,
+      "questions": 162,
+      "first": 120,
+      "top3": 143,
+      "mrr@5": 0.8195
+    },
+    {
+      "epochs": 4,
+      "questions": 162,
+      "first": 116,
+      "top3": 142,
+      "mrr@5": 0.8002
+    },
+    {
+      "epochs": 5,
+      "questions": 162,
+      "first": 116,
+      "top3": 141,
+      "mrr@5": 0.7954
+    },
+    {
+      "epochs": 6,
+      "questions": 162,
+      "first": 114,
+      "top3": 143,
+      "mrr@5": 0.7929
+    },
+    {
+      "epochs": 7,
+      "questions": 162,
+      "first": 115,
+      "top3": 142,
+      "mrr@5": 0.7936
+    },
+    {
+      "epochs": 8,
+      "questions": 162,
+      "first": 114,
+      "top3": 142,
+      "mrr@5": 0.793
+    }
+  ],
+  "questions": [
+    {
+      "id": "P01-1",
+      "question": "I am an intern. Do the business trip rules cover me?",
+      "rank_by_epoch": [
+        4,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P01-2",
+      "question": "Which kinds of staff fall under the travel rules?",
+      "rank_by_epoch": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P01-3",
+      "question": "Do people on a fixed-term contract get work travel paid for?",
+      "rank_by_epoch": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P02-1",
+      "question": "I'm a freelancer working with the company. Which rules decide my travel costs?",
+      "rank_by_epoch": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P02-2",
+      "question": "Do contractors use the normal expense rules?",
+      "rank_by_epoch": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P03-1",
+      "question": "Can I get a better seat than economy on a long flight abroad?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P03-2",
+      "question": "Who has to agree to premium economy?",
+      "rank_by_epoch": [
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P03-3",
+      "question": "My flight to Toronto takes 15 hours. Must I sit in economy?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P04-1",
+      "question": "Can I fly business class if I have a back problem?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P04-2",
+      "question": "Who is allowed to travel in business class?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P05-1",
+      "question": "Which train classes can I book for work?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P05-2",
+      "question": "Can I take a sleeper berth on an overnight train for a work trip?",
+      "rank_by_epoch": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P06-1",
+      "question": "Can I buy my own plane ticket on a travel website?",
+      "rank_by_epoch": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P06-2",
+      "question": "Who books my rail tickets for a work trip?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P06-3",
+      "question": "Why do I have to go through the travel desk for tickets?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P07-1",
+      "question": "I'll sleep at my cousin's place during the trip. Can I claim anything?",
+      "rank_by_epoch": [
+        3,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P07-2",
+      "question": "What do I get for each night if I stay with relatives instead of booking a room?",
+      "rank_by_epoch": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P08-1",
+      "question": "The conference gives us free lunch. Does that change my food money?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P08-2",
+      "question": "What happens to my food budget when a client treats me to dinner?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P09-1",
+      "question": "Can I claim an Uber from the airport to where I'm staying?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P09-2",
+      "question": "Are cab rides paid for on a business trip?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P10-1",
+      "question": "I got a speeding ticket while driving to a client. Will the company cover it?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P10-2",
+      "question": "Who pays if I am fined for parking in the wrong place on a work trip?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P11-1",
+      "question": "Is my bank statement good enough as proof of a purchase?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P11-2",
+      "question": "Can I attach a credit card statement in place of the bill?",
+      "rank_by_epoch": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P12-1",
+      "question": "Can I claim airport lounge access?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P12-2",
+      "question": "I paid extra for more legroom. Can I get that refunded?",
+      "rank_by_epoch": [
+        null,
+        5,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P12-3",
+      "question": "Will the company pay for a movie I rented at the hotel?",
+      "rank_by_epoch": [
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "id": "P13-1",
+      "question": "My job is listed as on-site. Can I work from home?",
+      "rank_by_epoch": [
+        5,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P13-2",
+      "question": "Which jobs are not allowed to be done remotely?",
+      "rank_by_epoch": [
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P14-1",
+      "question": "Where is it recorded that my job can be done from home?",
+      "rank_by_epoch": [
+        null,
+        null,
+        5,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P14-2",
+      "question": "How do I know if my role counts as hybrid?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P15-1",
+      "question": "What is an anchor day?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P15-2",
+      "question": "Who picks the day when our whole team comes in together?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P15-3",
+      "question": "Is there a fixed day when everybody has to be there in person?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P16-1",
+      "question": "My mother is unwell. Can I skip coming in for a few weeks?",
+      "rank_by_epoch": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P16-2",
+      "question": "How long can my manager excuse me from coming to the office?",
+      "rank_by_epoch": [
+        null,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "id": "P17-1",
+      "question": "Can I start early and finish early if I do all my hours?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P17-2",
+      "question": "Am I free to choose when I work in the evening?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P17-3",
+      "question": "Do I have flexible working time?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P18-1",
+      "question": "What equipment will I be given for working at home?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P18-2",
+      "question": "Will I get a second screen from the company?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P18-3",
+      "question": "Do I have to buy my own headphones for calls?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        2,
+        3,
+        5,
+        null,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "P19-1",
+      "question": "Can I keep the chair when I quit?",
+      "rank_by_epoch": [
+        null,
+        4,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "P19-2",
+      "question": "When must I hand back my laptop after my last day?",
+      "rank_by_epoch": [
+        null,
+        4,
+        4,
+        4,
+        3,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P19-3",
+      "question": "Who owns the desk I bought with company money?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P20-1",
+      "question": "My broadband bill is in my flatmate's name. Is that a problem?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P20-2",
+      "question": "What proof do I attach when I claim for broadband?",
+      "rank_by_epoch": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P21-1",
+      "question": "Is it okay to work from a coffee shop?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P21-2",
+      "question": "Can I do my job from a shared workspace near my house?",
+      "rank_by_epoch": [
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "id": "P22-1",
+      "question": "How do I stop strangers seeing my screen on a train?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P22-2",
+      "question": "Should I use a privacy filter on my laptop in public?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P23-1",
+      "question": "What is the longest I can work from abroad in a year?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P23-2",
+      "question": "Can I spend two months working from Portugal?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P24-1",
+      "question": "Who looks at visa and tax issues if I want to work overseas?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P24-2",
+      "question": "What gets checked before I'm allowed to work from a foreign country?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P25-1",
+      "question": "How can I go back to working in the office full time?",
+      "rank_by_epoch": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P25-2",
+      "question": "Can my boss cancel my work from home setup?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P26-1",
+      "question": "What happens if I keep ignoring security rules while working from home?",
+      "rank_by_epoch": [
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P26-2",
+      "question": "Can my remote work be stopped without warning?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P27-1",
+      "question": "Do temporary workers have to follow the IT security rules?",
+      "rank_by_epoch": [
+        null,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P27-2",
+      "question": "Who has to follow the acceptable use rules?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P28-1",
+      "question": "Do I really need two-step login on all my work accounts?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P28-2",
+      "question": "Can I turn off the second step when signing in?",
+      "rank_by_epoch": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P29-1",
+      "question": "How often do I need to change my password?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P29-2",
+      "question": "Will my login expire every few months?",
+      "rank_by_epoch": [
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P29-3",
+      "question": "When would I be asked to reset my password?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P30-1",
+      "question": "How long before my laptop locks itself when I walk away?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P30-2",
+      "question": "Does my work computer's hard drive need to be encrypted?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "P31-1",
+      "question": "How do I get work email on my own phone?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P31-2",
+      "question": "Can I read company mail on my personal mobile?",
+      "rank_by_epoch": [
+        4,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P32-1",
+      "question": "There is no safe internet where I am. How should I connect?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P32-2",
+      "question": "Can I use my phone's hotspot for work?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P33-1",
+      "question": "Do I need the VPN to open internal tools from home?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P33-2",
+      "question": "How do I reach internal systems when I'm not in the building?",
+      "rank_by_epoch": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5
+      ]
+    },
+    {
+      "id": "P34-1",
+      "question": "How long does it take to get a new app checked?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P34-2",
+      "question": "Where do I ask for a program to be approved?",
+      "rank_by_epoch": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P35-1",
+      "question": "Can I add an ad blocker to Chrome?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P35-2",
+      "question": "Do I need permission for a browser plugin?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P36-1",
+      "question": "Which AI assistants can I use at work?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P36-2",
+      "question": "Can I use any AI writing tool I like for my job?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P37-1",
+      "question": "Does code written by an AI have to be reviewed?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P37-2",
+      "question": "Can I merge AI-generated code without a colleague checking it?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P38-1",
+      "question": "My laptop was stolen. Who do I call?",
+      "rank_by_epoch": [
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P38-2",
+      "question": "I clicked a link in a scam email. What now?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P38-3",
+      "question": "I left my work phone in a cab. Is that a security incident?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P39-1",
+      "question": "Will I get in trouble for reporting my own security mistake?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P39-2",
+      "question": "Am I protected if I raise a false alarm by accident?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P40-1",
+      "question": "Who reviews the logs, and how often?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P40-2",
+      "question": "How regularly does the security team look through the logs?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P41-1",
+      "question": "Does the company watch my private accounts?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P41-2",
+      "question": "Is my activity on work systems being tracked?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P42-1",
+      "question": "Do the privacy rules cover software run by an outside supplier?",
+      "rank_by_epoch": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        5
+      ]
+    },
+    {
+      "id": "P42-2",
+      "question": "Which systems do the personal data rules apply to?",
+      "rank_by_epoch": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P43-1",
+      "question": "What are the levels of data classification?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P43-2",
+      "question": "How do we label how sensitive a document is?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P44-1",
+      "question": "How sensitive is a customer's phone number?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P44-2",
+      "question": "What label should a list of client email addresses have?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P45-1",
+      "question": "Can we ask users for extra details in case we need them later?",
+      "rank_by_epoch": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P45-2",
+      "question": "How much personal information may my team gather?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P46-1",
+      "question": "We are launching an app that uses health information. What do we do first?",
+      "rank_by_epoch": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P46-2",
+      "question": "When is a privacy impact assessment needed?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P47-1",
+      "question": "What do we have to save when someone agrees to share their data?",
+      "rank_by_epoch": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P47-2",
+      "question": "How should we record a user's consent?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P48-1",
+      "question": "We rejected a candidate. How long do we hold on to their CV?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P48-2",
+      "question": "When are old job applications deleted?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P49-1",
+      "question": "A customer wants a copy of everything we know about them. Are they allowed to ask?",
+      "rank_by_epoch": [
+        5,
+        null,
+        null,
+        5,
+        4,
+        null,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "id": "P49-2",
+      "question": "Can someone have wrong information about them fixed?",
+      "rank_by_epoch": [
+        3,
+        4,
+        4,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P50-1",
+      "question": "How fast must we reply when someone asks for their data?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P50-2",
+      "question": "What is the deadline for answering a data deletion request?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P51-1",
+      "question": "Should I check who someone is before sending them their data?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P51-2",
+      "question": "Do we need proof of identity for a data request?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P52-1",
+      "question": "Who decides if we tell the authorities about a data leak?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P52-2",
+      "question": "Where are decisions about data breaches written down?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P52-3",
+      "question": "Do we have to inform customers after a leak?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P53-1",
+      "question": "Can a supplier keep our most sensitive data on servers in Europe?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P53-2",
+      "question": "In which country must vendors keep Restricted data?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P54-1",
+      "question": "Do the buying rules apply when I use the company card?",
+      "rank_by_epoch": [
+        null,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P54-2",
+      "question": "Which purchases are covered by the procurement rules?",
+      "rank_by_epoch": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P55-1",
+      "question": "Can I divide one big order into two smaller ones to avoid extra approval?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P55-2",
+      "question": "Is it okay to break up an order so it needs fewer sign-offs?",
+      "rank_by_epoch": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P56-1",
+      "question": "Only one company makes the part we need. Do we still have to compare offers?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P56-2",
+      "question": "Who can excuse us from collecting several quotes?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P57-1",
+      "question": "I just bought a small online tool. Where do I have to list it?",
+      "rank_by_epoch": [
+        4,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P57-2",
+      "question": "How soon must a new subscription go in the software register?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P58-1",
+      "question": "Who can get a company credit card?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P58-2",
+      "question": "I travel a lot for work. Can I have a corporate card?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P59-1",
+      "question": "Can I take money out of an ATM with the company card?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P59-2",
+      "question": "I bought groceries with my corporate card. Is that allowed?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P60-1",
+      "question": "When is it okay to buy something for work with my own money?",
+      "rank_by_epoch": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "P60-2",
+      "question": "Should I pay for office supplies from my own pocket?",
+      "rank_by_epoch": [
+        5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P61-1",
+      "question": "What does a new supplier have to fill in?",
+      "rank_by_epoch": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P61-2",
+      "question": "How do we check a supplier before working with them?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P62-1",
+      "question": "How often do we recheck suppliers that see sensitive data?",
+      "rank_by_epoch": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P62-2",
+      "question": "Do vendors get reviewed again after they are approved?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P63-1",
+      "question": "My brother owns one of the companies bidding. What should I do?",
+      "rank_by_epoch": [
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "P63-2",
+      "question": "Can I help choose a supplier if I own shares in it?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P64-1",
+      "question": "A supplier sent a bill with no PO number. What happens to it?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P64-2",
+      "question": "What has to be written on a supplier's invoice?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P65-1",
+      "question": "When does the leave year begin?",
+      "rank_by_epoch": [
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P65-2",
+      "question": "Do my holidays reset in January or April?",
+      "rank_by_epoch": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P66-1",
+      "question": "I want two weeks off in summer. How early should I ask?",
+      "rank_by_epoch": [
+        1,
+        1,
+        3,
+        4,
+        5,
+        5,
+        5,
+        null,
+        5
+      ]
+    },
+    {
+      "id": "P66-2",
+      "question": "How far ahead do I request a long break?",
+      "rank_by_epoch": [
+        2,
+        2,
+        3,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P67-1",
+      "question": "How long is maternity leave?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P67-2",
+      "question": "I'm pregnant. How many paid weeks will I have at home?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P68-1",
+      "question": "Can I work shorter days when I come back after having a baby?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P68-2",
+      "question": "Is there a part-time option right after parental leave?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P69-1",
+      "question": "My grandfather passed away. Can I take time off?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P69-2",
+      "question": "How many days do I get for a family funeral?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P70-1",
+      "question": "I need more time to grieve. Can I get extra days?",
+      "rank_by_epoch": [
+        null,
+        null,
+        null,
+        5,
+        5,
+        5,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P70-2",
+      "question": "Can bereavement time be extended without pay?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P71-1",
+      "question": "How many national holidays do we have?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P71-2",
+      "question": "Where can I find next year's holiday list?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P71-3",
+      "question": "When is the holiday calendar announced?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P72-1",
+      "question": "I had to work on Diwali. Do I get a day back?",
+      "rank_by_epoch": [
+        1,
+        3,
+        3,
+        4,
+        5,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P72-2",
+      "question": "How long do I have to use a comp off day?",
+      "rank_by_epoch": [
+        2,
+        3,
+        3,
+        4,
+        5,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P73-1",
+      "question": "I'm mixing a beach trip with some remote work overseas. How do I log the days?",
+      "rank_by_epoch": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P73-2",
+      "question": "How do I record a trip that is part holiday and part work?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "P74-1",
+      "question": "Where do I enter my days off?",
+      "rank_by_epoch": [
+        5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "P74-2",
+      "question": "Do I have to log my time off before I go?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "P75-1",
+      "question": "What happens if someone stops showing up and doesn't call?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "P75-2",
+      "question": "A teammate has been missing since Monday and nobody can reach them. What does HR do?",
+      "rank_by_epoch": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
