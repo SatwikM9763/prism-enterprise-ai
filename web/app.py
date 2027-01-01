@@ -1,7 +1,8 @@
-"""A small local web page for trying PRISM's keyword search.
+"""A small local web page for trying and comparing PRISM's search methods.
 
 It uses the same search as `prism search` and shows the matching policy sections. It does
-not write answers. It runs only on this computer and needs no extra packages.
+not write answers. It runs only on this computer. Searching by meaning needs the [semantic]
+packages; without them the page still offers keyword search.
 """
 
 import json
@@ -19,12 +20,23 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from prism.ingestion import chunk_document, load_corpus  # noqa: E402
 from prism.models import SearchResult  # noqa: E402
-from prism.retrieval import BM25Retriever  # noqa: E402
+from prism.retrieval import (  # noqa: E402
+    BM25Retriever,
+    DenseRetriever,
+    Embedder,
+    HybridRetriever,
+    SentenceTransformerEmbedder,
+)
 from prism.retrieval.keyword import tokenize  # noqa: E402
 
 HOST, PORT = "127.0.0.1", 8127  # 127.0.0.1 means other computers cannot open the page.
 RESULT_COUNT = 3
 MAX_QUESTION_LENGTH = 500
+REPORTS = {
+    "keyword": ROOT / "reports" / "keyword_baseline.json",
+    "semantic": ROOT / "reports" / "semantic.json",
+    "hybrid": ROOT / "reports" / "hybrid.json",
+}
 
 _WORD = re.compile(r"(\w+(?:,\w+)*)")
 
@@ -54,16 +66,50 @@ def describe(result: SearchResult, question_words: set[str]) -> dict:
 
 
 class PolicySearch:
-    def __init__(self, directory: Path) -> None:
+    def __init__(self, directory: Path, embedder: Embedder | None = None) -> None:
         documents = load_corpus(directory)
         self.policies = [document.metadata.title for document in documents]
-        self._retriever = BM25Retriever(
-            [chunk for document in documents for chunk in chunk_document(document)]
-        )
+        chunks = [chunk for document in documents for chunk in chunk_document(document)]
+        keyword = BM25Retriever(chunks)
+        self._retrievers = {"keyword": keyword}
+        if embedder is not None:
+            dense = DenseRetriever(chunks, embedder)
+            self._retrievers["semantic"] = dense
+            self._retrievers["hybrid"] = HybridRetriever([keyword, dense])
 
-    def search(self, question: str) -> list[dict]:
+    def search(self, question: str) -> dict[str, list[dict]]:
+        """Return the results of every available method, so the page can compare them."""
         words = set(tokenize(question))
-        return [describe(r, words) for r in self._retriever.search(question, RESULT_COUNT)]
+        return {
+            method: [describe(r, words) for r in retriever.search(question, RESULT_COUNT)]
+            for method, retriever in self._retrievers.items()
+        }
+
+
+def load_embedder() -> Embedder | None:
+    print("Getting PRISM ready. The first time, this downloads the language model...")
+    try:
+        return SentenceTransformerEmbedder()
+    except (OSError, RuntimeError) as error:
+        print(f"Searching by meaning is off: {error}")
+        return None
+
+
+def read_scores() -> dict[str, dict]:
+    """Turn the saved `prism evaluate` reports into counts. Nothing is typed in by hand."""
+    scores = {}
+    for method, path in REPORTS.items():
+        if path.is_file():
+            retrieval = json.loads(path.read_text(encoding="utf-8"))["retrieval"]
+            answerable, conflicting = retrieval["answerable"], retrieval["conflicting"]
+            scores[method] = {
+                "questions": answerable["questions"],
+                "first": round(answerable["hit@1"] * answerable["questions"]),
+                "top3": round(answerable["hit@3"] * answerable["questions"]),
+                "conflicts": conflicting["questions"],
+                "both_sides": round(conflicting["complete@3"] * conflicting["questions"]),
+            }
+    return scores
 
 
 def make_handler(policy_search: PolicySearch) -> type[BaseHTTPRequestHandler]:
@@ -75,6 +121,8 @@ def make_handler(policy_search: PolicySearch) -> type[BaseHTTPRequestHandler]:
                 self._send(200, "text/html", page)
             elif url.path == "/api/policies":
                 self._send_json(200, {"policies": policy_search.policies})
+            elif url.path == "/api/scores":
+                self._send_json(200, {"scores": read_scores()})
             elif url.path == "/api/search":
                 question = parse_qs(url.query).get("q", [""])[0].strip()
                 if not question or len(question) > MAX_QUESTION_LENGTH:
@@ -113,17 +161,17 @@ def already_running(address: str) -> bool:
 
 def main() -> int:
     address = f"http://{HOST}:{PORT}"
-    handler = make_handler(PolicySearch(ROOT / "data" / "policies"))
-    try:
-        server = ThreadingHTTPServer((HOST, PORT), handler)
-    except OSError as error:
-        if not already_running(address):
-            print(f"Could not start PRISM: {error}")
-            return 1
+    if already_running(address):  # Checked first, so a second double-click is quick.
         print(f"PRISM is already running at {address}")
         if "--no-browser" not in sys.argv:
             webbrowser.open(address)
         return 0
+    handler = make_handler(PolicySearch(ROOT / "data" / "policies", load_embedder()))
+    try:
+        server = ThreadingHTTPServer((HOST, PORT), handler)
+    except OSError as error:
+        print(f"Could not start PRISM: {error}")
+        return 1
     print(f"PRISM is running at {address}")
     print("Keep this window open while you use the page. To stop, press Control + C.")
     if "--no-browser" not in sys.argv:

@@ -1,6 +1,8 @@
 # PRISM search page
 
-A local web page for the keyword search. Type a question and the three closest policy sections appear. It does not write answers, and semantic search is not connected yet.
+A local web page for comparing three ways to search: by the same words, by meaning, and both together. Type a question and the three closest policy sections appear for each. It does not write answers. The table at the bottom comes from the saved files in `reports/`.
+
+Searching by meaning needs the extra packages from the main README. Without them, the page offers keyword search only.
 
 ## Open it
 
