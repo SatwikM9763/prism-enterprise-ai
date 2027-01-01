@@ -1,0 +1,43 @@
+# Dataset
+
+All content is fictional and was written for PRISM. Kaveri Ridge Technologies is not a real company, and these policies are not legal or HR guidance.
+
+## Policies
+
+| ID | Policy | Version | Effective |
+|---|---|---|---|
+| TRV-001 | Travel and Expense | 3.2 | 2026-04-01 |
+| RMT-002 | Remote and Hybrid Work | 2.0 | 2026-07-01 |
+| SEC-003 | Information Security and Acceptable Use | 5.1 | 2026-02-15 |
+| PRV-004 | Data Privacy and Retention | 1.4 | 2025-10-01 |
+| PRC-005 | Procurement and Vendor Management | 2.3 | 2026-01-10 |
+| LVE-006 | Leave and Attendance | 4.0 | 2026-01-01 |
+
+## Evaluation questions
+
+`evaluation/questions.jsonl` holds 40 questions, one per line.
+
+| Category | Count | What a finished system should do |
+|---|---|---|
+| `answerable` | 24 | Answer and cite the evidence |
+| `conflicting` | 8 | Show both rules and flag the disagreement |
+| `unsupported` | 8 | Say that the policies do not answer the question |
+
+Each question has a `reference_answer` and a list of `evidence`. Evidence is quoted word for word, and a test checks that every quote still exists in its policy. If you edit a policy, that test shows which questions need an update.
+
+Some answerable questions use everyday words that the policies do not, such as "vacation" for "annual leave". Three need two passages. Two of the unsupported questions are close to real policy text: one asks for a hotel limit in London, and one asks about sick leave for contractors.
+
+## Deliberate contradictions
+
+| Question | Topic | One policy says | Another says |
+|---|---|---|---|
+| Q25 | Receipt threshold | TRV-001: above ₹500 | PRC-005: above ₹1,000 on corporate cards |
+| Q26 | Claim deadline | TRV-001: 30 days | PRC-005: 15 days |
+| Q27 | Home internet | RMT-002: up to ₹1,200 per month | TRV-001: not reimbursed |
+| Q28 | Public Wi-Fi | RMT-002: allowed with VPN | SEC-003: never allowed |
+| Q29 | Notice for work abroad | RMT-002: 15 business days | LVE-006: 30 business days around a holiday |
+| Q30 | Small software purchases | PRC-005: no prior review | SEC-003: review always required |
+| Q31 | Reporting exposed personal data | SEC-003: within 1 hour | PRV-004: within 24 hours |
+| Q32 | Access log retention | SEC-003: 12 months | PRV-004: 180 days |
+
+The newer policy is not automatically the right one. Deciding which rule wins belongs to the policy owners, so PRISM should report both.

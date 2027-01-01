@@ -1,0 +1,627 @@
+{
+  "retriever": "bm25",
+  "chunks": 47,
+  "retrieval": {
+    "answerable": {
+      "questions": 24,
+      "hit@1": 0.6667,
+      "complete@1": 0.625,
+      "hit@3": 0.8333,
+      "complete@3": 0.7917,
+      "hit@5": 0.875,
+      "complete@5": 0.875,
+      "mrr@5": 0.7604
+    },
+    "conflicting": {
+      "questions": 8,
+      "hit@1": 1.0,
+      "complete@1": 0.0,
+      "hit@3": 1.0,
+      "complete@3": 1.0,
+      "hit@5": 1.0,
+      "complete@5": 1.0,
+      "mrr@5": 1.0
+    }
+  },
+  "top_score_range": {
+    "answerable": {
+      "min": 3.1859,
+      "max": 21.9602
+    },
+    "conflicting": {
+      "min": 6.4502,
+      "max": 19.92
+    },
+    "unsupported": {
+      "min": 0.7541,
+      "max": 14.8434
+    }
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 20.5153,
+      "retrieved": [
+        "TRV-001@3.2#3-1",
+        "PRC-005@2.3#2-1",
+        "TRV-001@3.2#5-1"
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 21.9602,
+      "retrieved": [
+        "TRV-001@3.2#4-1",
+        "TRV-001@3.2#2-1",
+        "RMT-002@2.0#4-1",
+        "TRV-001@3.2#8-1",
+        "TRV-001@3.2#1-1"
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 13.7642,
+      "retrieved": [
+        "TRV-001@3.2#5-1",
+        "TRV-001@3.2#2-1",
+        "TRV-001@3.2#8-1",
+        "SEC-003@5.1#4-1",
+        "TRV-001@3.2#3-1"
+      ]
+    },
+    {
+      "id": "Q04",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 12.9198,
+      "retrieved": [
+        "TRV-001@3.2#2-1",
+        "LVE-006@4.0#2-1",
+        "TRV-001@3.2#4-1"
+      ]
+    },
+    {
+      "id": "Q05",
+      "category": "answerable",
+      "evidence_ranks": [
+        null
+      ],
+      "top_score": 4.2634,
+      "retrieved": [
+        "TRV-001@3.2#5-1",
+        "PRC-005@2.3#1-1",
+        "TRV-001@3.2#3-1",
+        "LVE-006@4.0#7-1",
+        "RMT-002@2.0#1-1"
+      ]
+    },
+    {
+      "id": "Q06",
+      "category": "answerable",
+      "evidence_ranks": [
+        4
+      ],
+      "top_score": 3.4985,
+      "retrieved": [
+        "TRV-001@3.2#5-1",
+        "RMT-002@2.0#5-1",
+        "TRV-001@3.2#8-1",
+        "TRV-001@3.2#6-1",
+        "SEC-003@5.1#7-1"
+      ]
+    },
+    {
+      "id": "Q07",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 12.4199,
+      "retrieved": [
+        "RMT-002@2.0#2-1",
+        "RMT-002@2.0#1-1",
+        "RMT-002@2.0#4-1",
+        "RMT-002@2.0#7-1",
+        "RMT-002@2.0#5-1"
+      ]
+    },
+    {
+      "id": "Q08",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 8.6141,
+      "retrieved": [
+        "RMT-002@2.0#3-1",
+        "PRV-004@1.4#6-1",
+        "SEC-003@5.1#7-1",
+        "SEC-003@5.1#3-1",
+        "TRV-001@3.2#2-1"
+      ]
+    },
+    {
+      "id": "Q09",
+      "category": "answerable",
+      "evidence_ranks": [
+        2
+      ],
+      "top_score": 7.8636,
+      "retrieved": [
+        "RMT-002@2.0#5-1",
+        "RMT-002@2.0#4-1",
+        "RMT-002@2.0#1-1",
+        "TRV-001@3.2#3-1",
+        "SEC-003@5.1#1-1"
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 5.836,
+      "retrieved": [
+        "SEC-003@5.1#2-1"
+      ]
+    },
+    {
+      "id": "Q11",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 14.8674,
+      "retrieved": [
+        "SEC-003@5.1#2-1",
+        "SEC-003@5.1#6-1",
+        "SEC-003@5.1#7-1",
+        "SEC-003@5.1#3-1",
+        "SEC-003@5.1#1-1"
+      ]
+    },
+    {
+      "id": "Q12",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 11.3914,
+      "retrieved": [
+        "SEC-003@5.1#3-1",
+        "SEC-003@5.1#5-1",
+        "SEC-003@5.1#7-1",
+        "SEC-003@5.1#8-1",
+        "SEC-003@5.1#1-1"
+      ]
+    },
+    {
+      "id": "Q13",
+      "category": "answerable",
+      "evidence_ranks": [
+        null
+      ],
+      "top_score": 6.4934,
+      "retrieved": [
+        "PRV-004@1.4#2-1",
+        "PRC-005@2.3#7-1",
+        "TRV-001@3.2#4-1",
+        "PRV-004@1.4#7-1",
+        "PRV-004@1.4#6-1"
+      ]
+    },
+    {
+      "id": "Q14",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 14.0389,
+      "retrieved": [
+        "PRV-004@1.4#4-1",
+        "PRC-005@2.3#8-1",
+        "PRV-004@1.4#6-1",
+        "RMT-002@2.0#7-1",
+        "RMT-002@2.0#3-1"
+      ]
+    },
+    {
+      "id": "Q15",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 10.6685,
+      "retrieved": [
+        "PRV-004@1.4#4-1",
+        "PRV-004@1.4#7-1",
+        "PRV-004@1.4#2-1",
+        "PRV-004@1.4#1-1",
+        "SEC-003@5.1#3-1"
+      ]
+    },
+    {
+      "id": "Q16",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 15.6911,
+      "retrieved": [
+        "PRC-005@2.3#3-1",
+        "PRC-005@2.3#2-1",
+        "PRC-005@2.3#8-1",
+        "PRC-005@2.3#5-1",
+        "PRC-005@2.3#6-1"
+      ]
+    },
+    {
+      "id": "Q17",
+      "category": "answerable",
+      "evidence_ranks": [
+        2
+      ],
+      "top_score": 3.1859,
+      "retrieved": [
+        "PRC-005@2.3#6-1",
+        "PRC-005@2.3#2-1",
+        "SEC-003@5.1#2-1",
+        "PRC-005@2.3#5-1",
+        "PRC-005@2.3#1-1"
+      ]
+    },
+    {
+      "id": "Q18",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 9.875,
+      "retrieved": [
+        "PRC-005@2.3#8-1",
+        "PRC-005@2.3#7-1",
+        "PRV-004@1.4#4-1",
+        "PRV-004@1.4#7-1",
+        "LVE-006@4.0#3-1"
+      ]
+    },
+    {
+      "id": "Q19",
+      "category": "answerable",
+      "evidence_ranks": [
+        1
+      ],
+      "top_score": 8.6266,
+      "retrieved": [
+        "LVE-006@4.0#2-1",
+        "TRV-001@3.2#1-1",
+        "RMT-002@2.0#2-1",
+        "SEC-003@5.1#1-1",
+        "LVE-006@4.0#3-1"
+      ]
+    },
+    {
+      "id": "Q20",
+      "category": "answerable",
+      "evidence_ranks": [
+        null
+      ],
+      "top_score": 3.3159,
+      "retrieved": [
+        "RMT-002@2.0#5-1",
+        "PRC-005@2.3#2-1",
+        "LVE-006@4.0#4-1",
+        "PRC-005@2.3#3-1",
+        "PRV-004@1.4#3-1"
+      ]
+    },
+    {
+      "id": "Q21",
+      "category": "answerable",
+      "evidence_ranks": [
+        2
+      ],
+      "top_score": 3.4044,
+      "retrieved": [
+        "RMT-002@2.0#3-1",
+        "LVE-006@4.0#4-1",
+        "PRC-005@2.3#7-1",
+        "TRV-001@3.2#1-1",
+        "RMT-002@2.0#4-1"
+      ]
+    },
+    {
+      "id": "Q22",
+      "category": "answerable",
+      "evidence_ranks": [
+        2,
+        1
+      ],
+      "top_score": 12.584,
+      "retrieved": [
+        "LVE-006@4.0#3-1",
+        "LVE-006@4.0#2-1",
+        "LVE-006@4.0#1-1",
+        "LVE-006@4.0#5-1",
+        "LVE-006@4.0#4-1"
+      ]
+    },
+    {
+      "id": "Q23",
+      "category": "answerable",
+      "evidence_ranks": [
+        5,
+        2
+      ],
+      "top_score": 7.5973,
+      "retrieved": [
+        "PRC-005@2.3#6-1",
+        "PRV-004@1.4#2-1",
+        "PRC-005@2.3#1-1",
+        "PRC-005@2.3#7-1",
+        "PRV-004@1.4#7-1"
+      ]
+    },
+    {
+      "id": "Q24",
+      "category": "answerable",
+      "evidence_ranks": [
+        1,
+        1
+      ],
+      "top_score": 8.4491,
+      "retrieved": [
+        "TRV-001@3.2#7-1",
+        "LVE-006@4.0#5-1",
+        "TRV-001@3.2#8-1",
+        "TRV-001@3.2#5-1",
+        "TRV-001@3.2#3-1"
+      ]
+    },
+    {
+      "id": "Q25",
+      "category": "conflicting",
+      "evidence_ranks": [
+        1,
+        2
+      ],
+      "top_score": 9.0295,
+      "retrieved": [
+        "TRV-001@3.2#6-1",
+        "PRC-005@2.3#5-1",
+        "PRC-005@2.3#3-1",
+        "PRC-005@2.3#2-1",
+        "PRC-005@2.3#8-1"
+      ]
+    },
+    {
+      "id": "Q26",
+      "category": "conflicting",
+      "evidence_ranks": [
+        1,
+        2
+      ],
+      "top_score": 6.4502,
+      "retrieved": [
+        "TRV-001@3.2#7-1",
+        "PRC-005@2.3#6-1",
+        "LVE-006@4.0#3-1",
+        "LVE-006@4.0#5-1",
+        "LVE-006@4.0#2-1"
+      ]
+    },
+    {
+      "id": "Q27",
+      "category": "conflicting",
+      "evidence_ranks": [
+        2,
+        1
+      ],
+      "top_score": 7.5241,
+      "retrieved": [
+        "TRV-001@3.2#8-1",
+        "RMT-002@2.0#5-1",
+        "RMT-002@2.0#4-1",
+        "PRC-005@2.3#6-1",
+        "TRV-001@3.2#1-1"
+      ]
+    },
+    {
+      "id": "Q28",
+      "category": "conflicting",
+      "evidence_ranks": [
+        2,
+        1
+      ],
+      "top_score": 13.8764,
+      "retrieved": [
+        "SEC-003@5.1#4-1",
+        "RMT-002@2.0#6-1",
+        "LVE-006@4.0#6-1",
+        "PRV-004@1.4#2-1",
+        "SEC-003@5.1#3-1"
+      ]
+    },
+    {
+      "id": "Q29",
+      "category": "conflicting",
+      "evidence_ranks": [
+        2,
+        1
+      ],
+      "top_score": 11.2332,
+      "retrieved": [
+        "LVE-006@4.0#7-1",
+        "RMT-002@2.0#7-1",
+        "RMT-002@2.0#8-1",
+        "RMT-002@2.0#1-1",
+        "RMT-002@2.0#6-1"
+      ]
+    },
+    {
+      "id": "Q30",
+      "category": "conflicting",
+      "evidence_ranks": [
+        1,
+        2
+      ],
+      "top_score": 19.92,
+      "retrieved": [
+        "PRC-005@2.3#4-1",
+        "SEC-003@5.1#5-1",
+        "PRC-005@2.3#1-1",
+        "SEC-003@5.1#6-1",
+        "RMT-002@2.0#7-1"
+      ]
+    },
+    {
+      "id": "Q31",
+      "category": "conflicting",
+      "evidence_ranks": [
+        2,
+        1
+      ],
+      "top_score": 13.0226,
+      "retrieved": [
+        "PRV-004@1.4#6-1",
+        "SEC-003@5.1#7-1",
+        "PRV-004@1.4#3-1",
+        "PRV-004@1.4#7-1",
+        "PRV-004@1.4#1-1"
+      ]
+    },
+    {
+      "id": "Q32",
+      "category": "conflicting",
+      "evidence_ranks": [
+        2,
+        1
+      ],
+      "top_score": 11.2365,
+      "retrieved": [
+        "PRV-004@1.4#4-1",
+        "SEC-003@5.1#8-1",
+        "SEC-003@5.1#4-1",
+        "RMT-002@2.0#3-1",
+        "PRV-004@1.4#1-1"
+      ]
+    },
+    {
+      "id": "Q33",
+      "category": "unsupported",
+      "evidence_ranks": [],
+      "top_score": 1.841,
+      "retrieved": [
+        "RMT-002@2.0#4-1",
+        "SEC-003@5.1#2-1",
+        "SEC-003@5.1#1-1",
+        "TRV-001@3.2#8-1",
+        "SEC-003@5.1#8-1"
+      ]
+    },
+    {
+      "id": "Q34",
+      "category": "unsupported",
+      "evidence_ranks": [],
+      "top_score": 0.7541,
+      "retrieved": [
+        "RMT-002@2.0#5-1",
+        "RMT-002@2.0#1-1",
+        "RMT-002@2.0#3-1",
+        "TRV-001@3.2#1-1",
+        "RMT-002@2.0#4-1"
+      ]
+    },
+    {
+      "id": "Q35",
+      "category": "unsupported",
+      "evidence_ranks": [],
+      "top_score": 3.6737,
+      "retrieved": [
+        "PRC-005@2.3#7-1",
+        "LVE-006@4.0#4-1",
+        "LVE-006@4.0#3-1",
+        "RMT-002@2.0#4-1",
+        "LVE-006@4.0#6-1"
+      ]
+    },
+    {
+      "id": "Q36",
+      "category": "unsupported",
+      "evidence_ranks": [],
+      "top_score": 4.0828,
+      "retrieved": [
+        "SEC-003@5.1#6-1",
+        "SEC-003@5.1#2-1",
+        "PRV-004@1.4#6-1",
+        "RMT-002@2.0#2-1",
+        "PRC-005@2.3#3-1"
+      ]
+    },
+    {
+      "id": "Q37",
+      "category": "unsupported",
+      "evidence_ranks": [],
+      "top_score": 11.8353,
+      "retrieved": [
+        "TRV-001@3.2#3-1",
+        "PRC-005@2.3#2-1",
+        "TRV-001@3.2#5-1"
+      ]
+    },
+    {
+      "id": "Q38",
+      "category": "unsupported",
+      "evidence_ranks": [],
+      "top_score": 14.8434,
+      "retrieved": [
+        "LVE-006@4.0#3-1",
+        "LVE-006@4.0#4-1",
+        "LVE-006@4.0#2-1",
+        "LVE-006@4.0#5-1",
+        "LVE-006@4.0#6-1"
+      ]
+    },
+    {
+      "id": "Q39",
+      "category": "unsupported",
+      "evidence_ranks": [],
+      "top_score": 3.8016,
+      "retrieved": [
+        "RMT-002@2.0#8-1",
+        "LVE-006@4.0#7-1",
+        "PRV-004@1.4#4-1",
+        "RMT-002@2.0#5-1",
+        "RMT-002@2.0#1-1"
+      ]
+    },
+    {
+      "id": "Q40",
+      "category": "unsupported",
+      "evidence_ranks": [],
+      "top_score": 6.859,
+      "retrieved": [
+        "LVE-006@4.0#2-1",
+        "RMT-002@2.0#2-1",
+        "LVE-006@4.0#3-1",
+        "LVE-006@4.0#6-1",
+        "TRV-001@3.2#3-1"
+      ]
+    }
+  ]
+}
