@@ -7,9 +7,10 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from prism.answering import CONFLICT, NOT_FOUND, UNVERIFIED, Answerer, OllamaModel
-from prism.evaluation import evaluate, evaluate_answers, load_questions
+from prism.evaluation import evaluate, evaluate_answers, evaluate_receipts, load_questions
 from prism.ingestion import chunk_document, load_corpus
 from prism.models import Chunk
+from prism.receipts import ReceiptReader, questions_for, read_rows
 from prism.retrieval import METHODS, SentenceTransformerEmbedder, build_retriever
 from prism.retrieval.semantic import TRAINED_MODEL
 
@@ -89,6 +90,31 @@ def _evaluate_answers(args: argparse.Namespace) -> None:
     print(f"Full report: {args.output}")
 
 
+def _receipt(args: argparse.Namespace) -> None:
+    receipt = ReceiptReader(OllamaModel()).read(read_rows(args.file))
+    currency = receipt.currency or "currency not printed"
+    print(f"{receipt.shop or 'Shop not found'}, {receipt.date or 'date not found'}")
+    for part in (*receipt.items, *receipt.extras):
+        print(f"  {part.name}: {part.amount:,}")
+    print(f"Total: {receipt.total:,} ({currency})")
+    if receipt.adds_up:
+        print("The amounts add up to the total.")
+    else:
+        print(f"Check this receipt: the amounts add up to {receipt.sum_of_parts:,}, not the total.")
+    print("\nQuestions to ask with prism ask:")
+    for question in questions_for(receipt):
+        print(f"- {question}")
+
+
+def _evaluate_receipts(args: argparse.Namespace) -> None:
+    model = OllamaModel()
+    report = {"model": model.name, "model_digest": model.digest()}
+    report |= evaluate_receipts(args.samples, args.group, ReceiptReader(model), read_rows)
+    _write(args.output, json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps({k: v for k, v in report.items() if k != "results"}, indent=2))
+    print(f"Full report: {args.output}")
+
+
 def _train(args: argparse.Namespace) -> None:
     from prism.training import (
         cross_validate,
@@ -157,6 +183,14 @@ def _build_parser() -> argparse.ArgumentParser:
     add_method(answers, default="semantic")
     answers.add_argument("--questions", type=Path, default=QUESTIONS)
     answers.add_argument("--output", type=Path, default=Path("reports/answers.json"))
+
+    receipt = add("receipt", _receipt, "read a photo or PDF of a receipt (Mac only)")
+    receipt.add_argument("file", type=Path)
+
+    receipts = add("evaluate-receipts", _evaluate_receipts, "measure receipt reading")
+    receipts.add_argument("--samples", type=Path, default=Path("data/receipts/receipts.jsonl"))
+    receipts.add_argument("--group", choices=("practice", "test"), default="test")
+    receipts.add_argument("--output", type=Path, default=Path("reports/receipts.json"))
 
     train = add("train", _train, "fine-tune the search model on the practice questions")
     train.add_argument("--practice", type=Path, default=Path("data/training/practice.jsonl"))
