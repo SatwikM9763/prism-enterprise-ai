@@ -4,8 +4,8 @@ from datetime import date
 import numpy as np
 import pytest
 
-from prism.models import Chunk, DocumentMetadata
-from prism.retrieval import BM25Retriever, DenseRetriever
+from prism.models import Chunk, DocumentMetadata, SearchResult
+from prism.retrieval import BM25Retriever, DenseRetriever, HybridRetriever, build_retriever
 from prism.retrieval.keyword import tokenize
 
 
@@ -96,3 +96,55 @@ def test_dense_retriever_handles_zero_vectors_and_bad_shapes():
 
     with pytest.raises(ValueError, match="shape"):
         DenseRetriever(chunks, BrokenEmbedder())
+
+
+class ListRetriever:
+    """Returns chunks in a fixed order, so the fused ranking can be worked out by hand."""
+
+    def __init__(self, name, chunks):
+        self.name = name
+        self.chunks = chunks
+
+    def search(self, query, top_k=5):
+        found = enumerate(self.chunks[:top_k], start=1)
+        return [SearchResult(chunk, 100.0 / rank, rank) for rank, chunk in found]
+
+
+def test_hybrid_matches_hand_calculated_points():
+    a, b, c = (make_chunk(number, "text") for number in (1, 2, 3))
+    hybrid = HybridRetriever([ListRetriever("x", [a, b]), ListRetriever("y", [b, c])], k=60)
+    results = hybrid.search("question")
+
+    # b is second in one list and first in the other, so it beats a, which is in only one.
+    assert [r.chunk.chunk_id for r in results] == ["T-1#2", "T-1#1", "T-1#3"]
+    assert [r.score for r in results] == pytest.approx([1 / 62 + 1 / 61, 1 / 61, 1 / 62])
+    assert [r.rank for r in results] == [1, 2, 3]
+    assert hybrid.name == "hybrid-rrf:x+y"
+
+
+def test_hybrid_breaks_ties_the_same_way_every_time():
+    a, b = make_chunk(1, "text"), make_chunk(2, "text")
+    hybrid = HybridRetriever([ListRetriever("x", [b]), ListRetriever("y", [a])])
+    assert [r.chunk.chunk_id for r in hybrid.search("question")] == ["T-1#1", "T-1#2"]
+
+
+def test_hybrid_still_works_when_keyword_finds_nothing():
+    chunks = [make_chunk(1, "invoice payment"), make_chunk(2, "annual leave")]
+    results = build_retriever("hybrid", chunks, FakeEmbedder()).search("vacation", top_k=1)
+    assert results[0].chunk.chunk_id == "T-1#2"
+
+
+def test_hybrid_rejects_bad_settings():
+    one = ListRetriever("x", [])
+    with pytest.raises(ValueError, match="at least two"):
+        HybridRetriever([one])
+    with pytest.raises(ValueError, match="candidates"):
+        HybridRetriever([one, one], candidates=0)
+
+
+def test_methods_are_built_by_name():
+    chunks = [make_chunk(1, "annual leave")]
+    assert build_retriever("keyword", chunks).name == "bm25"
+    assert build_retriever("semantic", chunks, FakeEmbedder()).name == "dense:fake"
+    with pytest.raises(ValueError, match="unknown method"):
+        build_retriever("magic", chunks)

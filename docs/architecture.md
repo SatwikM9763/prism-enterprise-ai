@@ -4,7 +4,7 @@
 
 1. **Load.** `ingestion/loader.py` reads a policy and checks its metadata: ID, title, version, effective date, owner, department and classification. It also records a SHA-256 fingerprint of the file, so a citation can be traced to the exact content it came from.
 2. **Chunk.** `ingestion/chunking.py` splits the policy by section. Each chunk carries the document's metadata.
-3. **Index.** `retrieval/keyword.py` builds a BM25 index over the chunks.
+3. **Index.** `retrieval/keyword.py` builds a BM25 index over the chunks, and `retrieval/semantic.py` turns each chunk into a vector.
 4. **Search.** Any retriever takes a question and returns ranked chunks, each with a citation such as `TRV-001 v3.2, section 6 (Receipts)`.
 
 ## Concepts
@@ -16,6 +16,8 @@
 **BM25.** A ranking formula that rewards chunks containing the question's rarer words. It needs no model and is easy to explain, which makes it a fair baseline: a more complex method is worth its cost only if it does better.
 
 **Embeddings.** A model turns text into a list of numbers so that texts with similar meaning sit close together. This can match "vacation" with "annual leave", which BM25 cannot.
+
+**Reciprocal rank fusion (RRF).** Keyword and semantic scores use different scales, so they cannot be added directly. RRF uses positions instead: each method gives a chunk 1 / (60 + rank) points, and the points are added up.
 
 **Hit rate, completeness and MRR.** Hit@k asks whether at least one expected passage is in the top k results. Complete@k asks whether all of them are, which matters for conflicts because one side alone is misleading. Mean reciprocal rank (MRR) rewards placing the first correct passage near the top.
 
@@ -31,15 +33,11 @@
 | Make semantic packages optional | PyTorch is a large download, and the baseline does not need it | One extra install command |
 | Pin the model revision | A change on the Hugging Face Hub cannot silently change results | Updates are manual |
 
-## Adding semantic retrieval
+## Semantic and hybrid retrieval
 
-`DenseRetriever` accepts any object that turns text into vectors. Tests use a small fake embedder. `SentenceTransformerEmbedder` wraps `sentence-transformers/all-MiniLM-L6-v2` and **has not been run yet**. To finish the work:
+`DenseRetriever` accepts any object that turns text into vectors. Tests use a small fake embedder, and `SentenceTransformerEmbedder` runs `sentence-transformers/all-MiniLM-L6-v2`. The longest chunk is 99 tokens, well inside the model's 256-token limit, so no text is cut off. The model runs on the CPU by default: on an M4 MacBook Air that was faster than the Apple GPU for this small corpus, and both gave the same rankings for all 40 questions.
 
-1. Install the packages with `pip install -e ".[semantic]"`.
-2. Add a retriever option to `prism evaluate`.
-3. Run the same 40 questions and compare the result with the keyword baseline.
-
-The model has 22.7 million parameters, so a 16 GB Mac has ample memory for it. The library can use the Apple GPU through Metal (MPS).
+`HybridRetriever` merges rankings with reciprocal rank fusion, using the published constant k = 60 and the top 20 results from each side. On this dataset it scored below semantic search alone, as the [README](../README.md#retrieval-results) shows. Weighting semantic results more heavily might help, but choosing the weight on these 40 questions would make the score look better than it is. That needs a separate set of questions.
 
 ## Known limits
 

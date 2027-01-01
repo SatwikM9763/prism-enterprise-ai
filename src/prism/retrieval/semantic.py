@@ -1,7 +1,7 @@
 """Semantic retrieval: compare meaning as vectors instead of comparing words.
 
-Status: `DenseRetriever` is tested with a small fake embedder. The real model in
-`SentenceTransformerEmbedder` has not been run or measured yet. That is the next milestone.
+The automated tests use a small fake embedder, so they run without the model. Results with the
+real model are in `reports/semantic.json`.
 """
 
 from collections.abc import Sequence
@@ -19,20 +19,25 @@ MODEL_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
 class SentenceTransformerEmbedder:
     """Runs all-MiniLM-L6-v2 locally. Needs `pip install -e ".[semantic]"`.
 
-    The model has 22.7M parameters, so memory is not a concern on a 16 GB machine.
-    `device=None` lets the library choose, which on Apple Silicon is the GPU (MPS).
+    The model has 22.7M parameters, so memory is not a concern on a 16 GB machine. It runs on
+    the CPU by default: for 47 chunks that was faster than the Apple GPU ("mps"), and both
+    gave the same rankings. After the first download it loads from disk, without the network.
     """
 
     name = MODEL_NAME
 
-    def __init__(self, device: str | None = None, batch_size: int = 32) -> None:
+    def __init__(self, device: str = "cpu", batch_size: int = 32) -> None:
         try:
             from sentence_transformers import SentenceTransformer
         except ImportError as error:
             raise RuntimeError(
                 'Semantic retrieval needs extra packages: pip install -e ".[semantic]"'
             ) from error
-        self._model = SentenceTransformer(MODEL_NAME, revision=MODEL_REVISION, device=device)
+        options = {"revision": MODEL_REVISION, "device": device}
+        try:
+            self._model = SentenceTransformer(MODEL_NAME, local_files_only=True, **options)
+        except OSError:  # Not downloaded yet.
+            self._model = SentenceTransformer(MODEL_NAME, **options)
         self._batch_size = batch_size
 
     def embed(self, texts: Sequence[str]) -> np.ndarray:
