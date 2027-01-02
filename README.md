@@ -205,3 +205,9 @@ I led this project from the idea to the finished demo, and directed an AI coding
 - **Business rules.** I decided which cities count as metros for the hotel limit.
 
 The code was written and the tests were run by the assistant, Claude, under my direction. The Git history shows every stage, including what was tried and dropped.
+
+## Copyright
+
+© 2027 Satwik M. All rights reserved. You're welcome to read this project; please ask before reusing it.
+
+The AI models and software libraries that PRISM uses belong to their own authors and keep their own licenses.
