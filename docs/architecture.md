@@ -67,6 +67,21 @@ On Day 3, the first 40-question test showed a few kinds of mistakes. Each fix be
 
 **Why a second step instead of a longer instruction?** The first step is good at finding sentences that look useful, and bad at doubting them. Asking a fresh question, "what are these sentences about?", with nothing else on the page, made the same model notice that the rule did not fit. It costs time, and it sometimes drops a rule that did fit.
 
+### A redesign that was tried on Day 8 and not kept
+
+On the older questions, the model often had the right sentence and then lost it. A redesign showed it the sentences of all policies together, used shorter forms, let it write from the whole section, and added a separate search for a second rule. It fixed most of the older mistakes, including the medical certificate one.
+
+On 44 new questions it gave the right behaviour on 39, and the existing version on 43. So the existing version stays. The redesign was adjusted while looking at the older questions, and part of its gain there did not carry over:
+
+| Mistake of the redesign | Likely reason |
+|---|---|
+| "No answer" for a ₹420 taxi receipt and for 4 days of leave | It still drops rules when the person is under their limit, just for other questions |
+| Reported a disagreement about a phishing email that is not there | The search for a second rule is too eager |
+| Contradicted itself on a late claim and missed the other policy | The writer saw a whole section and mixed its rules |
+| Added a condition about written notice that the rule does not have | The same |
+
+It was faster: the middle time was 8.1 seconds instead of 10.6. The code is in the Git history, in the commit "Pick the best policy sentence by comparing all of them side by side".
+
 Ollama keeps recent prompts in memory, and its process grew to about 9 GB during testing. PRISM asks it to unload two minutes after the last question, and every ten questions during an evaluation.
 
 ## Receipts

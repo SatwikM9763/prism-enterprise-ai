@@ -31,6 +31,8 @@ Some answerable questions use everyday words that the policies do not, such as "
 
 `evaluation/fresh_questions.jsonl` holds 44 more questions about the same policies: 20 answerable, 8 conflicting and 16 unsupported. They were written before the answering step was changed and were used once, to compare the old and new versions. Answerable ones also list `facts`, the key words a full answer must contain. The conflicting ones cover the same eight contradictions as the table below, in new situations.
 
+`evaluation/day8_questions.jsonl` holds another 44: 24 answerable, 8 conflicting and 12 unsupported. They were saved before the Day 8 redesign and were used once, to compare it with the existing version. The conflicting ones cover the same eight contradictions again.
+
 ## Practice questions
 
 `development/` holds five other invented policies and 34 questions about them. Prompts are written and adjusted using these only, so the evaluation questions stay a fair test.

@@ -45,9 +45,8 @@ class FakeModel:
         numbers = [n for n, line in enumerate(lines, 1) if "Alcohol is not" in line]
         return {
             "sentences": numbers,
-            "settles": bool(numbers),
-            "closest": 1,
-            "also_settles": False,
+            "answers_question": bool(numbers),
+            "covers_question": bool(numbers),
             "answer": "No, alcohol is not paid.",
         }
 

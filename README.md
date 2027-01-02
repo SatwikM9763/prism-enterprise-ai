@@ -152,9 +152,28 @@ The Mac slept on and off during this run, so the times are only a rough guide. O
 - **F08** reported a disagreement that is not there, **F22** missed a real one, and **F13** leaves out encryption in both versions.
 - A few right answers have garbled words, such as "airport Wi as long as".
 
-Always read the policy sentence shown under an answer. The same AI assistant wrote the policies, the questions and the code, and the 8 conflict questions reuse the contradictions in the first 40, so this is not an independent test. These 44 questions have now been seen, so the next change needs new ones.
+Always read the policy sentence shown under an answer. The same AI assistant wrote the policies, the questions and the code, and the 8 conflict questions reuse the contradictions in the first 40, so this is not an independent test. Both sets of 44 questions have now been seen, so the next change needs new ones.
 
-The changes were developed on 34 practice questions about five other made-up policies, in [data/development/](data/development/). Right answers there, with their evidence and key facts, went from 24 to 31. The first 40-question test gave the right behaviour on 36 of 40 and is kept in [reports/answers.json](reports/answers.json). It was not run again, because those questions inspired the changes. [docs/architecture.md](docs/architecture.md#how-the-day-3-mistakes-were-reduced) explains each change.
+### Day 8: a redesign that did not do better
+
+The next round tried to make covered questions more reliable. The answering steps were redesigned using the older questions, and 44 new ones were saved before any change. Each version then answered the new ones once.
+
+| 44 newer questions | Kept version | Redesign |
+|---|---|---|
+| 24 answerable: gave an answer | **23** | 21 |
+| 8 conflicting: reported both rules | **8** | 7 |
+| 12 unsupported: said no answer was found | **12** | 11 |
+| **Right behaviour in total** | **43** | 39 |
+| 24 answerable: fully right when read by the AI assistant | **22** | 20 |
+| Middle (median) time per question | 10.6 s | **8.1 s** |
+
+**The redesign was worse, so PRISM does not use it.** It fixed most of the older mistakes but made new ones. That means the known mistakes above, such as the medical certificate one, are still there.
+
+The kept version got two covered questions wrong here. It found no answer about browser extensions (G15), and mixed up office days with leave days (G09). Its score is higher than on Day 7 although it did not change, so these questions were probably easier. The true quality is likely somewhere between the two results. Both sets of answers are in [reports/answers-day8-kept.json](reports/answers-day8-kept.json) and [reports/answers-day8-tried.json](reports/answers-day8-tried.json), and [docs/architecture.md](docs/architecture.md#a-redesign-that-was-tried-on-day-8-and-not-kept) explains what was tried.
+
+### How the questions were used
+
+The Day 7 changes were developed on 34 practice questions about five other made-up policies, in [data/development/](data/development/). Right answers there, with their evidence and key facts, went from 24 to 31. The first 40-question test gave the right behaviour on 36 of 40 and is kept in [reports/answers.json](reports/answers.json). It was not run again, because those questions inspired the changes. [docs/architecture.md](docs/architecture.md#how-the-day-3-mistakes-were-reduced) explains each change.
 
 ## Receipt results
 
@@ -192,7 +211,7 @@ The comparison itself is ordinary code, so these results mostly show how well th
 
 ```text
 data/policies/       Six fictional policies
-data/evaluation/     40 questions, and 44 newer ones for written answers
+data/evaluation/     40 questions, and two newer sets of 44 for written answers
 data/development/    Separate practice policies and questions for writing prompts
 data/receipts/       Made-up receipts with the right details, and the script that draws them
 data/training/       162 practice questions for fine-tuning
@@ -218,6 +237,6 @@ Kaveri Ridge Technologies and its policies are invented for this project. [data/
 
 ## Roadmap
 
-1. Make answers to questions the policies do cover more reliable. This did not improve in the last round.
-2. Read policies from PDF files.
-3. Send unsupported, conflicting and withheld cases to a person.
+1. Read policies from PDF files.
+2. Send unsupported, conflicting and withheld cases to a person.
+3. Make answers to covered questions more reliable. Two rounds of changes did not improve this, so it may need a larger model.

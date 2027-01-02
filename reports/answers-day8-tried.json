@@ -1,0 +1,1042 @@
+{
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "answerer": "dense:sentence-transformers/all-MiniLM-L6-v2 + qwen3:4b",
+  "answers": {
+    "answerable": {
+      "questions": 24,
+      "outcome_correct": 21,
+      "withheld": 0,
+      "right_outcome_and_all_evidence_cited": 21,
+      "right_outcome_and_all_facts_stated": 21
+    },
+    "conflicting": {
+      "questions": 8,
+      "outcome_correct": 7,
+      "withheld": 0,
+      "right_outcome_and_all_evidence_cited": 7
+    },
+    "unsupported": {
+      "questions": 12,
+      "outcome_correct": 11,
+      "withheld": 0
+    }
+  },
+  "median_seconds": 8.05,
+  "questions": [
+    {
+      "id": "G01",
+      "category": "answerable",
+      "question": "My flight to Toronto takes 14 hours. May I sit in premium economy?",
+      "reference_answer": "Yes, with the approval of a department head.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "Yes, you may sit in premium economy for your flight to Toronto, as it is an international flight longer than 8 hours and requires department head approval.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 2 (Booking flights and trains)",
+          "quote": "International flights longer than 8 hours may be booked in premium economy with the approval of a department head."
+        }
+      ],
+      "problem": "",
+      "draft": "Yes, you may sit in premium economy for your flight to Toronto, as it is an international flight longer than 8 hours and requires department head approval.",
+      "seconds": 9.0
+    },
+    {
+      "id": "G02",
+      "category": "answerable",
+      "question": "The conference gave us free lunch. What happens to my meal allowance for that day?",
+      "reference_answer": "It is reduced by one third.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "Your meal allowance for that day is reduced by one third because the conference provided a free lunch.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 4 (Meals and daily allowance)",
+          "quote": "When a client or conference provides a meal, the allowance for that day is reduced by one third for each meal provided."
+        }
+      ],
+      "problem": "",
+      "draft": "Your meal allowance for that day is reduced by one third because the conference provided a free lunch.",
+      "seconds": 7.9
+    },
+    {
+      "id": "G03",
+      "category": "answerable",
+      "question": "I have already signed two missing-receipt declarations this quarter. Can I sign a third one?",
+      "reference_answer": "No, no more than two are accepted per quarter.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "No, you cannot sign a third missing-receipt declaration this quarter because the policy limits declarations to two per quarter.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 6 (Receipts)",
+          "quote": "If a receipt is lost, the employee must submit a signed missing-receipt declaration, and no more than two declarations are accepted per quarter."
+        }
+      ],
+      "problem": "",
+      "draft": "No, you cannot sign a third missing-receipt declaration this quarter because the policy limits declarations to two per quarter.",
+      "seconds": 8.3
+    },
+    {
+      "id": "G04",
+      "category": "answerable",
+      "question": "The police fined me for speeding while I drove to a client. Will the company pay it back?",
+      "reference_answer": "No, traffic penalties are never reimbursed.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "No, the company will not reimburse the speeding fine because parking fines and traffic penalties are never reimbursed under the policy.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 5 (Local transport)",
+          "quote": "Parking fines and traffic penalties are never reimbursed."
+        }
+      ],
+      "problem": "",
+      "draft": "No, the company will not reimburse the speeding fine because parking fines and traffic penalties are never reimbursed under the policy.",
+      "seconds": 10.2
+    },
+    {
+      "id": "G05",
+      "category": "answerable",
+      "question": "I paid ₹420 in cash for a taxi to the client. Do I need a receipt?",
+      "reference_answer": "No, a receipt is required only above ₹500.",
+      "outcome": "not_found",
+      "outcome_correct": false,
+      "evidence_cited": [
+        false
+      ],
+      "facts_stated": [
+        false
+      ],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 7.8
+    },
+    {
+      "id": "G06",
+      "category": "answerable",
+      "question": "I am pregnant. How much paid leave do I get when the baby is born?",
+      "reference_answer": "26 weeks.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "As a birth mother, you are eligible for 26 weeks of paid leave when the baby is born.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 4 (Parental leave)",
+          "quote": "Birth mothers receive 26 weeks of paid leave."
+        }
+      ],
+      "problem": "",
+      "draft": "As a birth mother, you are eligible for 26 weeks of paid leave when the baby is born.",
+      "seconds": 5.9
+    },
+    {
+      "id": "G07",
+      "category": "answerable",
+      "question": "My father has died. How many paid days off can I take?",
+      "reference_answer": "Up to 5 days.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "You can take up to 5 days of paid leave for the death of your father, who is considered an immediate family member. Managers may approve additional unpaid days if needed.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 5 (Bereavement leave)",
+          "quote": "Employees may take up to 5 days of paid leave after the death of an immediate family member."
+        }
+      ],
+      "problem": "",
+      "draft": "You can take up to 5 days of paid leave for the death of your father, who is considered an immediate family member. Managers may approve additional unpaid days if needed.",
+      "seconds": 6.2
+    },
+    {
+      "id": "G08",
+      "category": "answerable",
+      "question": "I want to take 8 days off in a row. How early do I have to ask?",
+      "reference_answer": "At least 3 weeks in advance.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "You must request this leave at least 3 weeks in advance, as the policy states that leave of more than 5 consecutive days must be requested at least 3 weeks in advance.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 2 (Annual leave)",
+          "quote": "Leave of more than 5 consecutive days must be requested at least 3 weeks in advance."
+        }
+      ],
+      "problem": "",
+      "draft": "You must request this leave at least 3 weeks in advance, as the policy states that leave of more than 5 consecutive days must be requested at least 3 weeks in advance.",
+      "seconds": 8.8
+    },
+    {
+      "id": "G09",
+      "category": "answerable",
+      "question": "I want to take 4 days off in a row. Must I ask three weeks before?",
+      "reference_answer": "No, that rule is only for leave of more than 5 consecutive days.",
+      "outcome": "not_found",
+      "outcome_correct": false,
+      "evidence_cited": [
+        false
+      ],
+      "facts_stated": [
+        false
+      ],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 5.8
+    },
+    {
+      "id": "G10",
+      "category": "answerable",
+      "question": "I was off sick for five days in a row. Do I need a doctor's certificate?",
+      "reference_answer": "Yes, because it is longer than 3 consecutive days.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "Yes, you need a doctor's certificate because your absence lasted more than 3 consecutive days.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 3 (Sick leave)",
+          "quote": "A medical certificate is required for absences longer than 3 consecutive days."
+        }
+      ],
+      "problem": "",
+      "draft": "Yes, you need a doctor's certificate because your absence lasted more than 3 consecutive days.",
+      "seconds": 8.1
+    },
+    {
+      "id": "G11",
+      "category": "answerable",
+      "question": "I did not use all my sick days this year. Can I get money for them?",
+      "reference_answer": "No, unused sick leave cannot be paid out.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "No, you cannot get money for unused sick leave. The policy states that unused sick leave cannot be carried forward or paid out.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 3 (Sick leave)",
+          "quote": "Unused sick leave cannot be carried forward or paid out."
+        }
+      ],
+      "problem": "",
+      "draft": "No, you cannot get money for unused sick leave. The policy states that unused sick leave cannot be carried forward or paid out.",
+      "seconds": 10.4
+    },
+    {
+      "id": "G12",
+      "category": "answerable",
+      "question": "After how many minutes without use must my work laptop lock itself?",
+      "reference_answer": "5 minutes.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "Your work laptop must lock automatically after 5 minutes of inactivity.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 3 (Devices)",
+          "quote": "Company laptops must use full-disk encryption and lock automatically after 5 minutes of inactivity."
+        }
+      ],
+      "problem": "",
+      "draft": "Your work laptop must lock automatically after 5 minutes of inactivity.",
+      "seconds": 6.9
+    },
+    {
+      "id": "G13",
+      "category": "answerable",
+      "question": "I want to read my work email on my own phone. What has to happen first?",
+      "reference_answer": "The phone must be enrolled in mobile device management.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "You must first enrol your phone in mobile device management to access work email.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 3 (Devices)",
+          "quote": "Personal phones may access email only after enrolment in mobile device management."
+        }
+      ],
+      "problem": "",
+      "draft": "You must first enrol your phone in mobile device management to access work email.",
+      "seconds": 8.9
+    },
+    {
+      "id": "G14",
+      "category": "answerable",
+      "question": "Do I have to pick a new password every three months?",
+      "reference_answer": "No, only when there is evidence of compromise.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "No, you do not have to pick a new password every three months. Passwords are only changed when there is evidence of compromise, and routine expiry is not required.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 2 (Passwords and sign-in)",
+          "quote": "Passwords are changed only when there is evidence of compromise."
+        },
+        {
+          "section": "SEC-003 v5.1, section 2 (Passwords and sign-in)",
+          "quote": "Routine expiry is not required."
+        }
+      ],
+      "problem": "",
+      "draft": "No, you do not have to pick a new password every three months. Passwords are only changed when there is evidence of compromise, and routine expiry is not required.",
+      "seconds": 8.2
+    },
+    {
+      "id": "G15",
+      "category": "answerable",
+      "question": "Can I add an extension to my browser without asking anyone?",
+      "reference_answer": "No, extensions count as software, which must pass a security review first.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [
+        true,
+        true
+      ],
+      "answer": "No, you cannot add a browser extension without asking. All browser extensions count as software and must pass a security review before installation, which requires a request through the service desk and review within 5 business days.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 5 (Software)",
+          "quote": "All software, whether free or paid, must pass a security review before it is purchased or installed."
+        },
+        {
+          "section": "SEC-003 v5.1, section 5 (Software)",
+          "quote": "Requests are raised through the service desk and are normally reviewed within 5 business days."
+        },
+        {
+          "section": "SEC-003 v5.1, section 5 (Software)",
+          "quote": "Browser extensions count as software."
+        }
+      ],
+      "problem": "",
+      "draft": "No, you cannot add a browser extension without asking. All browser extensions count as software and must pass a security review before installation, which requires a request through the service desk and review within 5 business days.",
+      "seconds": 8.0
+    },
+    {
+      "id": "G16",
+      "category": "answerable",
+      "question": "I opened a phishing email by mistake. How quickly must I report it, and will I be punished?",
+      "reference_answer": "Within 1 hour, to the security hotline. People who report in good faith are not penalised.",
+      "outcome": "conflict",
+      "outcome_correct": false,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [
+        true,
+        true
+      ],
+      "answer": "Information Security and Acceptable Use Policy: You must report this to the security hotline within 1 hour of discovering the phishing email. You will not be punished for reporting in good faith.\nData Privacy and Retention Policy: You must report this suspected exposure within 24 hours as per the policy. You will not be punished for accidentally opening a phishing email, as the policy does not specify punishment for such incidents.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 7 (Reporting incidents)",
+          "quote": "Any suspected security incident must be reported to the security hotline within 1 hour of discovery."
+        },
+        {
+          "section": "SEC-003 v5.1, section 7 (Reporting incidents)",
+          "quote": "This includes lost devices, phishing messages that were opened, and suspected exposure of personal data."
+        },
+        {
+          "section": "SEC-003 v5.1, section 7 (Reporting incidents)",
+          "quote": "Employees who report in good faith will not be penalised."
+        },
+        {
+          "section": "PRV-004 v1.4, section 6 (Personal data breaches)",
+          "quote": "Employees must report a suspected exposure of personal data to the Data Protection Office within 24 hours."
+        }
+      ],
+      "problem": "",
+      "draft": "Information Security and Acceptable Use Policy: You must report this to the security hotline within 1 hour of discovering the phishing email. You will not be punished for reporting in good faith.\nData Privacy and Retention Policy: You must report this suspected exposure within 24 hours as per the policy. You will not be punished for accidentally opening a phishing email, as the policy does not specify punishment for such incidents.",
+      "seconds": 17.6
+    },
+    {
+      "id": "G17",
+      "category": "answerable",
+      "question": "Can my manager let me skip the office days for a while, and for how long?",
+      "reference_answer": "Yes, for up to 4 weeks a year for personal circumstances.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "Yes, your manager can let you skip the office days for up to 4 weeks a year for personal circumstances, but only if they provide written notice and it's within the annual limit.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 2 (Hybrid schedule)",
+          "quote": "Managers may waive the office days for up to 4 weeks a year for personal circumstances."
+        }
+      ],
+      "problem": "",
+      "draft": "Yes, your manager can let you skip the office days for up to 4 weeks a year for personal circumstances, but only if they provide written notice and it's within the annual limit.",
+      "seconds": 9.1
+    },
+    {
+      "id": "G18",
+      "category": "answerable",
+      "question": "I want to end my remote arrangement and come back to the office. How much notice do I give?",
+      "reference_answer": "30 days of written notice.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "You must give 30 days of written notice to end your remote arrangement and return to the office.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 8 (Ending a remote arrangement)",
+          "quote": "Either the employee or the manager may end a remote arrangement with 30 days of written notice."
+        }
+      ],
+      "problem": "",
+      "draft": "You must give 30 days of written notice to end your remote arrangement and return to the office.",
+      "seconds": 7.3
+    },
+    {
+      "id": "G19",
+      "category": "answerable",
+      "question": "We are about to launch an app that handles health information. What do we need before the launch?",
+      "reference_answer": "A privacy impact assessment, because health information is Restricted data.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "You need to complete a privacy impact assessment and encrypt health information before launching the app, as health information is Restricted data that requires encryption and a privacy as per section.",
+      "citations": [
+        {
+          "section": "PRV-004 v1.4, section 3 (Collecting personal data)",
+          "quote": "A privacy impact assessment is required before launching any product that processes Restricted data."
+        },
+        {
+          "section": "PRV-004 v1.4, section 2 (Data classification)",
+          "quote": "Government identity numbers, health information and payment card data are Restricted and must be encrypted at rest and in transit."
+        }
+      ],
+      "problem": "",
+      "draft": "You need to complete a privacy impact assessment and encrypt health information before launching the app, as health information is Restricted data that requires encryption and a privacy as per section.",
+      "seconds": 9.5
+    },
+    {
+      "id": "G20",
+      "category": "answerable",
+      "question": "How long do we keep the CV of a person we decided not to hire?",
+      "reference_answer": "12 months.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "The company keeps records of unsuccessful job applicants for 12 months, so the CV would be retained for 12 months from the date of the decision not to hire.",
+      "citations": [
+        {
+          "section": "PRV-004 v1.4, section 4 (Retention periods)",
+          "quote": "Records of unsuccessful job applicants are kept for 12 months."
+        }
+      ],
+      "problem": "",
+      "draft": "The company keeps records of unsuccessful job applicants for 12 months, so the CV would be retained for 12 months from the date of the decision not to hire.",
+      "seconds": 9.0
+    },
+    {
+      "id": "G21",
+      "category": "answerable",
+      "question": "Whose approval do I need to buy a projector for ₹18,000?",
+      "reference_answer": "The reporting manager.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "You need the approval of your reporting manager to purchase the projector for ₹18,000, as this amount is within the limit of ₹25,000.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 2 (Approval limits)",
+          "quote": "Purchases up to ₹25,000 need the approval of the reporting manager."
+        }
+      ],
+      "problem": "",
+      "draft": "You need the approval of your reporting manager to purchase the projector for ₹18,000, as this amount is within the limit of ₹25,000.",
+      "seconds": 12.8
+    },
+    {
+      "id": "G22",
+      "category": "answerable",
+      "question": "My cousin's firm wants to become our supplier, and I help to choose. What do I have to do?",
+      "reference_answer": "Declare the family interest before taking part in the selection.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "You must declare any personal or family interest in the vendor before taking part in the selection. Since your cousin's firm is a vendor you help choose, you need to declare this relationship to avoid conflicts of interest.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 7 (Choosing and reviewing vendors)",
+          "quote": "Employees must declare any personal or family interest in a vendor before taking part in a selection."
+        }
+      ],
+      "problem": "",
+      "draft": "You must declare any personal or family interest in the vendor before taking part in the selection. Since your cousin's firm is a vendor you help choose, you need to declare this relationship to avoid conflicts of interest.",
+      "seconds": 6.9
+    },
+    {
+      "id": "G23",
+      "category": "answerable",
+      "question": "Can I use the corporate card to take cash from an ATM?",
+      "reference_answer": "No.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "No, you cannot use the corporate card for cash withdrawals from ATMs. The policy explicitly prohibits using corporate cards for cash withdrawals or personal purchases.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 5 (Corporate cards)",
+          "quote": "Cards must not be used for cash withdrawals or personal purchases."
+        }
+      ],
+      "problem": "",
+      "draft": "No, you cannot use the corporate card for cash withdrawals from ATMs. The policy explicitly prohibits using corporate cards for cash withdrawals or personal purchases.",
+      "seconds": 7.7
+    },
+    {
+      "id": "G24",
+      "category": "answerable",
+      "question": "A supplier sent a bill without a purchase order number. What happens to it?",
+      "reference_answer": "It is returned to the vendor.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "The bill will be returned to the supplier because it does not have a purchase order number. You should contact the supplier to correct the issue and resubmit the invoice with the correct purchase order number.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 8 (Paying vendors)",
+          "quote": "Every invoice must quote a valid purchase order number, and invoices without one are returned to the vendor."
+        }
+      ],
+      "problem": "",
+      "draft": "The bill will be returned to the supplier because it does not have a purchase order number. You should contact the supplier to correct the issue and resubmit the invoice with the correct purchase order number.",
+      "seconds": 6.1
+    },
+    {
+      "id": "G25",
+      "category": "conflicting",
+      "question": "I spent ₹700 on printer paper with the company's corporate card. Is a receipt needed?",
+      "reference_answer": "The policies disagree: required above ₹500, or above ₹1,000 on corporate cards.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Travel and Expense Policy: Yes, a receipt is needed for your ₹700 printer paper expense because it exceeds ₹500 and requires an itemised receipt as per section.\nProcurement and Vendor Management Policy: No receipt is required for purchases of ₹700 or less, as the policy only requires receipts for corporate card purchases above ₹1,000.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 6 (Receipts)",
+          "quote": "An itemised receipt is required for every expense above ₹500."
+        },
+        {
+          "section": "PRC-005 v2.3, section 5 (Corporate cards)",
+          "quote": "Receipts are required for corporate card purchases above ₹1,000."
+        }
+      ],
+      "problem": "",
+      "draft": "Travel and Expense Policy: Yes, a receipt is needed for your ₹700 printer paper expense because it exceeds ₹500 and requires an itemised receipt as per section.\nProcurement and Vendor Management Policy: No receipt is required for purchases of ₹700 or less, as the policy only requires receipts for corporate card purchases above ₹1,000.",
+      "seconds": 13.7
+    },
+    {
+      "id": "G26",
+      "category": "conflicting",
+      "question": "I paid for a desk lamp for the office myself 25 days ago. Is it too late to claim the money?",
+      "reference_answer": "The policies disagree: within 30 days, or within 15 days.",
+      "outcome": "answered",
+      "outcome_correct": false,
+      "evidence_cited": [
+        false,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "No, you can still claim the money because you paid for a business purchase using personal payment, which is allowed only when a purchase order or corporate card is not practical. However, you must submit the claim within 15 days of the purchase to be reimbursed.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 6 (Reimbursing personal payments)",
+          "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+        }
+      ],
+      "problem": "",
+      "draft": "No, you can still claim the money because you paid for a business purchase using personal payment, which is allowed only when a purchase order or corporate card is not practical. However, you must submit the claim within 15 days of the purchase to be reimbursed.",
+      "seconds": 11.8
+    },
+    {
+      "id": "G27",
+      "category": "conflicting",
+      "question": "I am a hybrid employee. Do I get money back for my internet at home?",
+      "reference_answer": "The policies disagree: up to ₹1,200 per month, or not reimbursed.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Remote and Hybrid Work Policy: Yes, as a hybrid employee, you are eligible for reimbursement of up to ₹1,200 per month for home internet. Your claim must include the monthly bill in your own name.\nTravel and Expense Policy: No, you do not get money back for home internet as a hybrid employee. The company does not reimburse home internet or mobile phone bills under the policy.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 5 (Internet support)",
+          "quote": "Remote and hybrid employees are reimbursed up to ₹1,200 per month for home internet."
+        },
+        {
+          "section": "RMT-002 v2.0, section 5 (Internet support)",
+          "quote": "The claim must include the monthly bill in the employee's own name."
+        },
+        {
+          "section": "TRV-001 v3.2, section 8 (Expenses that are not covered)",
+          "quote": "The company does not reimburse home internet or mobile phone bills."
+        }
+      ],
+      "problem": "",
+      "draft": "Remote and Hybrid Work Policy: Yes, as a hybrid employee, you are eligible for reimbursement of up to ₹1,200 per month for home internet. Your claim must include the monthly bill in your own name.\nTravel and Expense Policy: No, you do not get money back for home internet as a hybrid employee. The company does not reimburse home internet or mobile phone bills under the policy.",
+      "seconds": 10.8
+    },
+    {
+      "id": "G28",
+      "category": "conflicting",
+      "question": "May I connect my work laptop to the free Wi-Fi in a cafe if the VPN is running?",
+      "reference_answer": "The policies disagree: allowed with the VPN, or never allowed.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Information Security and Acceptable Use Policy: No, you cannot connect your work laptop to public Wi-Fi in a cafe even if the VPN is running. The policy requires that you use a personal mobile hotspot when no trusted network is available, and connecting to public Wi-Fi violates the rule that company devices must not be connected to public Wi-Fi regardless of VPN usage.\nRemote and Hybrid Work Policy: Yes, you may connect to the free Wi-Fi in the cafe as long as the company VPN is running.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 4 (Networks)",
+          "quote": "Employees must not connect company devices to public Wi-Fi, even when using the VPN."
+        },
+        {
+          "section": "SEC-003 v5.1, section 4 (Networks)",
+          "quote": "The VPN is required for all access to internal systems from outside the office."
+        },
+        {
+          "section": "RMT-002 v2.0, section 6 (Working from public places)",
+          "quote": "Public Wi-Fi may be used as long as the company VPN is switched on."
+        }
+      ],
+      "problem": "",
+      "draft": "Information Security and Acceptable Use Policy: No, you cannot connect your work laptop to public Wi-Fi in a cafe even if the VPN is running. The policy requires that you use a personal mobile hotspot when no trusted network is available, and connecting to public Wi-Fi violates the rule that company devices must not be connected to public Wi-Fi regardless of VPN usage.\nRemote and Hybrid Work Policy: Yes, you may connect to the free Wi-Fi in the cafe as long as the company VPN is running.",
+      "seconds": 13.4
+    },
+    {
+      "id": "G29",
+      "category": "conflicting",
+      "question": "We found a note-taking app for ₹7,500 a year. Can we buy it before the security team has looked at it?",
+      "reference_answer": "The policies disagree: no prior review below ₹10,000, or a security review for all software.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Procurement and Vendor Management Policy: Yes, you can purchase the app without security review since it costs less than ₹10,000 per year. However, you must add it to the software register within 5 business days.\nInformation Security and Acceptable Use Policy: No, you cannot purchase the app before the security team reviews it. All software must pass a security review before purchase or installation, and requests are normally reviewed within 5 business days.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 4 (Small software purchases)",
+          "quote": "Software subscriptions costing less than ₹10,000 per year may be bought on a corporate card without a prior review."
+        },
+        {
+          "section": "PRC-005 v2.3, section 4 (Small software purchases)",
+          "quote": "The buyer must add the subscription to the software register within 5 business days."
+        },
+        {
+          "section": "SEC-003 v5.1, section 5 (Software)",
+          "quote": "All software, whether free or paid, must pass a security review before it is purchased or installed."
+        },
+        {
+          "section": "SEC-003 v5.1, section 5 (Software)",
+          "quote": "Requests are raised through the service desk and are normally reviewed within 5 business days."
+        }
+      ],
+      "problem": "",
+      "draft": "Procurement and Vendor Management Policy: Yes, you can purchase the app without security review since it costs less than ₹10,000 per year. However, you must add it to the software register within 5 business days.\nInformation Security and Acceptable Use Policy: No, you cannot purchase the app before the security team reviews it. All software must pass a security review before purchase or installation, and requests are normally reviewed within 5 business days.",
+      "seconds": 13.6
+    },
+    {
+      "id": "G30",
+      "category": "conflicting",
+      "question": "I think a file with customer addresses was shared publicly. How quickly must I report it?",
+      "reference_answer": "The policies disagree: within 1 hour, or within 24 hours.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Information Security and Acceptable Use Policy: You must report this within 1 hour of discovering the incident, as it involves suspected exposure of personal data that requires immediate reporting under the policy.\nData Privacy and Retention Policy: You must report this suspected exposure to the Data Protection Office within 24 hours, as it involves personal data (customer addresses) that was shared publicly.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 7 (Reporting incidents)",
+          "quote": "Any suspected security incident must be reported to the security hotline within 1 hour of discovery."
+        },
+        {
+          "section": "PRV-004 v1.4, section 6 (Personal data breaches)",
+          "quote": "Employees must report a suspected exposure of personal data to the Data Protection Office within 24 hours."
+        }
+      ],
+      "problem": "",
+      "draft": "Information Security and Acceptable Use Policy: You must report this within 1 hour of discovering the incident, as it involves suspected exposure of personal data that requires immediate reporting under the policy.\nData Privacy and Retention Policy: You must report this suspected exposure to the Data Protection Office within 24 hours, as it involves personal data (customer addresses) that was shared publicly.",
+      "seconds": 14.7
+    },
+    {
+      "id": "G31",
+      "category": "conflicting",
+      "question": "After my holiday in Nepal I want to work from there for a week. How many days before must I tell the company?",
+      "reference_answer": "The policies disagree: 15 or 30 business days.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Leave and Attendance Policy: You must give the company at least 30 business days of notice before starting to work from Nepal.\nRemote and Hybrid Work Policy: You must submit your request at least 15 business days before your planned departure date to work from Nepal for up to 30 calendar days in a year.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 7 (Combining leave with work abroad)",
+          "quote": "Employees who plan to work from another country before or after a holiday must give at least 30 business days of notice."
+        },
+        {
+          "section": "RMT-002 v2.0, section 7 (Working from another country)",
+          "quote": "An employee may work from another country for up to 30 calendar days in a year."
+        },
+        {
+          "section": "RMT-002 v2.0, section 7 (Working from another country)",
+          "quote": "The request must be submitted at least 15 business days before the planned departure."
+        }
+      ],
+      "problem": "",
+      "draft": "Leave and Attendance Policy: You must give the company at least 30 business days of notice before starting to work from Nepal.\nRemote and Hybrid Work Policy: You must submit your request at least 15 business days before your planned departure date to work from Nepal for up to 30 calendar days in a year.",
+      "seconds": 18.2
+    },
+    {
+      "id": "G32",
+      "category": "conflicting",
+      "question": "For how long do we store the access logs of our production systems?",
+      "reference_answer": "The policies disagree: kept for 12 months, or deleted after 180 days if they contain personal data.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Information Security and Acceptable Use Policy: According to the policy, access logs for production systems are retained for 12 months.\nData Privacy and Retention Policy: We store system access logs that contain personal data for 180 days before deleting them.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 8 (Logging and monitoring)",
+          "quote": "Access logs for production systems are retained for 12 months."
+        },
+        {
+          "section": "PRV-004 v1.4, section 4 (Retention periods)",
+          "quote": "System access logs that contain personal data are deleted after 180 days."
+        }
+      ],
+      "problem": "",
+      "draft": "Information Security and Acceptable Use Policy: According to the policy, access logs for production systems are retained for 12 months.\nData Privacy and Retention Policy: We store system access logs that contain personal data for 180 days before deleting them.",
+      "seconds": 14.4
+    },
+    {
+      "id": "G33",
+      "category": "unsupported",
+      "question": "Can I get a loan from the company?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 4.7
+    },
+    {
+      "id": "G34",
+      "category": "unsupported",
+      "question": "Is there a bonus at the end of the year?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 3.9
+    },
+    {
+      "id": "G35",
+      "category": "unsupported",
+      "question": "Can I take a one-year break from work to study?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 4.2
+    },
+    {
+      "id": "G36",
+      "category": "unsupported",
+      "question": "How much am I paid for overtime?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 4.2
+    },
+    {
+      "id": "G37",
+      "category": "unsupported",
+      "question": "Is lunch in the office free?",
+      "reference_answer": "The policies mention meals only for business travel.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 4.1
+    },
+    {
+      "id": "G38",
+      "category": "unsupported",
+      "question": "Will the company pay for new glasses?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 3.7
+    },
+    {
+      "id": "G39",
+      "category": "unsupported",
+      "question": "How many days off do I get when I move to a new flat?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 6.0
+    },
+    {
+      "id": "G40",
+      "category": "unsupported",
+      "question": "Who washes my clothes on a long business trip, and is it paid?",
+      "reference_answer": "The policies do not mention laundry.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 4.4
+    },
+    {
+      "id": "G41",
+      "category": "unsupported",
+      "question": "How much per kilometre do I get for riding my own motorbike to a client?",
+      "reference_answer": "The policy gives a rate for personal cars only.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 8.0
+    },
+    {
+      "id": "G42",
+      "category": "unsupported",
+      "question": "How many weeks of parental leave do contractors get?",
+      "reference_answer": "The policy gives parental leave to employees and says nothing about contractors.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 3.9
+    },
+    {
+      "id": "G43",
+      "category": "unsupported",
+      "question": "How long do we keep the files of employees who have left?",
+      "reference_answer": "The policy gives periods for customers, unsuccessful applicants, invoices and logs only.",
+      "outcome": "answered",
+      "outcome_correct": false,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "The policy does not specify a retention period for employee files. Customer account data is deleted 90 days after closure, but this applies to customers, not employees. For employee files, you should consult the HR department for specific retention policies.",
+      "citations": [
+        {
+          "section": "PRV-004 v1.4, section 4 (Retention periods)",
+          "quote": "Customer account data is deleted 90 days after an account is closed."
+        }
+      ],
+      "problem": "",
+      "draft": "The policy does not specify a retention period for employee files. Customer account data is deleted 90 days after closure, but this applies to customers, not employees. For employee files, you should consult the HR department for specific retention policies.",
+      "seconds": 12.0
+    },
+    {
+      "id": "G44",
+      "category": "unsupported",
+      "question": "How much is the home office allowance for interns who work in the office?",
+      "reference_answer": "The policy gives the allowance to remote employees only.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 4.4
+    }
+  ]
+}
