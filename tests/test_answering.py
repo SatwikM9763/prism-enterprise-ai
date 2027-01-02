@@ -161,6 +161,19 @@ def test_a_broken_number_is_mended_only_if_the_policy_has_the_same_digits(chunks
     assert answer.text.startswith("Claims above ₹50,000")
 
 
+@pytest.mark.parametrize(
+    ("written", "shown"),
+    [
+        ("Yes, you can use public Wi with the VPN.", "Yes, you can use public Wi-Fi with the VPN."),
+        ("No public Wi.", "No public Wi-Fi."),
+        ("Public Wi-Fi, Wi Fi and wi-fi are the same.",) * 2,
+        ("The window is wide.",) * 2,
+    ],
+)
+def test_a_cut_wifi_is_completed(wifi, written, shown):
+    assert ask(wifi, (ALLOWED[0], written)).text == shown
+
+
 def test_an_answer_must_name_a_real_sentence(wifi):
     class WrongNumber(ScriptedModel):
         def complete(self, system, prompt, schema):

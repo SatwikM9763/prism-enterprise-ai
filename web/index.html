@@ -317,7 +317,6 @@
         <div id="details" aria-live="polite"></div>
         <div id="checks" aria-live="polite" hidden></div>
       </div>
-      <p class="quiet block">The samples have fixed dates, so after a while they will also be too late to claim.</p>
     </div>
   </section>
 
@@ -606,15 +605,16 @@ function showChecks({ headline, findings }) {
   checksBox.hidden = false;
 }
 
+const longDate = iso =>
+  new Date(iso + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+
 function showReceipt(r) {
   const line = (name, amount, className, ...tags) => {
     const label = element("th", "", name, ...tags);
     label.scope = "row";
     return element("tr", className, label, element("td", "", money(amount, r.currency)));
   };
-  const date = r.date
-    ? new Date(r.date + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
-    : "Date not found";
+  const date = r.date ? longDate(r.date) : "Date not found";
   const check = r.adds_up
     ? element("p", "sum", "The amounts add up to the total.")
     : element("p", "sum caution", r.items.length
@@ -633,9 +633,13 @@ function showReceipt(r) {
     element("div", "chips", ...r.questions.map(askButton)));
   details.querySelector("h3").style.marginTop = "18px";
   showChecks(r.checks);
+  if (r.pretend_today) {
+    checksBox.append(element("p", "quiet source",
+      `This sample has a fixed date, so it is checked as if today were ${longDate(r.pretend_today)}. Your own receipts use today's date.`));
+  }
 }
 
-async function readReceipt(file) {
+async function readReceipt(file, isSample) {
   const request = ++latestReceipt;
   document.getElementById("page-receipts").classList.add("used");
   const address = URL.createObjectURL(file);
@@ -650,7 +654,7 @@ async function readReceipt(file) {
   details.replaceChildren(element("h2", "", "Reading your receipt…"),
     element("p", "quiet", "This usually takes a few seconds."));
   try {
-    const content = await getJson("/api/receipt", {
+    const content = await getJson("/api/receipt" + (isSample ? "?sample=1" : ""), {
       method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: file,
     });
     if (request === latestReceipt) showReceipt(content);
@@ -753,7 +757,7 @@ document.getElementById("file").addEventListener("change", event => {
 });
 document.querySelectorAll("[data-sample]").forEach(button =>
   button.addEventListener("click", async () => {
-    readReceipt(await (await fetch("/samples/" + button.dataset.sample)).blob());
+    readReceipt(await (await fetch("/samples/" + button.dataset.sample)).blob(), true);
   }));
 document.getElementById("policy-file").addEventListener("change", event => {
   const [file] = event.target.files;

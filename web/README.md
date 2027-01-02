@@ -5,7 +5,7 @@ A local web page for trying everything PRISM does. The menu at the top has four 
 | Page | What you can do there |
 |---|---|
 | Ask | Ask a question. PRISM writes a short answer and shows the policy sentence behind it. If two policies disagree, it shows both sides. Below the answer, you can compare three ways to search: by the same words, by meaning, and both together. |
-| Receipts | Choose a photo or PDF of a receipt. PRISM lists the shop, date, items and total, checks the sum, and compares the receipt with the policy limits. Each result is a problem, a disagreement between policies, something to check, or a fit, with the policy rule behind it. |
+| Receipts | Choose a photo or PDF of a receipt. PRISM lists the shop, date, items and total, checks the sum, and compares the receipt with the policy limits. Each result is a problem, a disagreement between policies, something to check, or a fit, with the policy rule behind it. The samples are checked as if claimed two days after their date, so they never become too late. |
 | Policies | Add a policy PDF, see the sections PRISM found in it, and remove it again. The copy stays in the `added-policies` folder, which Git ignores. Removing a policy deletes that copy, not your original. |
 | Test results | See how PRISM did in its tests. The numbers come from the saved files in `reports/`. |
 

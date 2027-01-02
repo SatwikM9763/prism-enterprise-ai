@@ -42,7 +42,7 @@ A policy can also be a [PDF](#policy-pdfs). A receipt takes its own path, descri
 
 `DenseRetriever` accepts any object that turns text into vectors. Tests use a small fake embedder, and `SentenceTransformerEmbedder` runs `sentence-transformers/all-MiniLM-L6-v2`. The longest chunk is 99 tokens, well inside the model's 256-token limit, so no text is cut off. The model runs on the CPU by default: on an M4 MacBook Air that was faster than the Apple GPU for this small corpus, and both gave the same rankings for all 40 questions.
 
-`HybridRetriever` merges rankings with reciprocal rank fusion, using the published constant k = 60 and the top 20 results from each side. On this dataset it scored below semantic search alone, as the [README](../README.md#retrieval-results) shows. Weighting semantic results more heavily might help, but choosing the weight on these 40 questions would make the score look better than it is. That needs a separate set of questions.
+`HybridRetriever` merges rankings with reciprocal rank fusion, using the published constant k = 60 and the top 20 results from each side. On this dataset it scored below semantic search alone, as the [results](results.md#retrieval-results) show. Weighting semantic results more heavily might help, but choosing the weight on these 40 questions would make the score look better than it is. That needs a separate set of questions.
 
 ## Written answers
 
@@ -54,7 +54,7 @@ Qwen3 4B runs on this computer through Ollama. Three choices matter most:
 
 ### How the Day 3 mistakes were reduced
 
-On Day 3, the first 40-question test showed a few kinds of mistakes. Each fix below aims at the kind, not at one question, and was developed on separate practice questions, except where noted. The [README](../README.md#written-answer-results) has the results: PRISM stopped making up answers, but did not get better at questions the policies do cover.
+On Day 3, the first 40-question test showed a few kinds of mistakes. Each fix below aims at the kind, not at one question, and was developed on separate practice questions, except where noted. The [results page](results.md#written-answer-results) has the scores: PRISM stopped making up answers, but did not get better at questions the policies do cover.
 
 | Kind of mistake | Example | What changed |
 |---|---|---|
@@ -63,6 +63,7 @@ On Day 3, the first 40-question test showed a few kinds of mistakes. Each fix be
 | Yes and no were mixed up | A ₹70,000 claim "needs approval because it is above ₹80,000" | The model applies the rule to the person's situation before it replies. Code works out the comparison first: "₹70,000 is not above ₹80,000" |
 | A number was garbled | ₹500 written as ₹50:00 | Code mends "1:4 days" if the policy has exactly those digits. Amounts of money are never mended. They are replaced by the policy's own sentence |
 | The model's own instructions came back as the answer | "a reply to the employee in one or two short, complete sentences" | Code spots the copied words, asks again, and then shows the policy's own sentence. This was found in the newer test and added after it |
+| A word was cut | "Wi-Fi" written as "Wi" | Code completes the word. This was added on Day 11, after the tests |
 | A condition was left out | Encryption missing for card data | The model is asked for every sentence needed for a full answer. This cannot help if the search did not find the section |
 
 **Why a second step instead of a longer instruction?** The first step is good at finding sentences that look useful, and bad at doubting them. Asking a fresh question, "what are these sentences about?", with nothing else on the page, made the same model notice that the rule did not fit. It costs time, and it sometimes drops a rule that did fit.
@@ -132,6 +133,8 @@ After that, a PDF is the same kind of document as a Markdown policy. Its citatio
 **When something is unknown, PRISM works out the lowest and highest possible amount.** If both are inside the limit, it fits. If both are over, it is a problem. Otherwise a person decides. For example, a ₹4,000 room is fine in any Indian city, so it does not matter that the city is unreadable.
 
 **Metro cities.** The policy gives metros a higher limit but never lists them. The project owner decided that PRISM counts six: Delhi, Mumbai, Kolkata, Chennai, Hyderabad and Bengaluru. Lists differ on Pune and Ahmedabad, so for those it asks a person if the price is between the two limits. The list is in `src/prism/places.py`. Written answers use it too: the model is told which kind of city the question names, because it wrongly treated Bengaluru and Hyderabad as other cities when left to decide. The answer then says which list was used.
+
+**Samples on the web page.** The made-up receipts have fixed dates, so they would all become too late to claim. The page checks a sample as if it were claimed two days after its date, and says so. A person's own receipt always uses today's date. The saved tests are not affected, because each test receipt has its own fixed day.
 
 **Disagreeing policies.** The travel policy allows 30 days to claim and the procurement policy 15. Between day 16 and day 30, PRISM shows both and does not pick one.
 

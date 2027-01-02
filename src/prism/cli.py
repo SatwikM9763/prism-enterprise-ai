@@ -119,7 +119,7 @@ def _receipt(args: argparse.Namespace) -> None:
         print("The amounts add up to the total.")
     else:
         print(f"Check this receipt: the amounts add up to {receipt.sum_of_parts:,}, not the total.")
-    findings = PolicyChecker(_load_chunks(args.data)).check(receipt, date.today())
+    findings = PolicyChecker(_load_chunks(args.data)).check(receipt, args.on or date.today())
     print(f"\n{headline(findings)}:")
     for finding in findings:
         print(f"- {finding.topic} [{finding.verdict}]: {finding.text}")
@@ -229,6 +229,12 @@ def _build_parser() -> argparse.ArgumentParser:
         "receipt", _receipt, "read a receipt and check it against the policies (Mac only)"
     )
     receipt.add_argument("file", type=Path)
+    receipt.add_argument(
+        "--on",
+        type=date.fromisoformat,
+        metavar="YYYY-MM-DD",
+        help="check the claim deadline as if it were this day (default: today)",
+    )
 
     receipts = add("evaluate-receipts", _evaluate_receipts, "measure receipt reading")
     receipts.add_argument("--samples", type=Path, default=Path("data/receipts/receipts.jsonl"))

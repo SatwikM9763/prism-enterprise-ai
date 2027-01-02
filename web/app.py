@@ -14,7 +14,7 @@ import tempfile
 import threading
 import webbrowser
 from collections.abc import Callable
-from datetime import date
+from datetime import date, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -49,6 +49,9 @@ RESULT_COUNT = 3
 MAX_QUESTION_LENGTH = 500
 MAX_FILE_BYTES = 20_000_000
 SAMPLES = (ROOT / "data" / "receipts", ROOT / "data" / "policy-pdfs")
+# The samples have fixed dates. Each is checked as if it were claimed this soon after its date,
+# so the same sample gives the same result next year. A person's own receipt always uses today.
+SAMPLE_CLAIMED_AFTER = timedelta(days=2)
 ADDED_POLICIES = ROOT / "added-policies"
 # Other websites cannot send this type to the page without permission, which PRISM never gives.
 FILE_TYPE = "application/octet-stream"
@@ -193,18 +196,20 @@ class PolicySearch:
     def answer(self, question: str) -> dict:
         return describe_answer(self._answerer.answer(question))
 
-    def receipt(self, content: bytes) -> dict:
+    def receipt(self, content: bytes, is_sample: bool = False) -> dict:
         with tempfile.NamedTemporaryFile(prefix="prism-") as file:  # Deleted on leaving.
             file.write(content)
             file.flush()
             receipt = self._receipt_reader.read(read_rows(Path(file.name)))
-        findings = self._checker.check(receipt, date.today())
+        pretend = receipt.date + SAMPLE_CLAIMED_AFTER if is_sample and receipt.date else None
+        findings = self._checker.check(receipt, pretend or date.today())
         return describe_receipt(receipt) | {
             "checks": describe_findings(findings),
             "extras": [[part.name, str(part.amount)] for part in receipt.extras],
             "sum_of_parts": str(receipt.sum_of_parts),
             "total_row": receipt.total_row,
             "questions": questions_for(receipt),
+            "pretend_today": str(pretend or ""),
         }
 
     def search(self, question: str) -> dict[str, list[dict]]:
@@ -315,7 +320,8 @@ def make_handler(policy_search: PolicySearch) -> type[BaseHTTPRequestHandler]:
             elif size > MAX_FILE_BYTES:
                 self._send_json(413, {"error": "This file is over 20 MB. Choose a smaller one."})
             elif url.path == "/api/receipt":
-                self._try(lambda: policy_search.receipt(self.rfile.read(size)))
+                is_sample = "sample" in parse_qs(url.query)
+                self._try(lambda: policy_search.receipt(self.rfile.read(size), is_sample))
             else:
                 name = parse_qs(url.query).get("name", [""])[0]
                 self._try(lambda: policy_search.add_policy(name, self.rfile.read(size)))

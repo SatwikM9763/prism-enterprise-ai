@@ -148,6 +148,9 @@ _POINTER = re.compile(r"\s*\(?(?:sentences?\s*)?\[\d+\]\)?", re.IGNORECASE)
 # at all in "at least ."
 _BROKEN_FIGURE = re.compile(r"(?<!\d)[.,:]\d|\s[.,:](?:\s|$)")
 
+# The model often drops the end of "Wi-Fi" and writes "public Wi". "Wi" alone is not a word.
+_CUT_WIFI = re.compile(r"\bWi\b(?![-\u2010\u2011 ]?Fi\b)", re.IGNORECASE)
+
 
 def _figures(text: str) -> set[str]:
     return {figure.replace(",", "") for figure in re.findall(r"\d+(?:[,.:]\d+)*", text)}
@@ -334,7 +337,7 @@ class Answerer:
                     break  # The first try said the rule fits, so show the rule itself.
                 return Answer(NOT_FOUND, "", ())
             text = _POINTER.sub("", str(reply.get("answer", ""))).strip()
-            text = _repair_numbers(text, citations)
+            text = _CUT_WIFI.sub("Wi-Fi", _repair_numbers(text, citations))
             if not text:
                 problem = "The model did not write a usable answer."
                 return Answer(UNVERIFIED, "", citations, problem)

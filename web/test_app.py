@@ -38,6 +38,7 @@ class FakeModel:
                 "kind": "meal",
                 "shop_line": 1,
                 "total_line": 3,
+                "date_line": 4,
                 "item_lines": [2],
                 "alcohol_lines": [2],
             }
@@ -141,8 +142,8 @@ def test_scores_come_from_the_saved_reports(address):
     assert set(scores) == {"keyword", "semantic", "hybrid"}
 
 
-def send_receipt(address, content, kind="application/octet-stream"):
-    request = Request(f"{address}/api/receipt", content, {"Content-Type": kind})
+def send_receipt(address, content, kind="application/octet-stream", query=""):
+    request = Request(f"{address}/api/receipt{query}", content, {"Content-Type": kind})
     with urlopen(request) as response:
         return json.load(response)
 
@@ -164,6 +165,20 @@ def test_a_receipt_comes_back_with_questions_and_is_then_deleted(address, monkey
     path, content = seen[0]
     assert content == b"a photo"
     assert not path.exists()
+
+
+def test_only_samples_are_checked_near_their_own_date(address, monkeypatch):
+    lines = ("Test Bar", "Beer 300.00", "Total Rs. 300.00", "Date 14/11/2020")
+    monkeypatch.setattr(app, "read_rows", lambda path: [Row(text, text) for text in lines])
+
+    def deadline(receipt):
+        findings = receipt["checks"]["findings"]
+        return next(f["verdict"] for f in findings if f["topic"] == "Claim deadline")
+
+    sample = send_receipt(address, b"a photo", query="?sample=1")
+    assert (deadline(sample), sample["pretend_today"]) == ("fits", "2020-11-16")
+    own = send_receipt(address, b"a photo")
+    assert (deadline(own), own["pretend_today"]) == ("problem", "")
 
 
 def test_receipt_problems_reach_the_page(address, monkeypatch):
