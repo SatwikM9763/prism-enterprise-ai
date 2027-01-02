@@ -1,4 +1,5 @@
 import json
+import re
 import threading
 from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
@@ -189,6 +190,24 @@ def test_only_sample_receipts_are_served(address):
         with pytest.raises(HTTPError) as error:
             urlopen(f"{address}/samples/{name}")
         assert error.value.code == 404
+
+
+def test_every_sample_on_the_page_exists(address):
+    with urlopen(address) as response:
+        page = response.read().decode()
+    names = set(re.findall(r'(?:data-sample="|data-policy="|src="/samples/)([^"]+)"', page))
+    assert len(names) == 7
+    for name in names:
+        with urlopen(f"{address}/samples/{name}") as response:
+            assert response.read()
+
+
+def test_every_menu_item_has_its_page(address):
+    with urlopen(address) as response:
+        page = response.read().decode()
+    menu = re.findall(r'<a href="#(\w+)"', page)
+    assert menu == ["ask", "receipts", "policies", "tests"]
+    assert menu == re.findall(r'<section id="page-(\w+)"', page)
 
 
 def change_policies(address, method, name, content=None):

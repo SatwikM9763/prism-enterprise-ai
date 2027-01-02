@@ -1,6 +1,13 @@
 # PRISM search page
 
-A local web page for asking PRISM questions. It writes a short answer and shows the policy sentence behind it. Below that, you can compare three ways to search: by the same words, by meaning, and both together. You can also choose a photo or PDF of a receipt. PRISM lists the shop, date, items and total, checks the sum, and compares the receipt with the policy limits. Each result is marked as a problem, a disagreement between policies, something to check, or a fit, with the policy rule behind it. You can also add a policy PDF. PRISM lists the sections it found and uses the file in its answers until you remove it. The copy stays in the `added-policies` folder, which Git ignores. Removing a policy deletes that copy, not your original. The scores at the bottom come from the saved files in `reports/`.
+A local web page for trying everything PRISM does. The menu at the top has four pages, and each one has examples to click:
+
+| Page | What you can do there |
+|---|---|
+| Ask | Ask a question. PRISM writes a short answer and shows the policy sentence behind it. If two policies disagree, it shows both sides. Below the answer, you can compare three ways to search: by the same words, by meaning, and both together. |
+| Receipts | Choose a photo or PDF of a receipt. PRISM lists the shop, date, items and total, checks the sum, and compares the receipt with the policy limits. Each result is a problem, a disagreement between policies, something to check, or a fit, with the policy rule behind it. |
+| Policies | Add a policy PDF, see the sections PRISM found in it, and remove it again. The copy stays in the `added-policies` folder, which Git ignores. Removing a policy deletes that copy, not your original. |
+| Test results | See how PRISM did in its tests. The numbers come from the saved files in `reports/`. |
 
 Written answers need the Ollama app and its `qwen3:4b` model. An answer usually takes 5 to 45 seconds, and a hard question can take over a minute.
 
