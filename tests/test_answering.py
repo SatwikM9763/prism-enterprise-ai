@@ -25,22 +25,31 @@ class ScriptedModel:
 
     name = "scripted"
 
-    def __init__(self, *readings, result="agree", covers=True):
-        self.readings, self.result, self.covers = readings, result, covers
+    def __init__(self, *readings, result="agree", settles=True, picks=True):
+        self.readings, self.result, self.settles = readings, result, settles
+        self.picks = picks  # False: nothing is picked at first, only found as the closest.
         self.prompts = []
 
     def complete(self, system, prompt, schema):
-        if "result" in schema["properties"]:
+        fields = schema["properties"]
+        if "result" in fields:
             return {"result": self.result}
         self.prompts.append(prompt)
+        if "settles" in fields:
+            return {"settles": self.settles}
         lines = [line for line in prompt.splitlines() if line.startswith("[")]
-        for words, answer in self.readings:
-            numbers = [n for n, line in enumerate(lines, 1) if words in line]
-            if numbers and "answer" in schema["properties"]:
-                return {"covers_question": self.covers, "answer": answer}
-            if numbers:
-                return {"answers_question": True, "sentences": numbers}
-        return {"answers_question": False, "sentences": [1]}
+        found = [
+            (number, answer)
+            for words, answer in self.readings
+            for number, line in enumerate(lines, 1)
+            if words in line
+        ]
+        numbers = [number for number, _ in found]
+        if "closest" in fields:
+            return {"closest": (numbers or [1])[0], "also_settles": bool(numbers)}
+        if "answer" in fields:
+            return {"answer": found[0][1], "sentences": numbers}
+        return {"sentences": numbers[:1] if self.picks else []}
 
 
 ALLOWED = ("Public Wi-Fi may be used", "Yes, with the VPN on.")
@@ -81,22 +90,54 @@ def test_different_rules_in_two_policies_are_shown_as_a_conflict(wifi):
 
 @pytest.mark.parametrize("result", ["agree", "unrelated"])
 def test_rules_that_do_not_disagree_give_the_first_answer(wifi, result):
-    answer = ask(wifi, ALLOWED, FORBIDDEN, result=result)
+    answer = ask(wifi, ALLOWED, (FORBIDDEN[0], "Use a hotspot."), result=result)
     assert (answer.outcome, answer.text) == ("answered", "Yes, with the VPN on.")
 
 
-def test_an_empty_answer_is_withheld(wifi):
-    answer = ask(wifi, (ALLOWED[0], ""))
-    assert (answer.outcome, answer.text) == ("unverified", "")
-    assert answer.problem
+def test_yes_and_no_disagree_even_if_the_model_misses_it(wifi):
+    assert ask(wifi, ALLOWED, FORBIDDEN, result="agree").outcome == "conflict"
+
+
+def test_two_reasons_for_the_same_no_are_not_a_conflict(wifi):
+    answer = ask(wifi, (ALLOWED[0], "No, not here."), FORBIDDEN, result="disagree")
+    assert (answer.outcome, answer.text) == ("answered", "No, not here.")
+
+
+def test_a_second_rule_about_something_else_is_dropped(wifi):
+    other = (FORBIDDEN[0], "The policy does not cover this.")
+    assert ask(wifi, ALLOWED, other, result="disagree").outcome == "answered"
+
+
+def test_the_closest_sentence_is_used_if_nothing_was_picked(wifi):
+    answer = ask(wifi, ALLOWED, picks=False)
+    assert (answer.outcome, answer.text) == ("answered", "Yes, with the VPN on.")
+
+
+def test_the_writer_sees_the_whole_section(wifi):
+    model = ScriptedModel(ALLOWED)
+    Answerer(wifi, model).answer("Is Wi-Fi allowed?")
+    picking, checking, writing, _ = model.prompts
+    assert "must not connect" in picking and "must not connect" not in writing
+    assert "privacy filter" in writing and "privacy filter" not in checking
+
+
+def test_a_number_brings_its_policy_sentence_with_it(chunks):
+    claims = next(c.chunk_id for c in chunks if c.section_heading == "Submitting claims")
+    text = "Within 30 days, and above ₹50,000 the department head approves it."
+    answer = Answerer(FixedRetriever(chunks, claims), ScriptedModel(("within 30 days", text)))
+    quotes = [c.quote for c in answer.answer("How do I claim?").citations]
+    assert [quote.split()[0] for quote in quotes] == ["Expense", "Claims"]
 
 
 @pytest.mark.parametrize(
     "text",
     [
         "Yes, for 45 minutes.",
+        "",
         "Yes, for at least .",
-        "a reply to the employee in one or two short, complete sentences",
+        "Yes, airport Wi as long as the VPN is on.",
+        "Yes, with the company: VPN.",
+        "the reply to the employee, in one or two short, complete sentences",
     ],
 )
 def test_the_policy_wording_replaces_an_unusable_answer(wifi, text):
@@ -107,22 +148,29 @@ def test_the_policy_wording_replaces_an_unusable_answer(wifi, text):
     assert "own wording" in answer.note
 
 
-def test_a_second_try_cannot_hide_a_rule_that_was_found(wifi):
+def test_an_unusable_answer_gets_a_second_try_with_a_short_form(wifi):
     model = ScriptedModel((ALLOWED[0], "Yes, for 45 minutes."))
     complete = model.complete
 
-    def change_of_mind(system, prompt, schema):
-        model.covers = "Your last try" not in prompt
+    def better_when_short(system, prompt, schema):
+        if list(schema["properties"]) == ["answer"]:
+            return {"answer": "Yes, with the VPN on."}
         return complete(system, prompt, schema)
 
-    model.complete = change_of_mind
+    model.complete = better_when_short
     answer = Answerer(wifi, model).answer("Is Wi-Fi allowed?")
-    assert answer.outcome == "answered"
+    assert (answer.text, answer.note) == ("Yes, with the VPN on.", "")
+
+
+def test_a_place_name_that_was_cut_short_is_noticed(chunks):
+    hotels = next(c.chunk_id for c in chunks if c.section_heading == "Hotels")
+    model = ScriptedModel(("nightly hotel limit", "You can spend ₹5,000 in Nag."))
+    answer = Answerer(FixedRetriever(chunks, hotels), model).answer("Hotel limit in Nagpur?")
     assert "own wording" in answer.note
 
 
 def test_a_rule_about_something_else_is_not_an_answer(wifi):
-    answer = ask(wifi, (ALLOWED[0], "No, there is no pet insurance."), covers=False)
+    answer = ask(wifi, (ALLOWED[0], "No, there is no pet insurance."), settles=False)
     assert (answer.outcome, answer.text, answer.citations) == ("not_found", "", ())
 
 
@@ -137,6 +185,7 @@ def test_code_compares_amounts_for_the_model(chunks):
     assert "₹48,000 is not above ₹50,000." in prompt
     assert "20 days is within 30 days." in prompt
     assert "Facts" not in build_prompt("I spent ₹48,000 20 days ago.", sentences)
+    assert "Facts" not in build_prompt("Who approves claims above ₹50,000?", sentences, True)
 
 
 def test_the_model_is_told_when_a_place_is_abroad(chunks):
@@ -164,9 +213,9 @@ def test_a_broken_number_is_mended_only_if_the_policy_has_the_same_digits(chunks
 def test_an_answer_must_name_a_real_sentence(wifi):
     class WrongNumber(ScriptedModel):
         def complete(self, system, prompt, schema):
-            return {"sentences": [99], "answers_question": True}
+            return {"sentences": [99], "closest": 99, "also_settles": True, "settles": True}
 
-    assert Answerer(wifi, WrongNumber()).answer("Wi-Fi?").outcome == "unverified"
+    assert Answerer(wifi, WrongNumber()).answer("Wi-Fi?").outcome == "not_found"
 
 
 def test_not_found_shows_no_answer_or_sources(wifi):
