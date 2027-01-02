@@ -16,6 +16,7 @@ from decimal import Decimal
 from typing import Any
 
 from prism.answering.model import LanguageModel
+from prism.dates import parse_date
 from prism.receipts.text import CannotRead, Row
 
 MAX_ROWS = 120  # Keeps the prompt inside the model's 4,096-token window.
@@ -130,29 +131,6 @@ def _currency(total: Row, rows: Sequence[Row]) -> str | None:
         found = [code for code, pattern in _CURRENCIES.items() if pattern.search(joined)]
         if found:
             return found[0] if len(found) == 1 else None
-    return None
-
-
-_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
-_DATES = (
-    re.compile(r"\b(?P<y>\d{4})-(?P<m>\d{1,2})-(?P<d>\d{1,2})\b"),
-    # Day first, as written in India. 05/12/2026 is 5 December.
-    re.compile(r"\b(?P<d>\d{1,2})[/.-](?P<m>\d{1,2})[/.-](?P<y>\d{4}|\d{2})\b"),
-    re.compile(r"\b(?P<d>\d{1,2})[\s-]*(?P<m>[A-Za-z]{3,9})[\s,.-]*(?P<y>\d{4}|\d{2})\b"),
-    re.compile(r"\b(?P<m>[A-Za-z]{3,9})\.?\s*(?P<d>\d{1,2})\s*,\s*(?P<y>\d{4})\b"),
-)
-
-
-def parse_date(text: str) -> date | None:
-    for pattern in _DATES:
-        for match in pattern.finditer(text):
-            month = match["m"][:3].lower()
-            year = int(match["y"]) + (2000 if len(match["y"]) == 2 else 0)
-            try:
-                number = int(month) if month.isdigit() else _MONTHS.index(month) + 1
-                return date(year, number, int(match["d"]))
-            except ValueError:
-                continue
     return None
 
 

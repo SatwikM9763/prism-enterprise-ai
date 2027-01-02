@@ -4,13 +4,13 @@ Multimodal enterprise document intelligence and verified RAG.
 
 PRISM answers questions about company policies using only what the policies say. The goal is a system that cites the exact section behind each answer, says so when the documents do not cover a question, and raises a flag when two documents disagree.
 
-**Status: cited answers and receipt checks.** PRISM finds the relevant policy sections, writes a short answer with a model that runs on your own computer, and shows the sentence behind it. It points out when two policies disagree and says so when it finds no answer. It also reads photos and PDFs of receipts and compares them with the policy limits, such as the nightly hotel limit. It still makes mistakes, which are [measured below](#written-answer-results).
+**Status: cited answers and receipt checks.** PRISM finds the relevant policy sections, writes a short answer with a model that runs on your own computer, and shows the sentence behind it. It points out when two policies disagree and says so when it finds no answer. You can add your own policy as a PDF. PRISM also reads photos and PDFs of receipts and compares them with the policy limits, such as the nightly hotel limit. It still makes mistakes, which are [measured below](#written-answer-results).
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    docs["Policies and documents"] --> parse["Parse and validate"]
+    docs["Policies (Markdown or PDF)"] --> parse["Parse and validate"]
     parse --> chunk["Chunk and add metadata"]
     chunk --> keyword["Keyword index (BM25)"]
     chunk --> vectors["Vector embeddings (MiniLM)"]
@@ -72,6 +72,12 @@ Read a receipt and check it against the policies (Mac only, and nothing extra to
 
 ```bash
 prism receipt data/receipts/practice-dinner.jpg
+```
+
+Add your own policy (Mac only). Put the PDF in a folder named `added-policies` inside the project, then search or ask as usual. Git ignores that folder, so your files are not uploaded to GitHub. To try it with the sample PDFs:
+
+```bash
+prism ask --added data/policy-pdfs "How much can I claim for my gym each month?"
 ```
 
 To do the same in a browser, see [web/README.md](web/README.md).
@@ -175,6 +181,23 @@ The kept version got two covered questions wrong here. It found no answer about 
 
 The Day 7 changes were developed on 34 practice questions about five other made-up policies, in [data/development/](data/development/). Right answers there, with their evidence and key facts, went from 24 to 31. The first 40-question test gave the right behaviour on 36 of 40 and is kept in [reports/answers.json](reports/answers.json). It was not run again, because those questions inspired the changes. [docs/architecture.md](docs/architecture.md#how-the-day-3-mistakes-were-reduced) explains each change.
 
+## Policy PDF results
+
+PRISM finds the title, version, date, sections and page numbers in a PDF, and then treats it like any other policy. Two made-up PDFs were tested with 8 questions, written before the one test run. The results are in [reports/answers-pdf.json](reports/answers-pdf.json).
+
+| 8 questions, with the two PDFs added | Right behaviour |
+|---|---|
+| 5 about the PDFs | 5 of 5 |
+| 1 about an existing policy | 1 of 1 |
+| 1 where a PDF and an existing policy disagree | 1 of 1 |
+| 1 that no policy answers | 1 of 1 |
+
+Two answers were not perfect. The one about the referral bonus gave the right amount but left out that it is paid after 90 days. In the one about the disagreement, both rules were right but one was worded badly: "After 3 days of sick: you need a medical certificate".
+
+**This is a small test.** The same AI assistant made the PDFs, the questions and the code, and real PDFs have more varied layouts. Scans are refused, and text in columns can end up in the wrong order. Look at the list of sections PRISM shows after you add a file.
+
+Added files are kept apart from the six main policies, so the scores in the other sections still mean the same thing. All three search methods were measured again after this change and gave identical results.
+
 ## Receipt results
 
 These figures come from `prism evaluate-receipts` on 8 made-up test receipts: 5 photos, 2 PDFs and 1 scan. The middle (median) time was 3.3 seconds.
@@ -213,14 +236,17 @@ The comparison itself is ordinary code, so these results mostly show how well th
 data/policies/       Six fictional policies
 data/evaluation/     40 questions, and two newer sets of 44 for written answers
 data/development/    Separate practice policies and questions for writing prompts
+data/policy-pdfs/    Sample policy PDFs and 8 questions about them
 data/receipts/       Made-up receipts with the right details, and the script that draws them
 data/training/       162 practice questions for fine-tuning
 docs/                Architecture, design decisions and the fine-tuning experiment
 reports/             Measured results
 src/prism/
   models.py          Shared data types
+  dates.py           Reading dates as written in India
+  swift.py           Running the small programs that use the Mac's file readers
   places.py          Which cities are metros, and which places are outside India
-  ingestion/         Loading, metadata validation, chunking
+  ingestion/         Loading Markdown and PDF policies, metadata validation, chunking
   retrieval/         Retriever contract, BM25, semantic and hybrid retrieval
   answering/         Local model, answer writing and evidence checks
   receipts/          Reading receipts and comparing them with policy limits
@@ -237,6 +263,5 @@ Kaveri Ridge Technologies and its policies are invented for this project. [data/
 
 ## Roadmap
 
-1. Read policies from PDF files.
-2. Send unsupported, conflicting and withheld cases to a person.
-3. Make answers to covered questions more reliable. Two rounds of changes did not improve this, so it may need a larger model.
+1. Send unsupported, conflicting and withheld cases to a person.
+2. Make answers to covered questions more reliable. Two rounds of changes did not improve this, so it may need a larger model.

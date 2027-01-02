@@ -11,6 +11,7 @@ import pytest
 from app import ROOT, PolicySearch, make_handler
 
 from prism.answering import ModelUnavailable
+from prism.ingestion.pdf import Line, build_document
 from prism.receipts import CannotRead, Row
 
 
@@ -76,6 +77,7 @@ def test_answer_names_its_policy_section(address):
             "policy": "Travel and Expense Policy",
             "section": "4",
             "heading": "Meals and daily allowance",
+            "pages": "",
             "quote": "Alcohol is not reimbursable.",
         }
     ]
@@ -187,3 +189,63 @@ def test_only_sample_receipts_are_served(address):
         with pytest.raises(HTTPError) as error:
             urlopen(f"{address}/samples/{name}")
         assert error.value.code == 404
+
+
+def change_policies(address, method, name, content=None):
+    headers = {"Content-Type": "application/octet-stream"}
+    url = f"{address}/api/policies?name={quote(name, safe='')}"
+    with urlopen(Request(url, content, headers, method=method)) as response:
+        return json.load(response)
+
+
+@pytest.fixture
+def own_address(tmp_path, monkeypatch):
+    """A server with its own folder for added policies. Every PDF holds the same pet rule."""
+
+    def fake_pdf(path):
+        line = Line("Parrots may sit at reception.", 0.1, 0.5, 0.3, 0.01, 11, False)
+        return build_document([[line]], path.name, "0" * 64)
+
+    monkeypatch.setattr("prism.ingestion.loader.load_pdf", fake_pdf)
+    added = tmp_path / "added"
+    search = PolicySearch(ROOT / "data" / "policies", FakeEmbedder(), FakeModel(), added)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(search))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{server.server_port}", added
+    server.shutdown()
+    server.server_close()
+
+
+def test_a_policy_pdf_can_be_added_searched_and_removed(own_address):
+    address, folder = own_address
+    assert search(address, "parrots") == []
+    added = change_policies(address, "POST", "pets.pdf", b"a pdf")["added"]
+    assert [policy["file"] for policy in added] == ["pets.pdf"]
+    assert (folder / "pets.pdf").read_bytes() == b"a pdf"
+    result = search(address, "parrots")[0]
+    assert (result["file"], result["pages"], result["version"]) == ("pets.pdf", "1", "")
+
+    with pytest.raises(HTTPError) as error:
+        change_policies(address, "POST", "pets.pdf", b"another")
+    assert "already added" in json.load(error.value)["error"]
+
+    assert change_policies(address, "DELETE", "pets.pdf")["added"] == []
+    assert search(address, "parrots") == []
+    assert list(folder.iterdir()) == []
+
+
+@pytest.mark.parametrize("name", ["../pets.pdf", "a/b.pdf", ".pdf", "pets.md", "", "a\nb.pdf"])
+def test_unsafe_file_names_are_refused(own_address, name):
+    address, folder = own_address
+    with pytest.raises(HTTPError) as error:
+        change_policies(address, "POST", name, b"a pdf")
+    assert error.value.code == 422
+    assert not folder.exists()
+
+
+def test_only_added_policies_can_be_removed(own_address):
+    address, _ = own_address
+    with pytest.raises(HTTPError) as error:
+        change_policies(address, "DELETE", "travel-and-expense.md")
+    assert error.value.code == 422
+    assert (ROOT / "data" / "policies" / "travel-and-expense.md").is_file()

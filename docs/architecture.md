@@ -8,7 +8,7 @@
 4. **Search.** Any retriever takes a question and returns ranked chunks, each with a citation such as `TRV-001 v3.2, section 6 (Receipts)`.
 5. **Answer.** `answering/answerer.py` takes the five closest sections, asks a local language model to read each policy separately, checks that the rule it found is about the question, compares the rules if two policies answer, and checks the numbers.
 
-A receipt takes its own path, described under [Receipts](#receipts).
+A policy can also be a [PDF](#policy-pdfs). A receipt takes its own path, described under [Receipts](#receipts).
 
 ## Concepts
 
@@ -30,7 +30,7 @@ A receipt takes its own path, described under [Receipts](#receipts).
 
 | Decision | Reason | Trade-off |
 |---|---|---|
-| Reject documents with missing metadata | A source without a version or date cannot be cited reliably | Real documents will need a cleanup step |
+| Reject Markdown policies with missing metadata | A source without a version or date cannot be cited reliably | A PDF is accepted without them, and PRISM says "not stated" |
 | Chunk by section, up to 150 words | One rule per chunk, and the text should fit MiniLM's 256-token limit | Depends on numbered headings |
 | Write BM25 in the project | It is short, and the scoring can be read and tested by hand | A search engine would be faster on a large corpus |
 | Use retriever and embedder contracts | Keyword, semantic and hybrid search can be swapped and compared with the same evaluation | A small amount of extra structure |
@@ -84,6 +84,21 @@ It was faster: the middle time was 8.1 seconds instead of 10.6. The code is in t
 
 Ollama keeps recent prompts in memory, and its process grew to about 9 GB during testing. PRISM asks it to unload two minutes after the last question, and every ten questions during an evaluation.
 
+## Policy PDFs
+
+1. **Read the lines.** `ingestion/read_pdf.swift` uses PDFKit, which is part of macOS, to get each line with its place, size and bold type.
+2. **Clean up.** `ingestion/pdf.py` removes page numbers, repeated headers and footers, and the table of contents. It joins table cells into rows and broken lines into sentences.
+3. **Find the sections.** A heading is a short numbered line that stands out, or any short line that stands out if nothing is numbered. Without headings, each page becomes a section.
+4. **Find the details.** The version, date, ID and owner are read from the top of the document. Anything missing is shown as "not stated".
+
+After that, a PDF is the same kind of document as a Markdown policy. Its citations also give the page.
+
+**Why added files have their own folder.** The evaluation questions were written for the six main policies. Some of them expect "no answer", and an added policy could contain one. So every evaluation uses only the main folder unless it is told otherwise. Receipts are also compared with the main policies only.
+
+**Why scans are refused.** The Mac's text reader can read ₹7,500 as 27,500. On a receipt the sum reveals such a mistake. In a policy nothing would, and the wrong limit would be shown as a quote.
+
+**Rupees.** "Rs. 500" and "INR 500" become "₹500". The dot after "Rs" would otherwise look like the end of a sentence.
+
 ## Receipts
 
 1. **Read the text.** `receipts/read_text.swift` uses Vision and PDFKit, which are part of macOS. It finds the paper in a photo and straightens it. A normal PDF already contains its text, so that is used directly. The program is compiled once, into `artifacts/`.
@@ -122,7 +137,8 @@ Ollama keeps recent prompts in memory, and its process grew to about 9 GB during
 
 ## Known limits
 
-- Policies must be Markdown files. Only receipts can be photos or PDFs.
+- Policy PDFs can be read only on a Mac, up to 100 pages, and only if their text can be selected. Text in columns can end up in the wrong order, and PRISM warns about it.
+- Headings in a PDF are found by their looks, so an unusual layout can give wrong section names. The page number helps to check.
 - Receipts can be read only on a Mac, and have been tested only on made-up ones.
 - A correct sum is strong evidence but not proof. If one item and its total are misread in the same way, they still match.
 - Only the rules in the table above are checked on a receipt. Others, such as the rules on software or home internet, are not.

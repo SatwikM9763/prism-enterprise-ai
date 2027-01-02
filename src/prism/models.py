@@ -7,12 +7,16 @@ from typing import Any
 
 @dataclass(frozen=True, slots=True)
 class DocumentMetadata:
-    """Who owns a document, which version it is, and where it came from."""
+    """Who owns a document, which version it is, and where it came from.
+
+    PRISM's own policies always have every field. A PDF from somewhere else may not print them
+    all. Then the version is empty and the date is None, and PRISM says so instead of guessing.
+    """
 
     doc_id: str
     title: str
     version: str
-    effective_date: date
+    effective_date: date | None
     owner: str
     department: str
     classification: str
@@ -22,15 +26,17 @@ class DocumentMetadata:
 
 @dataclass(frozen=True, slots=True)
 class Section:
-    number: str
+    number: str  # Empty if the document does not number its sections.
     heading: str
     text: str
+    pages: str = ""  # Such as "2" or "2-3". Only files with pages have this.
 
 
 @dataclass(frozen=True, slots=True)
 class Document:
     metadata: DocumentMetadata
     sections: tuple[Section, ...]
+    notes: tuple[str, ...] = ()  # Anything a person should know about how the file was read.
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,6 +48,7 @@ class Chunk:
     section_number: str
     section_heading: str
     metadata: DocumentMetadata
+    pages: str = ""
 
     @property
     def search_text(self) -> str:
@@ -50,14 +57,15 @@ class Chunk:
 
     @property
     def citation(self) -> str:
-        return (
-            f"{self.metadata.doc_id} v{self.metadata.version}, "
-            f"section {self.section_number} ({self.section_heading})"
-        )
+        version = f"v{self.metadata.version}" if self.metadata.version else "(version not stated)"
+        number = f"section {self.section_number}" if self.section_number else "section"
+        pages = f", page {self.pages}" if self.pages else ""
+        return f"{self.metadata.doc_id} {version}, {number} ({self.section_heading}){pages}"
 
     def to_dict(self) -> dict[str, Any]:
         record = asdict(self)
-        record["metadata"]["effective_date"] = self.metadata.effective_date.isoformat()
+        effective = self.metadata.effective_date
+        record["metadata"]["effective_date"] = effective.isoformat() if effective else None
         return record
 
 

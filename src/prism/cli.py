@@ -15,7 +15,7 @@ from prism.evaluation import (
     evaluate_receipts,
     load_questions,
 )
-from prism.ingestion import chunk_document, load_corpus
+from prism.ingestion import chunk_document, load_added, load_corpus
 from prism.models import Chunk
 from prism.receipts import PolicyChecker, ReceiptReader, headline, questions_for, read_rows
 from prism.retrieval import METHODS, SentenceTransformerEmbedder, build_retriever
@@ -29,6 +29,7 @@ REPORTS = {
 }
 QUESTIONS = Path("data/evaluation/questions.jsonl")
 FRESH_QUESTIONS = Path("data/evaluation/fresh_questions.jsonl")
+ADDED_POLICIES = Path("added-policies")
 OUTCOME_LABELS = {
     CONFLICT: "Two policies disagree.",
     NOT_FOUND: "The policies do not answer this question.",
@@ -36,8 +37,15 @@ OUTCOME_LABELS = {
 }
 
 
-def _load_chunks(directory: Path) -> list[Chunk]:
-    return [chunk for document in load_corpus(directory) for chunk in chunk_document(document)]
+def _load_chunks(directory: Path, added: Path | None = None) -> list[Chunk]:
+    """Load the main policies, and the added ones only where a command asks for them."""
+    documents = load_corpus(directory)
+    if added is not None:
+        extra, problems = load_added(added, documents)
+        documents += extra
+        for problem in problems:
+            print(f"Skipped {problem}", file=sys.stderr)
+    return [chunk for document in documents for chunk in chunk_document(document)]
 
 
 def _write(path: Path, content: str) -> None:
@@ -54,7 +62,7 @@ def _ingest(args: argparse.Namespace) -> None:
 
 
 def _search(args: argparse.Namespace) -> None:
-    retriever = build_retriever(args.method, _load_chunks(args.data))
+    retriever = build_retriever(args.method, _load_chunks(args.data, args.added))
     results = retriever.search(args.query, args.top_k)
     if not results:
         print("No matching policy text was found.")
@@ -75,7 +83,7 @@ def _evaluate(args: argparse.Namespace) -> None:
 
 
 def _ask(args: argparse.Namespace) -> None:
-    retriever = build_retriever(args.method, _load_chunks(args.data))
+    retriever = build_retriever(args.method, _load_chunks(args.data, args.added))
     answer = Answerer(retriever, OllamaModel()).answer(args.question)
     if answer.outcome in OUTCOME_LABELS:
         print(OUTCOME_LABELS[answer.outcome])
@@ -91,7 +99,7 @@ def _ask(args: argparse.Namespace) -> None:
 
 def _evaluate_answers(args: argparse.Namespace) -> None:
     model = OllamaModel()
-    answerer = Answerer(build_retriever(args.method, _load_chunks(args.data)), model)
+    answerer = Answerer(build_retriever(args.method, _load_chunks(args.data, args.added)), model)
     report = {"model_digest": model.digest()}
     report |= evaluate_answers(load_questions(args.questions), answerer, between=model.unload)
     _write(args.output, json.dumps(report, indent=2, ensure_ascii=False) + "\n")
@@ -180,6 +188,10 @@ def _build_parser() -> argparse.ArgumentParser:
         command.set_defaults(handler=handler)
         return command
 
+    def add_added(command: argparse.ArgumentParser, default: Path | None) -> None:
+        help_text = f"folder with your own policy PDFs (default: {default or 'not used'})"
+        command.add_argument("--added", type=Path, default=default, help=help_text)
+
     def add_method(command: argparse.ArgumentParser, default: str = "keyword") -> None:
         command.add_argument(
             "--method",
@@ -193,6 +205,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     search = add("search", _search, "find policy sections for a question")
     add_method(search)
+    add_added(search, ADDED_POLICIES)
     search.add_argument("query")
     search.add_argument("--top-k", type=int, default=3)
 
@@ -203,10 +216,12 @@ def _build_parser() -> argparse.ArgumentParser:
 
     ask = add("ask", _ask, "write an answer and show the policy sentences behind it")
     add_method(ask, default="semantic")
+    add_added(ask, ADDED_POLICIES)
     ask.add_argument("question")
 
     answers = add("evaluate-answers", _evaluate_answers, "measure written answers")
     add_method(answers, default="semantic")
+    add_added(answers, None)
     answers.add_argument("--questions", type=Path, default=FRESH_QUESTIONS)
     answers.add_argument("--output", type=Path, default=Path("reports/answers-fresh.json"))
 

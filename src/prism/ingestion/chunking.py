@@ -41,12 +41,13 @@ def chunk_document(document: Document, max_words: int = DEFAULT_MAX_WORDS) -> li
     metadata = document.metadata
     return [
         Chunk(
-            chunk_id=f"{metadata.doc_id}@{metadata.version}#{section.number}-{part}",
+            chunk_id=f"{metadata.doc_id}@{metadata.version}#{section.number or f's{place}'}-{part}",
             text=text,
             section_number=section.number,
             section_heading=section.heading,
             metadata=metadata,
+            pages=section.pages,
         )
-        for section in document.sections
+        for place, section in enumerate(document.sections, start=1)
         for part, text in enumerate(_split_text(section.text, max_words), start=1)
     ]

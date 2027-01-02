@@ -1,7 +1,8 @@
 """A small local web page for asking PRISM questions, reading receipts and comparing searches.
 
 It uses the same code as `prism ask`, `prism receipt` and `prism search`, and runs only on this
-computer. A receipt is saved for the few seconds it takes to read it, then deleted.
+computer. A receipt is saved for the few seconds it takes to read it, then deleted. A policy PDF
+that somebody adds is kept in the added-policies folder until they remove it.
 Written answers need Ollama, and searching by meaning needs the [semantic] packages. Without
 them the page still offers keyword search.
 """
@@ -10,7 +11,9 @@ import json
 import re
 import sys
 import tempfile
+import threading
 import webbrowser
+from collections.abc import Callable
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -23,8 +26,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from prism.answering import Answer, Answerer, LanguageModel, ModelUnavailable, OllamaModel  # noqa: E402
 from prism.evaluation import describe_findings, describe_receipt  # noqa: E402
-from prism.ingestion import chunk_document, load_corpus  # noqa: E402
-from prism.models import SearchResult  # noqa: E402
+from prism.ingestion import chunk_document, load_added, load_corpus  # noqa: E402
+from prism.models import Document, SearchResult  # noqa: E402
 from prism.receipts import (  # noqa: E402
     CannotRead,
     PolicyChecker,
@@ -44,10 +47,11 @@ from prism.retrieval.keyword import tokenize  # noqa: E402
 HOST, PORT = "127.0.0.1", 8127  # 127.0.0.1 means other computers cannot open the page.
 RESULT_COUNT = 3
 MAX_QUESTION_LENGTH = 500
-MAX_RECEIPT_BYTES = 20_000_000
-SAMPLES = ROOT / "data" / "receipts"
+MAX_FILE_BYTES = 20_000_000
+SAMPLES = (ROOT / "data" / "receipts", ROOT / "data" / "policy-pdfs")
+ADDED_POLICIES = ROOT / "added-policies"
 # Other websites cannot send this type to the page without permission, which PRISM never gives.
-RECEIPT_TYPE = "application/octet-stream"
+FILE_TYPE = "application/octet-stream"
 REPORTS = {
     "keyword": ROOT / "reports" / "keyword_baseline.json",
     "semantic": ROOT / "reports" / "semantic.json",
@@ -76,8 +80,9 @@ def describe(result: SearchResult, question_words: set[str]) -> dict:
         "text": mark_matches(chunk.text, question_words),
         "doc_id": metadata.doc_id,
         "version": metadata.version,
-        "effective_date": metadata.effective_date.isoformat(),
+        "effective_date": str(metadata.effective_date or ""),
         "file": metadata.source_path,
+        "pages": chunk.pages,
     }
 
 
@@ -92,11 +97,32 @@ def describe_answer(answer: Answer) -> dict:
                 "policy": c.chunk.metadata.title,
                 "section": c.chunk.section_number,
                 "heading": c.chunk.section_heading,
+                "pages": c.chunk.pages,
                 "quote": c.quote,
             }
             for c in (answer.citations if answer.text else ())
         ],
     }
+
+
+def describe_policy(document: Document) -> dict:
+    """What PRISM found in an added file, so a person can compare it with the PDF."""
+    metadata = document.metadata
+    return {
+        "file": metadata.source_path,
+        "title": metadata.title,
+        "version": metadata.version,
+        "effective_date": str(metadata.effective_date or ""),
+        "sections": [[s.number, s.heading, s.pages] for s in document.sections],
+        "notes": document.notes,
+    }
+
+
+def check_file_name(name: str) -> None:
+    """Accept a plain PDF name only, so that a file cannot be written to another folder."""
+    plain = name.isprintable() and not re.search(r"[/\\:]", name) and not name.startswith(".")
+    if not plain or len(name.encode()) > 200 or not name.lower().endswith(".pdf"):
+        raise CannotRead("Choose a PDF file with a short, simple name that ends in .pdf.")
 
 
 class PolicySearch:
@@ -105,21 +131,64 @@ class PolicySearch:
         directory: Path,
         embedder: Embedder | None = None,
         model: LanguageModel | None = None,
+        added: Path | None = None,
     ) -> None:
-        documents = load_corpus(directory)
-        self.policies = [document.metadata.title for document in documents]
-        chunks = [chunk for document in documents for chunk in chunk_document(document)]
+        self._documents = load_corpus(directory)
+        self.policies = [document.metadata.title for document in self._documents]
+        self._embedder = embedder
+        self._model = model or OllamaModel()
+        self._receipt_reader = ReceiptReader(self._model)
+        # Receipts are compared with the main policies only. An added file could hold a second
+        # wording of the same limit, and nobody has tested the check on it.
+        self._checker = PolicyChecker([c for d in self._documents for c in chunk_document(d)])
+        self._folder = added
+        self._changing = threading.Lock()
+        found, self.problems = load_added(added, self._documents) if added else ([], [])
+        self._use(found)
+
+    def _use(self, added: list[Document]) -> None:
+        """Make the main and added policies searchable. The old index works until this is done."""
+        chunks = [c for d in (*self._documents, *added) for c in chunk_document(d)]
         keyword = BM25Retriever(chunks)
-        self._retrievers = {"keyword": keyword}
-        if embedder is not None:
-            dense = DenseRetriever(chunks, embedder)
-            self._retrievers["semantic"] = dense
-            self._retrievers["hybrid"] = HybridRetriever([keyword, dense])
-        best = self._retrievers.get("semantic", keyword)
-        model = model or OllamaModel()
-        self._answerer = Answerer(best, model)
-        self._receipt_reader = ReceiptReader(model)
-        self._checker = PolicyChecker(chunks)
+        retrievers = {"keyword": keyword}
+        if self._embedder is not None:
+            dense = DenseRetriever(chunks, self._embedder)
+            retrievers["semantic"] = dense
+            retrievers["hybrid"] = HybridRetriever([keyword, dense])
+        self._answerer = Answerer(retrievers.get("semantic", keyword), self._model)
+        self._retrievers = retrievers
+        self._added = added
+
+    def describe_policies(self) -> dict:
+        added = [describe_policy(document) for document in self._added]
+        return {"policies": self.policies, "added": added, "problems": self.problems}
+
+    def add_policy(self, name: str, content: bytes) -> dict:
+        check_file_name(name)
+        if self._folder is None:
+            raise CannotRead("Adding policies is switched off.")
+        with self._changing:
+            if (self._folder / name).exists():
+                raise CannotRead(f"{name} is already added. Remove it first to replace it.")
+            with tempfile.TemporaryDirectory(prefix="prism-") as place:
+                (Path(place) / name).write_bytes(content)
+                found, problems = load_added(Path(place), [*self._documents, *self._added])
+            if problems:
+                raise CannotRead(f"{problems[0]}.")
+            self._use([*self._added, *found])
+            self._folder.mkdir(exist_ok=True)
+            (self._folder / name).write_bytes(content)
+        return self.describe_policies()
+
+    def remove_policy(self, name: str) -> dict:
+        """Remove an added policy. This deletes PRISM's own copy, never the original file."""
+        with self._changing:
+            kept = [d for d in self._added if d.metadata.source_path != name]
+            if self._folder is None or len(kept) == len(self._added):
+                raise CannotRead("That policy is not in the list any more.")
+            (self._folder / name).unlink(missing_ok=True)
+            self._use(kept)
+        return self.describe_policies()
 
     def answer(self, question: str) -> dict:
         return describe_answer(self._answerer.answer(question))
@@ -206,14 +275,14 @@ def make_handler(policy_search: PolicySearch) -> type[BaseHTTPRequestHandler]:
                 page = (Path(__file__).parent / "index.html").read_bytes()
                 self._send(200, "text/html", page)
             elif url.path == "/api/policies":
-                self._send_json(200, {"policies": policy_search.policies})
+                self._send_json(200, policy_search.describe_policies())
             elif url.path == "/api/scores":
                 scores = {"scores": read_scores(), "answers": read_answer_scores()}
                 scores |= {"receipts": read_receipt_scores(), "checks": read_check_scores()}
                 self._send_json(200, scores)
             elif url.path.startswith("/samples/"):
-                # Only names in this folder's list are served, so no other file can be asked for.
-                names = {path.name: path for path in SAMPLES.glob("*.*")}
+                # Only names in these folders are served, so no other file can be asked for.
+                names = {path.name: path for folder in SAMPLES for path in folder.glob("*.*")}
                 sample = names.get(url.path.removeprefix("/samples/"))
                 if sample is None or sample.suffix not in (".jpg", ".pdf"):
                     self._send_json(404, {"error": "There is no such sample."})
@@ -236,24 +305,42 @@ def make_handler(policy_search: PolicySearch) -> type[BaseHTTPRequestHandler]:
                 self._send_json(404, {"error": "Page not found."})
 
         def do_POST(self) -> None:
+            url = urlsplit(self.path)
             length = self.headers.get("Content-Length", "")
             size = int(length) if length.isdecimal() else 0
-            if self.path != "/api/receipt":
+            if url.path not in ("/api/receipt", "/api/policies"):
                 self._send_json(404, {"error": "Page not found."})
-            elif self.headers.get("Content-Type") != RECEIPT_TYPE or not size:
-                self._send_json(400, {"error": "Choose a photo or PDF of a receipt."})
-            elif size > MAX_RECEIPT_BYTES:
+            elif self.headers.get("Content-Type") != FILE_TYPE or not size:
+                self._send_json(400, {"error": "Choose a photo or PDF that is not empty."})
+            elif size > MAX_FILE_BYTES:
                 self._send_json(413, {"error": "This file is over 20 MB. Choose a smaller one."})
+            elif url.path == "/api/receipt":
+                self._try(lambda: policy_search.receipt(self.rfile.read(size)))
             else:
-                try:
-                    self._send_json(200, policy_search.receipt(self.rfile.read(size)))
-                except CannotRead as error:
-                    self._send_json(422, {"error": str(error)})
-                except ValueError:
-                    message = "The model did not finish reading this receipt. Try again."
-                    self._send_json(422, {"error": message})
-                except RuntimeError as error:  # Ollama or Apple's command line tools are missing.
-                    self._send_json(503, {"error": str(error)})
+                name = parse_qs(url.query).get("name", [""])[0]
+                self._try(lambda: policy_search.add_policy(name, self.rfile.read(size)))
+
+        def do_DELETE(self) -> None:
+            # Browsers ask before another website may send this, and PRISM never says yes.
+            url = urlsplit(self.path)
+            if url.path != "/api/policies":
+                self._send_json(404, {"error": "Page not found."})
+            else:
+                name = parse_qs(url.query).get("name", [""])[0]
+                self._try(lambda: policy_search.remove_policy(name))
+
+        def _try(self, work: Callable[[], dict]) -> None:
+            try:
+                self._send_json(200, work())
+            except CannotRead as error:
+                self._send_json(422, {"error": str(error)})
+            except ValueError:
+                message = "The model did not finish reading this receipt. Try again."
+                self._send_json(422, {"error": message})
+            except RuntimeError as error:  # Ollama or Apple's command line tools are missing.
+                self._send_json(503, {"error": str(error)})
+            except OSError:
+                self._send_json(500, {"error": "PRISM could not save or remove this file."})
 
         def _send_json(self, status: int, content: dict) -> None:
             body = json.dumps(content, ensure_ascii=False).encode("utf-8")
@@ -290,7 +377,9 @@ def main() -> int:
         if "--no-browser" not in sys.argv:
             webbrowser.open(address)
         return 0
-    handler = make_handler(PolicySearch(ROOT / "data" / "policies", load_embedder()))
+    handler = make_handler(
+        PolicySearch(ROOT / "data" / "policies", load_embedder(), added=ADDED_POLICIES)
+    )
     try:
         server = ThreadingHTTPServer((HOST, PORT), handler)
     except OSError as error:

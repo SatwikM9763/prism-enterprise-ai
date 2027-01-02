@@ -4,19 +4,15 @@ Turning a picture of text into text is called OCR (optical character recognition
 already do it, so there is no model to download and the receipt never leaves the computer.
 """
 
-import hashlib
-import json
-import subprocess
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from prism.swift import CannotRead, read_with
+
+__all__ = ["CannotRead", "Piece", "Row", "read_rows", "to_rows"]
+
 SOURCE = Path(__file__).with_name("read_text.swift")
-BUILD_DIRECTORY = Path(__file__).resolve().parents[3] / "artifacts"
-
-
-class CannotRead(ValueError):
-    """The file cannot be read. The message is written for the person who chose it."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,38 +56,5 @@ def to_rows(pieces: Sequence[Piece]) -> list[Row]:
     return rows
 
 
-def _build() -> Path:
-    """Compile the small Swift program once. A new version of it gets a new name."""
-    version = hashlib.sha256(SOURCE.read_bytes()).hexdigest()[:12]
-    program = BUILD_DIRECTORY / f"read_text-{version}"
-    if program.is_file():
-        return program
-    BUILD_DIRECTORY.mkdir(exist_ok=True)
-    unfinished = program.with_suffix(".part")
-    try:
-        subprocess.run(
-            ["swiftc", "-O", str(SOURCE), "-o", str(unfinished)], check=True, capture_output=True
-        )
-    except (OSError, subprocess.CalledProcessError) as error:
-        raise RuntimeError(
-            "Reading receipts needs a Mac with Apple's command line tools. "
-            "To install them, run: xcode-select --install"
-        ) from error
-    return unfinished.replace(program)
-
-
 def read_rows(path: Path) -> list[Row]:
-    if not path.is_file():
-        raise CannotRead(f"There is no file at {path}.")
-    try:
-        result = subprocess.run(
-            [str(_build()), str(path)], capture_output=True, text=True, timeout=60
-        )
-    except subprocess.TimeoutExpired as error:
-        raise CannotRead("Reading this file took too long. Try a smaller one.") from error
-    if result.returncode != 0:
-        lines = result.stderr.strip().splitlines()
-        raise CannotRead(lines[-1] if lines else "macOS could not read this file.")
-    return [
-        row for page in json.loads(result.stdout) for row in to_rows([Piece(**p) for p in page])
-    ]
+    return [row for page in read_with(SOURCE, path) for row in to_rows([Piece(**p) for p in page])]

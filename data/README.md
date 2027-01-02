@@ -39,6 +39,18 @@ Some answerable questions use everyday words that the policies do not, such as "
 
 `training/practice.jsonl` holds 162 questions about 75 sentences in the six main policies, used to fine-tune the search model. An AI assistant wrote them. A test checks that none of those sentences is evidence for an evaluation question. As an extra check, every practice question was compared with the 40 by meaning. The closest pair, with a similarity of 0.67, asks how often the logs are checked and how long they are kept.
 
+## Policy PDFs
+
+`policy-pdfs/` holds three made-up files for trying out PDF reading. They are not part of the six main policies, because that would change what the evaluation questions mean.
+
+| File | What it tests |
+|---|---|
+| `health-and-wellness.pdf` | Numbered sections, a table of contents, a table, and a sentence that continues on the next page |
+| `internships-and-referrals.pdf` | Headings without numbers, "Rs." amounts, and no version or date |
+| `scanned-page.pdf` | A picture of a page, which PRISM should refuse |
+
+The health policy disagrees with LVE-006 on purpose: it asks for a medical certificate after 2 days of sick leave instead of 3. `questions.jsonl` holds 8 questions, which were used once. `source/` holds the HTML the PDFs were made from.
+
 ## Receipts
 
 `receipts/receipts.jsonl` lists 33 made-up files: 29 receipts and 4 that are not receipts, to check that PRISM refuses them. Each record holds the printed lines and the details PRISM should find. The shops do not exist, and every file says "SAMPLE". Three receipts have a wrong total on purpose.

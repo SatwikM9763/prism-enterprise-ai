@@ -1,0 +1,218 @@
+{
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "answerer": "dense:sentence-transformers/all-MiniLM-L6-v2 + qwen3:4b",
+  "answers": {
+    "answerable": {
+      "questions": 6,
+      "outcome_correct": 6,
+      "withheld": 0,
+      "right_outcome_and_all_evidence_cited": 6,
+      "right_outcome_and_all_facts_stated": 5
+    },
+    "conflicting": {
+      "questions": 1,
+      "outcome_correct": 1,
+      "withheld": 0,
+      "right_outcome_and_all_evidence_cited": 1,
+      "right_outcome_and_all_facts_stated": 1
+    },
+    "unsupported": {
+      "questions": 1,
+      "outcome_correct": 1,
+      "withheld": 0
+    }
+  },
+  "median_seconds": 12.45,
+  "questions": [
+    {
+      "id": "P01",
+      "category": "answerable",
+      "question": "How much can I claim for my gym each month?",
+      "reference_answer": "Up to ₹1,500 per month for a gym membership or a fitness class.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "You can claim up to ₹1,500 per month for your gym membership or fitness classes.",
+      "citations": [
+        {
+          "section": "HLT-007 v1.2, section 3 (Gym and fitness), page 2",
+          "quote": "Employees can claim up to ₹1,500 per month for a gym membership or a fitness class."
+        }
+      ],
+      "problem": "",
+      "draft": "You can claim up to ₹1,500 per month for your gym membership or fitness classes.",
+      "seconds": 13.9
+    },
+    {
+      "id": "P02",
+      "category": "answerable",
+      "question": "I just joined. How long do I have to add my parents to the health insurance?",
+      "reference_answer": "45 days from joining, and the employee pays the extra premium.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "You have 45 days from joining to add your parents to the health insurance.",
+      "citations": [
+        {
+          "section": "HLT-007 v1.2, section 2 (Health insurance), page 1-2",
+          "quote": "They must be added by 31 January, and new employees can add them within 45 days of joining."
+        }
+      ],
+      "problem": "",
+      "draft": "You have 45 days from joining to add your parents to the health insurance.",
+      "seconds": 10.2
+    },
+    {
+      "id": "P03",
+      "category": "answerable",
+      "question": "What is the yearly health insurance cover for a manager?",
+      "reference_answer": "₹5,00,000 a year, with 4 family members covered.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "A manager has a yearly health insurance cover of ₹5,00,000 (five lakh rupees) with up to 4 family members covered.",
+      "citations": [
+        {
+          "section": "HLT-007 v1.2, section 2 (Health insurance), page 1-2",
+          "quote": "The cover depends on the employee's level: Level Yearly cover Family members covered Associate ₹3,00,000 2 Manager ₹5,00,000 4 Director ₹10,00,000 6 Parents can be added to the insurance if the employee pays the extra premium."
+        }
+      ],
+      "problem": "",
+      "draft": "A manager has a yearly health insurance cover of ₹5,00,000 (five lakh rupees) with up to 4 family members covered.",
+      "seconds": 7.0
+    },
+    {
+      "id": "P04",
+      "category": "answerable",
+      "question": "What do I get if my friend is hired after I recommend them?",
+      "reference_answer": "₹40,000, paid after the friend completes 90 days. Managers do not get it for their own team.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true,
+        false
+      ],
+      "answer": "You will receive ₹40,000 if your friend is hired for an open job that you refer.",
+      "citations": [
+        {
+          "section": "internships-and-referrals (version not stated), section (Referral bonus), page 1",
+          "quote": "An employee who refers a person for an open job receives ₹40,000 if that person is hired."
+        }
+      ],
+      "problem": "",
+      "draft": "You will receive ₹40,000 if your friend is hired for an open job that you refer.",
+      "seconds": 9.7
+    },
+    {
+      "id": "P05",
+      "category": "answerable",
+      "question": "What is the monthly pay for an intern?",
+      "reference_answer": "₹25,000 per month.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "The monthly pay for an intern is ₹25,000.",
+      "citations": [
+        {
+          "section": "internships-and-referrals (version not stated), section (Intern pay), page 1",
+          "quote": "Interns receive a stipend of ₹25,000 per month."
+        }
+      ],
+      "problem": "",
+      "draft": "The monthly pay for an intern is ₹25,000.",
+      "seconds": 11.1
+    },
+    {
+      "id": "P06",
+      "category": "answerable",
+      "question": "What is the nightly hotel limit in Mumbai?",
+      "reference_answer": "₹7,500, from the existing travel policy. The added PDFs must not get in the way.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "The nightly hotel limit in Mumbai is ₹7,500.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 3 (Hotels)",
+          "quote": "The nightly hotel limit is ₹7,500 in metro cities and ₹5,000 in all other Indian cities, excluding taxes."
+        }
+      ],
+      "problem": "",
+      "draft": "The nightly hotel limit in Mumbai is ₹7,500.",
+      "seconds": 13.9
+    },
+    {
+      "id": "P07",
+      "category": "conflicting",
+      "question": "After how many days of sick leave do I need a medical certificate?",
+      "reference_answer": "The leave policy says longer than 3 consecutive days, and the health policy PDF says longer than 2.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [
+        true,
+        true
+      ],
+      "answer": "Health and Wellness Policy: A medical certificate is required for any sick leave longer than 2 consecutive days.\nLeave and Attendance Policy: After 3 days of sick: you need a medical certificate.",
+      "citations": [
+        {
+          "section": "HLT-007 v1.2, section 5 (Medical certificates), page 2",
+          "quote": "A medical certificate is required for any sick leave longer than 2 consecutive days."
+        },
+        {
+          "section": "LVE-006 v4.0, section 3 (Sick leave)",
+          "quote": "A medical certificate is required for absences longer than 3 consecutive days."
+        }
+      ],
+      "problem": "",
+      "draft": "Health and Wellness Policy: A medical certificate is required for any sick leave longer than 2 consecutive days.\nLeave and Attendance Policy: After 3 days of sick: you need a medical certificate.",
+      "seconds": 18.2
+    },
+    {
+      "id": "P08",
+      "category": "unsupported",
+      "question": "Does the company pay for my child's school fees?",
+      "reference_answer": "No policy mentions school fees.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 13.8
+    }
+  ]
+}
