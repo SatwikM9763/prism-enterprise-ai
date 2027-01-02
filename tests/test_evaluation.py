@@ -101,12 +101,24 @@ def test_baseline_evaluation_runs_and_is_repeatable(questions_path, chunks):
     assert len(first["questions"]) == 40
 
 
-def test_fresh_questions_are_new_and_quote_the_policies(questions_path, chunks):
-    fresh = load_questions(questions_path.with_name("fresh_questions.jsonl"))
-    counts = {"answerable": 20, "conflicting": 8, "unsupported": 16}
-    assert Counter(q.category for q in fresh) == counts
-    assert not {q.question for q in fresh} & {q.question for q in load_questions(questions_path)}
-    for q in fresh:
+@pytest.mark.parametrize(
+    ("name", "counts"),
+    [
+        ("fresh_questions.jsonl", {"answerable": 20, "conflicting": 8, "unsupported": 16}),
+        ("day8_questions.jsonl", {"answerable": 24, "conflicting": 8, "unsupported": 12}),
+    ],
+)
+def test_newer_questions_are_new_and_quote_the_policies(name, counts, questions_path, chunks):
+    newer = load_questions(questions_path.with_name(name))
+    assert Counter(q.category for q in newer) == counts
+    older = {
+        q.question
+        for path in questions_path.parent.glob("*questions.jsonl")
+        if path.name != name
+        for q in load_questions(path)
+    }
+    assert not {q.question for q in newer} & older
+    for q in newer:
         assert all(any(e.is_in(chunk) for chunk in chunks) for e in q.evidence), q.id
         assert all(q.facts_in(q.reference_answer)), q.id
 
