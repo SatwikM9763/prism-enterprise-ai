@@ -4,6 +4,16 @@
 
 ![PRISM's first page, with a question box and four example questions](docs/images/ask.png)
 
+## Why I built it
+
+I wanted to work on a cool AI project related to my field. Company policies are a good test for AI, because a wrong answer can cost money or break a rule.
+
+It is also a current need:
+
+- **Companies are using AI more widely.** 44% of people surveyed say AI is scaling across their company, up from 38% a year before ([McKinsey, August 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)).
+- **They worry about wrong answers.** 74% call inaccuracy a highly relevant risk ([McKinsey, March 2026](https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/tech-forward/state-of-ai-trust-in-2026-shifting-to-the-agentic-era)).
+- **They hire for this skill.** US job adverts for AI work that ask for RAG, the method used here, grew from 2,885 in 2024 to 12,609 in 2025 ([Stanford AI Index 2026, figure 4.4.5](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf)).
+
 ## What it does
 
 - **Answers with proof.** Every answer shows the policy sentence it came from. Code copies the sentence, so the AI model cannot invent it.
@@ -185,4 +195,13 @@ web/                 The web page and its tests
 
 ## How this was built
 
-I set the goal and the rules, and made the decisions, such as running everything locally and which cities count as metros. An AI coding assistant, Claude, wrote the code and the test data and ran the tests. The Git history shows the work day by day, including what was tried and dropped.
+I led this project from the idea to the finished demo, and directed an AI coding assistant to build it in stages.
+
+- **Direction.** I set the vision, the brief and the rules: run locally within 16 GB of memory, no paid services, and no invented scores.
+- **Technical choices.** I kept one local model, the Qwen3 4B I already had, instead of downloading a second one.
+- **Training.** I asked for a model to be trained and approved the plan. It scored lower on the test, so PRISM keeps the original.
+- **Monitoring.** I watched memory and heat on my Mac during the long runs, and the later runs were kept lighter.
+- **Review.** I looked at the results of each stage before approving the next, and asked for fewer wrong answers when I saw them.
+- **Business rules.** I decided which cities count as metros for the hotel limit.
+
+The code was written and the tests were run by the assistant, Claude, under my direction. The Git history shows every stage, including what was tried and dropped.
