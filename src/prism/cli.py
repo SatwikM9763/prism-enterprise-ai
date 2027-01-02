@@ -28,6 +28,7 @@ REPORTS = {
     "trained": Path("reports/trained.json"),
 }
 QUESTIONS = Path("data/evaluation/questions.jsonl")
+FRESH_QUESTIONS = Path("data/evaluation/fresh_questions.jsonl")
 OUTCOME_LABELS = {
     CONFLICT: "Two policies disagree.",
     NOT_FOUND: "The policies do not answer this question.",
@@ -206,8 +207,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
     answers = add("evaluate-answers", _evaluate_answers, "measure written answers")
     add_method(answers, default="semantic")
-    answers.add_argument("--questions", type=Path, default=QUESTIONS)
-    answers.add_argument("--output", type=Path, default=Path("reports/answers.json"))
+    answers.add_argument("--questions", type=Path, default=FRESH_QUESTIONS)
+    answers.add_argument("--output", type=Path, default=Path("reports/answers-fresh.json"))
 
     receipt = add(
         "receipt", _receipt, "read a receipt and check it against the policies (Mac only)"

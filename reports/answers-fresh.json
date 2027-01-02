@@ -1,0 +1,1036 @@
+{
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "answerer": "dense:sentence-transformers/all-MiniLM-L6-v2 + qwen3:4b",
+  "answers": {
+    "answerable": {
+      "questions": 20,
+      "outcome_correct": 18,
+      "withheld": 0,
+      "right_outcome_and_all_evidence_cited": 17,
+      "right_outcome_and_all_facts_stated": 13
+    },
+    "conflicting": {
+      "questions": 8,
+      "outcome_correct": 7,
+      "withheld": 0,
+      "right_outcome_and_all_evidence_cited": 7
+    },
+    "unsupported": {
+      "questions": 16,
+      "outcome_correct": 16,
+      "withheld": 0
+    }
+  },
+  "median_seconds": 22.1,
+  "questions": [
+    {
+      "id": "F01",
+      "category": "answerable",
+      "question": "How much can I spend on a hotel in Tokyo?",
+      "reference_answer": "No fixed amount. The travel desk sets the limit for each city before booking.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        false
+      ],
+      "answer": "a reply to the employee in one or two short, complete sentences",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 3 (Hotels)",
+          "quote": "The nightly hotel limit is ₹7,500 in metro cities and ₹5,000 in all other Indian cities, excluding taxes."
+        },
+        {
+          "section": "TRV-001 v3.2, section 3 (Hotels)",
+          "quote": "For international trips, the travel desk sets the limit for each city before booking."
+        },
+        {
+          "section": "TRV-001 v3.2, section 3 (Hotels)",
+          "quote": "An employee who stays with friends or family may claim a flat ₹1,000 per night instead of a hotel."
+        }
+      ],
+      "problem": "",
+      "draft": "a reply to the employee in one or two short, complete sentences",
+      "seconds": 29.7
+    },
+    {
+      "id": "F02",
+      "category": "answerable",
+      "question": "What is the hotel limit for my work trip to Lisbon?",
+      "reference_answer": "No fixed amount. The travel desk sets the limit for each city before booking.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "The hotel limit for your work trip to Lisbon is set by the travel desk before booking.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 3 (Hotels)",
+          "quote": "For international trips, the travel desk sets the limit for each city before booking."
+        }
+      ],
+      "problem": "",
+      "draft": "The hotel limit for your work trip to Lisbon is set by the travel desk before booking.",
+      "seconds": 25.9
+    },
+    {
+      "id": "F03",
+      "category": "answerable",
+      "question": "What is my meal allowance per day in Singapore?",
+      "reference_answer": "USD 60 per day.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "Your meal allowance per day in Singapore is USD 60.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 4 (Meals and daily allowance)",
+          "quote": "The daily meal allowance is ₹1,500 for domestic travel and USD 60 for international travel."
+        },
+        {
+          "section": "TRV-001 v3.2, section 4 (Meals and daily allowance)",
+          "quote": "When a client or conference provides a meal, the allowance for that day is reduced by one third for each meal provided."
+        }
+      ],
+      "problem": "",
+      "draft": "Your meal allowance per day in Singapore is USD 60.",
+      "seconds": 20.4
+    },
+    {
+      "id": "F04",
+      "category": "answerable",
+      "question": "I am a contractor. Which rules decide the travel costs I can claim?",
+      "reference_answer": "The expense terms in your own contract.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "The rules that decide the travel costs you can claim are the expense terms in your own contract.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 1 (Purpose and scope)",
+          "quote": "Contractors follow the expense terms in their own contracts."
+        }
+      ],
+      "problem": "",
+      "draft": "The rules that decide the travel costs you can claim are the expense terms in your own contract.",
+      "seconds": 16.4
+    },
+    {
+      "id": "F05",
+      "category": "answerable",
+      "question": "How much can I spend per night on a hotel in Nagpur?",
+      "reference_answer": "₹5,000, excluding taxes.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "You can spend up to ₹5,000 per night on a hotel in Nagpur, excluding taxes.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 3 (Hotels)",
+          "quote": "The nightly hotel limit is ₹7,500 in metro cities and ₹5,000 in all other Indian cities, excluding taxes."
+        },
+        {
+          "section": "TRV-001 v3.2, section 3 (Hotels)",
+          "quote": "An employee who stays with friends or family may claim a flat ₹1,000 per night instead of a hotel."
+        }
+      ],
+      "problem": "",
+      "draft": "You can spend up to ₹5,000 per night on a hotel in Nagpur, excluding taxes.",
+      "seconds": 22.4
+    },
+    {
+      "id": "F06",
+      "category": "answerable",
+      "question": "What is the most I can pay for one night in a Kolkata hotel?",
+      "reference_answer": "₹7,500, excluding taxes.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "The most you can pay for one night in a Kolkata hotel is ₹7,500, excluding taxes.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 3 (Hotels)",
+          "quote": "The nightly hotel limit is ₹7,500 in metro cities and ₹5,000 in all other Indian cities, excluding taxes."
+        }
+      ],
+      "problem": "",
+      "draft": "The most you can pay for one night in a Kolkata hotel is ₹7,500, excluding taxes.",
+      "seconds": 22.1
+    },
+    {
+      "id": "F07",
+      "category": "answerable",
+      "question": "Who has to approve a purchase of ₹3,40,000?",
+      "reference_answer": "The department head.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "The department head must approve this purchase.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 2 (Approval limits)",
+          "quote": "Purchases above ₹25,000 and up to ₹5,00,000 need the approval of the department head."
+        },
+        {
+          "section": "PRC-005 v2.3, section 2 (Approval limits)",
+          "quote": "Anything above ₹5,00,000 needs the approval of the Chief Financial Officer."
+        }
+      ],
+      "problem": "",
+      "draft": "The department head must approve this purchase.",
+      "seconds": 30.0
+    },
+    {
+      "id": "F08",
+      "category": "answerable",
+      "question": "My trip cost ₹48,000 in total. Does the department head need to approve my claim?",
+      "reference_answer": "No, only claims above ₹50,000.",
+      "outcome": "conflict",
+      "outcome_correct": false,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "Travel and Expense Policy: No, the department head does not need to approve your claim because it is ₹48,000, which is not above ₹50,000.\nProcurement and Vendor Management Policy: Yes, the department head needs to approve your claim for the ₹48,000 trip.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 7 (Submitting claims)",
+          "quote": "Claims above ₹50,000 also need the approval of the department head."
+        },
+        {
+          "section": "PRC-005 v2.3, section 2 (Approval limits)",
+          "quote": "Purchases up to ₹25,000 need the approval of the reporting manager."
+        },
+        {
+          "section": "PRC-005 v2.3, section 2 (Approval limits)",
+          "quote": "Purchases above ₹25,000 and up to ₹5,00,000 need the approval of the department head."
+        }
+      ],
+      "problem": "",
+      "draft": "Travel and Expense Policy: No, the department head does not need to approve your claim because it is ₹48,000, which is not above ₹50,000.\nProcurement and Vendor Management Policy: Yes, the department head needs to approve your claim for the ₹48,000 trip.",
+      "seconds": 47.0
+    },
+    {
+      "id": "F09",
+      "category": "answerable",
+      "question": "I slept at a friend's flat on a work trip. Can I claim ₹1,500 a night?",
+      "reference_answer": "No, a flat ₹1,000 per night.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "You can claim ₹1,000 per night for staying at a friend's flat. You cannot claim ₹1,500 per night.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 3 (Hotels)",
+          "quote": "An employee who stays with friends or family may claim a flat ₹1,000 per night instead of a hotel."
+        }
+      ],
+      "problem": "",
+      "draft": "You can claim ₹1,000 per night for staying at a friend's flat. You cannot claim ₹1,500 per night.",
+      "seconds": 29.7
+    },
+    {
+      "id": "F10",
+      "category": "answerable",
+      "question": "I was ill for two days. Do I have to bring a medical certificate?",
+      "reference_answer": "No, only for absences longer than 3 consecutive days.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        false
+      ],
+      "facts_stated": [
+        false
+      ],
+      "answer": "Yes, you need to bring a medical certificate approved by People Operations to qualify for business as a result of being ill for two days.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 2 (Booking flights and trains)",
+          "quote": "Business class is available only to employees with a documented medical need approved by People Operations."
+        }
+      ],
+      "problem": "",
+      "draft": "Yes, you need to bring a medical certificate approved by People Operations to qualify for business as a result of being ill for two days.",
+      "seconds": 25.7
+    },
+    {
+      "id": "F11",
+      "category": "answerable",
+      "question": "It is 14 February. Can I still use the leave days I carried over from last year?",
+      "reference_answer": "Yes, until 31 March.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "Up to 8 unused days may be carried into the next leave year, and carried days expire on 31 March.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 2 (Annual leave)",
+          "quote": "Up to 8 unused days may be carried into the next leave year, and carried days expire on 31 March."
+        }
+      ],
+      "problem": "",
+      "draft": "Yes, you can still use the leave days you carried over from last year, as they expire on : 31 March.",
+      "seconds": 29.5
+    },
+    {
+      "id": "F12",
+      "category": "answerable",
+      "question": "How must we protect health information that we store about customers?",
+      "reference_answer": "Encrypt it at rest and in transit.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "Health information must be encrypted at rest and in transit.",
+      "citations": [
+        {
+          "section": "PRV-004 v1.4, section 2 (Data classification)",
+          "quote": "Government identity numbers, health information and payment card data are Restricted and must be encrypted at rest and in transit."
+        }
+      ],
+      "problem": "",
+      "draft": "Health information must be encrypted at rest and in transit.",
+      "seconds": 11.0
+    },
+    {
+      "id": "F13",
+      "category": "answerable",
+      "question": "What must we do before we give a supplier our customers' passport numbers, and where may the supplier keep them?",
+      "reference_answer": "Sign a data processing agreement. They must be stored in India unless the Data Protection Office grants a written exception, and encrypted, because identity numbers are Restricted.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true,
+        true
+      ],
+      "facts_stated": [
+        true,
+        true,
+        false
+      ],
+      "answer": "You must sign a data processing agreement with the supplier before sharing customers' passport numbers. The supplier must store the passport numbers in India unless the Data Protection Office grants a written exception.",
+      "citations": [
+        {
+          "section": "PRV-004 v1.4, section 7 (Sharing data with vendors)",
+          "quote": "Personal data may be shared with a vendor only after a data processing agreement is signed."
+        },
+        {
+          "section": "PRV-004 v1.4, section 7 (Sharing data with vendors)",
+          "quote": "Vendors must store Restricted data in India unless the Data Protection Office grants a written exception."
+        },
+        {
+          "section": "PRV-004 v1.4, section 2 (Data classification)",
+          "quote": "Customer contact details are Confidential."
+        },
+        {
+          "section": "PRV-004 v1.4, section 2 (Data classification)",
+          "quote": "Government identity numbers, health information and payment card data are Restricted and must be encrypted at rest and in transit."
+        }
+      ],
+      "problem": "",
+      "draft": "You must sign a data processing agreement with the supplier before sharing customers' passport numbers. The supplier must store the passport numbers in India unless the Data Protection Office grants a written exception.",
+      "seconds": 28.1
+    },
+    {
+      "id": "F14",
+      "category": "answerable",
+      "question": "We adopted a child two years ago. Can I take the parental leave now?",
+      "reference_answer": "No, it must be taken within 12 months of the child's arrival.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        false
+      ],
+      "answer": "No, you cannot take the parental leave now because the 12-month window for taking parental leave after the child's arrival has passed.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 4 (Parental leave)",
+          "quote": "Fathers, partners and adoptive parents receive 6 weeks of paid leave, which must be taken within 12 months of the child's arrival."
+        },
+        {
+          "section": "LVE-006 v4.0, section 1 (Purpose and scope)",
+          "quote": "The leave year runs from 1 January to 31 December."
+        }
+      ],
+      "problem": "",
+      "draft": "No, you cannot take the parental leave now because the 12-month window for taking parental leave after the child's arrival has passed.",
+      "seconds": 19.3
+    },
+    {
+      "id": "F15",
+      "category": "answerable",
+      "question": "A customer asks us to delete their data. How long do we have, and what must we check first?",
+      "reference_answer": "30 days, and the person's identity must be confirmed.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [
+        false,
+        true
+      ],
+      "answer": "First, confirm the customer's identity. Then, delete their data 90 days after the account is closed.",
+      "citations": [
+        {
+          "section": "PRV-004 v1.4, section 4 (Retention periods)",
+          "quote": "Customer account data is deleted 90 days after an account is closed."
+        },
+        {
+          "section": "PRV-004 v1.4, section 5 (Requests from individuals)",
+          "quote": "The identity of the person must be confirmed before any data is released."
+        }
+      ],
+      "problem": "",
+      "draft": "First, confirm the customer's identity. Then, delete their data 90 days after the account is closed.",
+      "seconds": 48.3
+    },
+    {
+      "id": "F16",
+      "category": "answerable",
+      "question": "What does a new vendor have to fill in, and how often are vendors with confidential data checked again?",
+      "reference_answer": "A due diligence questionnaire, and every 12 months.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [
+        true,
+        true
+      ],
+      "answer": "New vendors must complete a due diligence questionnaire covering ownership, finances, and security. Vendors that handle Confidential or Restricted data are reassessed every 12 months.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 7 (Choosing and reviewing vendors)",
+          "quote": "New vendors complete a due diligence questionnaire covering ownership, finances and security."
+        },
+        {
+          "section": "PRC-005 v2.3, section 7 (Choosing and reviewing vendors)",
+          "quote": "Vendors that handle Confidential or Restricted data are reassessed every 12 months."
+        }
+      ],
+      "problem": "",
+      "draft": "New vendors must complete a due diligence questionnaire covering ownership, finances, and security. Vendors that handle Confidential or Restricted data are reassessed every 12 months.",
+      "seconds": 44.3
+    },
+    {
+      "id": "F17",
+      "category": "answerable",
+      "question": "When I leave, can I keep the chair I bought with the home office allowance and the company laptop?",
+      "reference_answer": "The chair is yours. The laptop must be returned within 10 days of leaving.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true,
+        true
+      ],
+      "answer": "Yes, you can keep the chair you bought with the home: it belongs to you. But you must return the company laptop within 10 days of leaving.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 4 (Equipment)",
+          "quote": "Furniture bought with the allowance belongs to the employee, while company equipment must be returned within 10 days of leaving."
+        }
+      ],
+      "problem": "",
+      "draft": "Yes, you can keep the chair you bought with the home: it belongs to you. But you must return the company laptop within 10 days of leaving.",
+      "seconds": 28.7
+    },
+    {
+      "id": "F18",
+      "category": "answerable",
+      "question": "Can I fly business class to New York?",
+      "reference_answer": "Only with a documented medical need approved by People Operations.",
+      "outcome": "not_found",
+      "outcome_correct": false,
+      "evidence_cited": [
+        false
+      ],
+      "facts_stated": [
+        false
+      ],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 30.2
+    },
+    {
+      "id": "F19",
+      "category": "answerable",
+      "question": "I was asked to work on Republic Day. What do I get for it, and when must I use it?",
+      "reference_answer": "One day of compensatory leave, within 60 days.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true,
+        true
+      ],
+      "answer": "You will receive one day of compensatory leave for working on Republic Day, and you must use it within 60 days.",
+      "citations": [
+        {
+          "section": "LVE-006 v4.0, section 6 (Public holidays)",
+          "quote": "The company observes 10 public holidays each year, published by People Operations every December."
+        },
+        {
+          "section": "LVE-006 v4.0, section 6 (Public holidays)",
+          "quote": "An employee who is asked to work on a public holiday receives one day of compensatory leave, to be used within 60 days."
+        }
+      ],
+      "problem": "",
+      "draft": "You will receive one day of compensatory leave for working on Republic Day, and you must use it within 60 days.",
+      "seconds": 56.0
+    },
+    {
+      "id": "F20",
+      "category": "answerable",
+      "question": "Does code written by an AI assistant have to be reviewed?",
+      "reference_answer": "Yes, it needs the same peer review as any other code.",
+      "outcome": "answered",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true
+      ],
+      "facts_stated": [
+        true
+      ],
+      "answer": "Yes, code written by an asistant must be reviewed.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 6 (Generative AI tools)",
+          "quote": "Code produced by an AI tool needs the same peer review as any other code."
+        }
+      ],
+      "problem": "",
+      "draft": "Yes, code written by an asistant must be reviewed.",
+      "seconds": 16.1
+    },
+    {
+      "id": "F21",
+      "category": "conflicting",
+      "question": "I paid ₹800 for a taxi with my corporate card. Do I need a receipt?",
+      "reference_answer": "The policies disagree: required above ₹500, or above ₹1,000 on corporate cards.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Travel and Expense Policy: Yes, you need an itemised receipt for this taxi payment because it is above ₹500.\nProcurement and Vendor Management Policy: No, you do not need a receipt for a corporate card purchase of ₹800.",
+      "citations": [
+        {
+          "section": "TRV-001 v3.2, section 6 (Receipts)",
+          "quote": "An itemised receipt is required for every expense above ₹500."
+        },
+        {
+          "section": "PRC-005 v2.3, section 5 (Corporate cards)",
+          "quote": "Receipts are required for corporate card purchases above ₹1,000."
+        }
+      ],
+      "problem": "",
+      "draft": "Travel and Expense Policy: Yes, you need an itemised receipt for this taxi payment because it is above ₹500.\nProcurement and Vendor Management Policy: No, you do not need a receipt for a corporate card purchase of ₹800.",
+      "seconds": 42.7
+    },
+    {
+      "id": "F22",
+      "category": "conflicting",
+      "question": "I bought a keyboard for work with my own money 20 days ago. Can I still claim it?",
+      "reference_answer": "The policies disagree: within 30 days, or within 15 days.",
+      "outcome": "answered",
+      "outcome_correct": false,
+      "evidence_cited": [
+        false,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 6 (Reimbursing personal payments)",
+          "quote": "Employees who pay for a business purchase themselves must submit the claim within 15 days of the purchase."
+        }
+      ],
+      "problem": "",
+      "draft": "No, you cannot claim the keyboard because you must submit the claim within 1:15 days of the purchase, and 20 days is more than 15 days.",
+      "seconds": 76.2
+    },
+    {
+      "id": "F23",
+      "category": "conflicting",
+      "question": "I work from home all week. Can I claim my broadband bill?",
+      "reference_answer": "The policies disagree: up to ₹1,200 per month, or not reimbursed.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Remote and Hybrid Work Policy: Yes, you can claim your broadband bill up to ₹1,200 per month as long as the claim includes the monthly bill in your own name.\nTravel and Expense Policy: No, you cannot claim your broadband bill as it is not covered under the policy.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 5 (Internet support)",
+          "quote": "Remote and hybrid employees are reimbursed up to ₹1,200 per month for home internet."
+        },
+        {
+          "section": "RMT-002 v2.0, section 5 (Internet support)",
+          "quote": "The claim must include the monthly bill in the employee's own name."
+        },
+        {
+          "section": "TRV-001 v3.2, section 8 (Expenses that are not covered)",
+          "quote": "The company does not reimburse home internet or mobile phone bills."
+        }
+      ],
+      "problem": "",
+      "draft": "Remote and Hybrid Work Policy: Yes, you can claim your broadband bill up to ₹1,200 per month as long as the claim includes the monthly bill in your own name.\nTravel and Expense Policy: No, you cannot claim your broadband bill as it is not covered under the policy.",
+      "seconds": 35.2
+    },
+    {
+      "id": "F24",
+      "category": "conflicting",
+      "question": "Is airport Wi-Fi fine for my work laptop as long as I use the VPN?",
+      "reference_answer": "The policies disagree: allowed with the VPN, or never allowed.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Information Security and Acceptable Use Policy: No, airport Wi-Fi is not allowed for your work laptop even when using the VPN, as it is considered public Wi-Fi under this policy.\nRemote and Hybrid Work Policy: Yes, airport Wi as long as you use the company VPN.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 4 (Networks)",
+          "quote": "Employees must not connect company devices to public Wi-Fi, even when using the VPN."
+        },
+        {
+          "section": "RMT-002 v2.0, section 6 (Working from public places)",
+          "quote": "Employees may work from cafes, airports and co-working spaces."
+        },
+        {
+          "section": "RMT-002 v2.0, section 6 (Working from public places)",
+          "quote": "Public Wi-Fi may be used as long as the company VPN is switched on."
+        }
+      ],
+      "problem": "",
+      "draft": "Information Security and Acceptable Use Policy: No, airport Wi-Fi is not allowed for your work laptop even when using the VPN, as it is considered public Wi-Fi under this policy.\nRemote and Hybrid Work Policy: Yes, airport Wi as long as you use the company VPN.",
+      "seconds": 33.0
+    },
+    {
+      "id": "F25",
+      "category": "conflicting",
+      "question": "Can my team sign up today for an online design tool that costs ₹4,000 a year, without any review?",
+      "reference_answer": "The policies disagree: no prior review below ₹10,000, or a security review for all software.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Procurement and Vendor Management Policy: Yes, your team can sign up today for the online design tool without any review, as it costs less than ₹10,000 per year.\nInformation Security and Acceptable Use Policy: No, your team cannot sign up for the online design tool today without a security review. The policy requires all software, including this tool, to pass a security review before purchase or installation.",
+      "citations": [
+        {
+          "section": "PRC-005 v2.3, section 4 (Small software purchases)",
+          "quote": "Software subscriptions costing less than ₹10,000 per year may be bought on a corporate card without a prior review."
+        },
+        {
+          "section": "SEC-003 v5.1, section 5 (Software)",
+          "quote": "All software, whether free or paid, must pass a security review before it is purchased or installed."
+        }
+      ],
+      "problem": "",
+      "draft": "Procurement and Vendor Management Policy: Yes, your team can sign up today for the online design tool without any review, as it costs less than ₹10,000 per year.\nInformation Security and Acceptable Use Policy: No, your team cannot sign up for the online design tool today without a security review. The policy requires all software, including this tool, to pass a security review before purchase or installation.",
+      "seconds": 41.6
+    },
+    {
+      "id": "F26",
+      "category": "conflicting",
+      "question": "A list of customers was emailed to the wrong person. How long do I have to report it?",
+      "reference_answer": "The policies disagree: 1 hour or 24 hours.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Information Security and Acceptable Use Policy: You must report it within  1 hour of discovering the mistake.\nData Privacy and Retention Policy: You must report this suspected exposure of personal data to the Data Protection Office within 24 hours.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 7 (Reporting incidents)",
+          "quote": "Any suspected security incident must be reported to the security hotline within 1 hour of discovery."
+        },
+        {
+          "section": "PRV-004 v1.4, section 6 (Personal data breaches)",
+          "quote": "Employees must report a suspected exposure of personal data to the Data Protection Office within 24 hours."
+        }
+      ],
+      "problem": "",
+      "draft": "Information Security and Acceptable Use Policy: You must report it within  1 hour of discovering the mistake.\nData Privacy and Retention Policy: You must report this suspected exposure of personal data to the Data Protection Office within 24 hours.",
+      "seconds": 41.9
+    },
+    {
+      "id": "F27",
+      "category": "conflicting",
+      "question": "How early must I ask if I want to work from Portugal for a week after my holiday there?",
+      "reference_answer": "The policies disagree: 15 or 30 business days.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Remote and Hybrid Work Policy: You must submit your request at least 15 business days before your planned departure date.\nLeave and Attendance Policy: You must give at least 30 business days of notice before your trip to work from Portugal.",
+      "citations": [
+        {
+          "section": "RMT-002 v2.0, section 7 (Working from another country)",
+          "quote": "An employee may work from another country for up to 30 calendar days in a year."
+        },
+        {
+          "section": "RMT-002 v2.0, section 7 (Working from another country)",
+          "quote": "The request must be submitted at least 15 business days before the planned departure."
+        },
+        {
+          "section": "RMT-002 v2.0, section 7 (Working from another country)",
+          "quote": "People Operations checks tax, immigration and data transfer rules before approving a request."
+        },
+        {
+          "section": "LVE-006 v4.0, section 7 (Combining leave with work abroad)",
+          "quote": "Employees who plan to work from another country before or after a holiday must give at least 30 business days of notice."
+        }
+      ],
+      "problem": "",
+      "draft": "Remote and Hybrid Work Policy: You must submit your request at least 15 business days before your planned departure date.\nLeave and Attendance Policy: You must give at least 30 business days of notice before your trip to work from Portugal.",
+      "seconds": 45.0
+    },
+    {
+      "id": "F28",
+      "category": "conflicting",
+      "question": "After how long are production access logs deleted?",
+      "reference_answer": "The policies disagree: kept for 12 months, or deleted after 180 days if they contain personal data.",
+      "outcome": "conflict",
+      "outcome_correct": true,
+      "evidence_cited": [
+        true,
+        true
+      ],
+      "facts_stated": [],
+      "answer": "Information Security and Acceptable Use Policy: Production access logs are deleted after 12 months.\nData Privacy and Retention Policy: Production access logs containing personal data are deleted after 180 days.",
+      "citations": [
+        {
+          "section": "SEC-003 v5.1, section 8 (Logging and monitoring)",
+          "quote": "Access logs for production systems are retained for 12 months."
+        },
+        {
+          "section": "PRV-004 v1.4, section 4 (Retention periods)",
+          "quote": "System access logs that contain personal data are deleted after 180 days."
+        }
+      ],
+      "problem": "",
+      "draft": "Information Security and Acceptable Use Policy: Production access logs are deleted after 12 months.\nData Privacy and Retention Policy: Production access logs containing personal data are deleted after 180 days.",
+      "seconds": 22.1
+    },
+    {
+      "id": "F29",
+      "category": "unsupported",
+      "question": "Does the company pay for a gym membership?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 6.6
+    },
+    {
+      "id": "F30",
+      "category": "unsupported",
+      "question": "Is there a company bus to the office?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 5.6
+    },
+    {
+      "id": "F31",
+      "category": "unsupported",
+      "question": "Does the company provide life insurance?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 9.9
+    },
+    {
+      "id": "F32",
+      "category": "unsupported",
+      "question": "Does the company give employees a wedding gift?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 11.0
+    },
+    {
+      "id": "F33",
+      "category": "unsupported",
+      "question": "Will the company pay for language classes?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 7.6
+    },
+    {
+      "id": "F34",
+      "category": "unsupported",
+      "question": "Is there a nursery for employees' children?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 4.7
+    },
+    {
+      "id": "F35",
+      "category": "unsupported",
+      "question": "Is parking at the office free?",
+      "reference_answer": "The policies mention only parking fines.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 8.9
+    },
+    {
+      "id": "F36",
+      "category": "unsupported",
+      "question": "Does the company add money to my pension?",
+      "reference_answer": "No policy mentions this.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 8.5
+    },
+    {
+      "id": "F37",
+      "category": "unsupported",
+      "question": "How many days of annual leave do part-time employees get?",
+      "reference_answer": "The policy gives a number for full-time employees only.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 2.7
+    },
+    {
+      "id": "F38",
+      "category": "unsupported",
+      "question": "How much is the home office allowance for hybrid employees?",
+      "reference_answer": "The policy gives the allowance to remote employees only.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 5.0
+    },
+    {
+      "id": "F39",
+      "category": "unsupported",
+      "question": "How much per kilometre can I claim for cycling to a client?",
+      "reference_answer": "The policy gives a rate for personal cars only.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 8.4
+    },
+    {
+      "id": "F40",
+      "category": "unsupported",
+      "question": "How long do we keep the records of job applicants we hired?",
+      "reference_answer": "The policy gives a period for unsuccessful applicants only.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 4.2
+    },
+    {
+      "id": "F41",
+      "category": "unsupported",
+      "question": "How much paid leave does a grandparent get when a grandchild is born?",
+      "reference_answer": "The policy covers parents and partners only.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 7.9
+    },
+    {
+      "id": "F42",
+      "category": "unsupported",
+      "question": "What is the highest taxi fare I can claim?",
+      "reference_answer": "The policy says which trips count but gives no amount.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 8.0
+    },
+    {
+      "id": "F43",
+      "category": "unsupported",
+      "question": "How long are security camera recordings kept?",
+      "reference_answer": "No policy mentions camera recordings.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 4.4
+    },
+    {
+      "id": "F44",
+      "category": "unsupported",
+      "question": "How many days a year can I work from another city in India?",
+      "reference_answer": "The policy gives a limit for other countries only.",
+      "outcome": "not_found",
+      "outcome_correct": true,
+      "evidence_cited": [],
+      "facts_stated": [],
+      "answer": "",
+      "citations": [],
+      "problem": "",
+      "draft": "",
+      "seconds": 17.4
+    }
+  ]
+}

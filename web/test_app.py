@@ -130,10 +130,11 @@ def test_scores_come_from_the_saved_reports(address):
     assert scores["semantic"]["first"] == sum(1 in q["evidence_ranks"] for q in rows)
     with urlopen(f"{address}/api/scores") as response:
         answers = json.load(response)["answers"]
-    saved = json.loads((ROOT / "reports" / "answers.json").read_text(encoding="utf-8"))
+    saved = json.loads((ROOT / "reports" / "answers-fresh.json").read_text(encoding="utf-8"))
     for category, score in answers.items():
         rows = [q for q in saved["questions"] if q["category"] == category]
         assert score["outcome_correct"] == sum(q["outcome_correct"] for q in rows)
+    assert answers["answerable"]["right_outcome_and_all_facts_stated"] == 13
     assert set(scores) == {"keyword", "semantic", "hybrid"}
 
 

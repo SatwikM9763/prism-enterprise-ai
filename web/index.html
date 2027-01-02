@@ -485,7 +485,8 @@ function showScores(scores, answers, receipts, checks) {
   }
   document.getElementById("answer-scores").replaceChildren(
     ...Object.entries(answers ?? {}).map(([kind, a]) =>
-      element("li", "", `${TASKS[kind]}: ${a.outcome_correct} of ${a.questions}`)));
+      element("li", "", `${TASKS[kind]}: ${a.outcome_correct} of ${a.questions}` + (kind === "answerable"
+        ? `, but only ${a.right_outcome_and_all_facts_stated} had every key fact` : ""))));
   const rows = Object.entries(scores).map(([method, s]) => {
     const name = element("th", "", NAMES[method]);
     name.scope = "row";

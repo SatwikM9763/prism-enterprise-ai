@@ -2,7 +2,7 @@
 
 A local web page for asking PRISM questions. It writes a short answer and shows the policy sentence behind it. Below that, you can compare three ways to search: by the same words, by meaning, and both together. You can also choose a photo or PDF of a receipt. PRISM lists the shop, date, items and total, checks the sum, and compares the receipt with the policy limits. Each result is marked as a problem, a disagreement between policies, something to check, or a fit, with the policy rule behind it. The scores at the bottom come from the saved files in `reports/`.
 
-Written answers need the Ollama app and its `qwen3:4b` model. An answer usually takes 5 to 20 seconds.
+Written answers need the Ollama app and its `qwen3:4b` model. An answer usually takes 5 to 45 seconds, and a hard question can take over a minute.
 
 Reading a receipt takes a few seconds and also uses the model. It works only on a Mac with Apple's command line tools.
 

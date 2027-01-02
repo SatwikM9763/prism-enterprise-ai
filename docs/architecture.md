@@ -6,7 +6,7 @@
 2. **Chunk.** `ingestion/chunking.py` splits the policy by section. Each chunk carries the document's metadata.
 3. **Index.** `retrieval/keyword.py` builds a BM25 index over the chunks, and `retrieval/semantic.py` turns each chunk into a vector.
 4. **Search.** Any retriever takes a question and returns ranked chunks, each with a citation such as `TRV-001 v3.2, section 6 (Receipts)`.
-5. **Answer.** `answering/answerer.py` takes the five closest sections, asks a local language model to read each policy separately, compares the rules if two policies answer, and checks the result.
+5. **Answer.** `answering/answerer.py` takes the five closest sections, asks a local language model to read each policy separately, checks that the rule it found is about the question, compares the rules if two policies answer, and checks the numbers.
 
 A receipt takes its own path, described under [Receipts](#receipts).
 
@@ -50,7 +50,22 @@ Qwen3 4B runs on this computer through Ollama. Three choices matter most:
 
 - **Small steps instead of thinking mode.** With thinking on, practice questions took from 12 seconds to over 2 minutes, and conflicts were missed. Asked to do everything in one step without thinking, the model said "not found" to most questions. Asking about one policy at a time, with a short form to fill in, was both faster and better on the practice set.
 - **The model points, and code quotes.** Every sentence has a number, and the model names the ones it used. The quote shown is copied from the policy, so it cannot be invented.
-- **Numbers are checked.** A number in the answer must appear in the quoted sentences or the question. If not, the model gets one more try, and then the answer is withheld.
+- **Numbers are checked.** A number in the answer must appear in the quoted sentences or the question. If not, the model gets one more try. If that is wrong too, PRISM shows the policy's own sentence instead.
+
+### How the Day 3 mistakes were reduced
+
+On Day 3, the first 40-question test showed a few kinds of mistakes. Each fix below aims at the kind, not at one question, and was developed on separate practice questions, except where noted. The [README](../README.md#written-answer-results) has the results: PRISM stopped making up answers, but did not get better at questions the policies do cover.
+
+| Kind of mistake | Example | What changed |
+|---|---|---|
+| "Never mentioned" became "no" | "The company does not offer pet insurance" | A second step sees only the chosen sentences and says what they are really about. If that is something else, PRISM says it found no answer |
+| A rule for one group was used for another | London got the limit for Indian cities | The same step compares the people and the place. Code also tells the model when a place it knows is outside India |
+| Yes and no were mixed up | A ₹70,000 claim "needs approval because it is above ₹80,000" | The model applies the rule to the person's situation before it replies. Code works out the comparison first: "₹70,000 is not above ₹80,000" |
+| A number was garbled | ₹500 written as ₹50:00 | Code mends "1:4 days" if the policy has exactly those digits. Amounts of money are never mended. They are replaced by the policy's own sentence |
+| The model's own instructions came back as the answer | "a reply to the employee in one or two short, complete sentences" | Code spots the copied words, asks again, and then shows the policy's own sentence. This was found in the newer test and added after it |
+| A condition was left out | Encryption missing for card data | The model is asked for every sentence needed for a full answer. This cannot help if the search did not find the section |
+
+**Why a second step instead of a longer instruction?** The first step is good at finding sentences that look useful, and bad at doubting them. Asking a fresh question, "what are these sentences about?", with nothing else on the page, made the same model notice that the rule did not fit. It costs time, and it sometimes drops a rule that did fit.
 
 Ollama keeps recent prompts in memory, and its process grew to about 9 GB during testing. PRISM asks it to unload two minutes after the last question, and every ten questions during an evaluation.
 
@@ -102,6 +117,7 @@ Ollama keeps recent prompts in memory, and its process grew to about 9 GB during
 - If the reader misses an alcoholic drink, the check misses it too.
 - A date such as 05/12/2026 is read as 5 December, as in India.
 - Search does not enforce document classification. Access control is needed before any real use.
-- Answers can be wrong even with a real quote. The checks cover quotes and numbers, not reasoning.
-- "No policy mentions this" can turn into a confident "no", as in Q33.
+- Answers can be wrong even with a real quote. The model checks its own reasoning, and it can be wrong twice.
+- "No policy mentions this" can still turn into a confident "no" when a similar rule exists. On the practice questions, a ban on pets in company flats was used for dogs in the office.
+- Comparisons work only for numbers written as digits, such as "20 days", and not for "two weeks".
 - A conflict is found only if the search returns both sections, and only two policies are shown.

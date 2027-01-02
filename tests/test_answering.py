@@ -91,12 +91,33 @@ def test_an_empty_answer_is_withheld(wifi):
     assert answer.problem
 
 
-@pytest.mark.parametrize("text", ["Yes, for 45 minutes.", "Yes, for at least ."])
-def test_the_policy_wording_replaces_an_answer_with_a_wrong_number(wifi, text):
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Yes, for 45 minutes.",
+        "Yes, for at least .",
+        "a reply to the employee in one or two short, complete sentences",
+    ],
+)
+def test_the_policy_wording_replaces_an_unusable_answer(wifi, text):
     answer = ask(wifi, (ALLOWED[0], text))
     assert answer.outcome == "answered"
     assert answer.text == "Public Wi-Fi may be used as long as the company VPN is switched on."
     assert answer.draft == text
+    assert "own wording" in answer.note
+
+
+def test_a_second_try_cannot_hide_a_rule_that_was_found(wifi):
+    model = ScriptedModel((ALLOWED[0], "Yes, for 45 minutes."))
+    complete = model.complete
+
+    def change_of_mind(system, prompt, schema):
+        model.covers = "Your last try" not in prompt
+        return complete(system, prompt, schema)
+
+    model.complete = change_of_mind
+    answer = Answerer(wifi, model).answer("Is Wi-Fi allowed?")
+    assert answer.outcome == "answered"
     assert "own wording" in answer.note
 
 

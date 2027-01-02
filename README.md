@@ -83,7 +83,7 @@ Other commands:
 | `prism ingest` | Writes every chunk and its metadata to `artifacts/chunks.jsonl` |
 | `prism evaluate --method hybrid` | Measures one method (`keyword`, `semantic`, `hybrid` or `trained`) and writes its file in `reports/` |
 | `prism train` | Fine-tunes a copy of MiniLM on the practice questions |
-| `prism evaluate-answers` | Writes an answer to all 40 questions and saves them in `reports/answers.json` |
+| `prism evaluate-answers` | Writes an answer to the 44 newer test questions and saves them in `reports/answers-fresh.json` |
 | `prism evaluate-receipts` | Reads the test receipts and saves the scores in `reports/receipts.json` |
 | `prism evaluate-checks` | Compares 10 more receipts with the policies and saves the scores in `reports/checks.json` |
 | `pytest` | Runs the tests |
@@ -128,21 +128,33 @@ The trained model did find both sides of all 8 conflicts in the top 3, against 7
 
 ## Written answer results
 
-These figures come from one run of `prism evaluate-answers` on the 40 questions, with Qwen3 4B on a 16 GB MacBook Air M4. The middle (median) time was 9.8 seconds per question.
+The first test, on the 40 questions, showed a few kinds of mistakes, such as saying "no" when the policies never mention a subject. PRISM now checks that a rule is really about the question before it answers. To test that fairly, 44 new questions were written and saved before the change. The old and new versions each answered them once, with Qwen3 4B on a 16 GB MacBook Air M4.
 
-| Questions | Right behaviour | What went wrong |
+| 44 new questions | Before | After |
 |---|---|---|
-| 24 answerable | 23 answered | Q24 was withheld, because the draft contained a number its sources did not |
-| 8 conflicting | 7 reported both rules | Q25 was withheld, because the model garbled ₹500 |
-| 8 unsupported | 6 said no answer was found | Q33 and Q37 were answered wrongly |
+| 16 unsupported: said no answer was found | 8 | **16** |
+| 8 conflicting: reported both rules | 6 | **7** |
+| 20 answerable: gave an answer | 15 | **18** |
+| **Right behaviour in total** | **29** | **41** |
+| 20 answerable: also stated every key fact | **14** | 13 |
+| Middle (median) time per question | **16.4 s** | 22.1 s |
 
-"Right behaviour" is checked by code. It does not judge the wording, so the AI assistant that built this step also read each answer beside its reference answer. No independent person has reviewed them. That reading found:
+The Mac slept on and off during this run, so the times are only a rough guide. On the practice questions the middle time went from 8.9 to 11.1 seconds.
 
-- **Two wrong answers were shown with sources.** Q33 says the company does not offer pet insurance, when the policies never mention it. Q37 gives London the limit for "other Indian cities". The checks confirm that a quote and its numbers are real, but not that the reasoning is right.
-- **One answer is incomplete.** Q23 mentions the signed agreement but leaves out encryption.
-- Some answers leave out a condition, such as the purchase order number in Q18.
+**The improvement is in not making things up.** The old version told people there was no life insurance or gym membership benefit, when the policies never mention them. The new one says it found no answer, all 16 times.
 
-The prompts were written using 14 separate practice questions about three other made-up policies, in [data/development/](data/development/), and were not changed after the 40-question run. The choice to answer from search by meaning did come from the retrieval results above, on the same 40 questions. On the practice set PRISM chose the right behaviour 14 out of 14 times, but one of those answers was wrong: it told someone who passed their test last year that they could take a pool car.
+**Answers to questions the policies do cover did not get better.** "Right behaviour" is checked by code and does not judge the wording. The AI assistant that built this also read every answer beside its reference, and found 14 of 20 fully right in both versions. (Code counts 13 for the new one because it did not recognise "12-month" as "12 months".) The new version fixed some questions and broke others:
+
+- **F10 is wrong, and was right before.** It says two days of illness need a medical certificate. It used a flight rule that mentions "medical need".
+- **F15 is wrong.** It gives 90 days to answer a deletion request instead of 30, from the wrong rule.
+- **F18 found no answer** about business class, which the old version answered.
+- **F01 showed the model's own instructions as the answer.** A check added after this test now shows the policy sentence instead. The scores above are from before that check.
+- **F08** reported a disagreement that is not there, **F22** missed a real one, and **F13** leaves out encryption in both versions.
+- A few right answers have garbled words, such as "airport Wi as long as".
+
+Always read the policy sentence shown under an answer. The same AI assistant wrote the policies, the questions and the code, and the 8 conflict questions reuse the contradictions in the first 40, so this is not an independent test. These 44 questions have now been seen, so the next change needs new ones.
+
+The changes were developed on 34 practice questions about five other made-up policies, in [data/development/](data/development/). Right answers there, with their evidence and key facts, went from 24 to 31. The first 40-question test gave the right behaviour on 36 of 40 and is kept in [reports/answers.json](reports/answers.json). It was not run again, because those questions inspired the changes. [docs/architecture.md](docs/architecture.md#how-the-day-3-mistakes-were-reduced) explains each change.
 
 ## Receipt results
 
@@ -180,7 +192,7 @@ The comparison itself is ordinary code, so these results mostly show how well th
 
 ```text
 data/policies/       Six fictional policies
-data/evaluation/     40 questions with the expected evidence
+data/evaluation/     40 questions, and 44 newer ones for written answers
 data/development/    Separate practice policies and questions for writing prompts
 data/receipts/       Made-up receipts with the right details, and the script that draws them
 data/training/       162 practice questions for fine-tuning
@@ -206,6 +218,6 @@ Kaveri Ridge Technologies and its policies are invented for this project. [data/
 
 ## Roadmap
 
-1. Check the reasoning in an answer, not only its quotes and numbers.
+1. Make answers to questions the policies do cover more reliable. This did not improve in the last round.
 2. Read policies from PDF files.
 3. Send unsupported, conflicting and withheld cases to a person.

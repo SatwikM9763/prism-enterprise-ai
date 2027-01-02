@@ -174,7 +174,7 @@ def read_scores() -> dict[str, dict]:
 
 
 def read_answer_scores() -> dict[str, dict] | None:
-    path = ROOT / "reports" / "answers.json"
+    path = ROOT / "reports" / "answers-fresh.json"
     return json.loads(path.read_text(encoding="utf-8"))["answers"] if path.is_file() else None
 
 

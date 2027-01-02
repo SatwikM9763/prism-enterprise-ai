@@ -12,7 +12,8 @@ step is a separate, short question:
 Plain code does the parts a small model is bad at. Every policy sentence has a number and the
 model only names it, so a quote cannot be invented. Code works out facts such as "₹70,000 is not
 above ₹80,000" for the model. A number in the answer must appear in the policy sentences or in the
-question. If the model gets a number wrong twice, the policy's own words are shown instead.
+question. If the model gets a number wrong twice, or copies its instructions as the answer, the
+policy's own words are shown instead.
 
 These steps catch many mistakes, not all of them. The model can still misjudge a rule.
 """
@@ -67,6 +68,8 @@ chooses sentences about something else. Check them, then reply. Fill in the form
 - "answer": a reply to the employee in one or two short, complete sentences that agrees with
   "applied". Include every amount, time limit and condition that matters. Leave it empty if the
   question is not covered."""
+
+RETRY = "\n\nYour last try was unusable. Reply to the employee, and copy numbers exactly."
 
 COMPARE_PROMPT = """\
 Two company policies each have a rule about the same employee question. Fill in the form in order:
@@ -265,6 +268,12 @@ def _number_problem(text: str, question: str, citations: Sequence[Citation]) -> 
     return _BROKEN_FIGURE.search(text) is not None or not _figures(text) <= supported
 
 
+def _copies_the_form(text: str) -> bool:
+    """True if the model copied its own instructions instead of writing an answer."""
+    words = " ".join(text.lower().split()).rstrip(".")
+    return len(words.split()) > 4 and words in " ".join(WRITE_PROMPT.lower().split())
+
+
 def _rule(answer: Answer) -> str:
     title = answer.citations[0].chunk.metadata.title
     return f"{title}: {' '.join(citation.quote for citation in answer.citations)}"
@@ -318,21 +327,23 @@ class Answerer:
     def _write(self, question: str, citations: tuple[Citation, ...]) -> Answer:
         prompt = build_prompt(question, citations, compare=True)
         text = ""
-        for warning in ("", "\n\nYour last try had a wrong number. Copy numbers exactly."):
+        for warning in ("", RETRY):
             reply = self._model.complete(WRITE_PROMPT, prompt + warning, WRITE_FORM)
             if reply.get("covers_question") is not True:
+                if warning:
+                    break  # The first try said the rule fits, so show the rule itself.
                 return Answer(NOT_FOUND, "", ())
             text = _POINTER.sub("", str(reply.get("answer", ""))).strip()
             text = _repair_numbers(text, citations)
             if not text:
                 problem = "The model did not write a usable answer."
                 return Answer(UNVERIFIED, "", citations, problem)
-            if not _number_problem(text, question, citations):
+            if not _copies_the_form(text) and not _number_problem(text, question, citations):
                 note = _city_note(question, citations)
                 return Answer(ANSWERED, text, citations, draft=text, note=note)
-        # The rule was found, so show it instead of an answer with a wrong number.
+        # The rule was found, so show it instead of an unusable answer.
         rule = " ".join(citation.quote for citation in citations)
-        note = "PRISM could not copy the numbers correctly, so this is the policy's own wording."
+        note = "PRISM could not write a reliable answer, so this is the policy's own wording."
         return Answer(ANSWERED, rule, citations, draft=text, note=note)
 
     def _rules_differ(self, question: str, first: Answer, other: Answer) -> bool:

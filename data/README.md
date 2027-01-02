@@ -27,9 +27,13 @@ Each question has a `reference_answer` and a list of `evidence`. Evidence is quo
 
 Some answerable questions use everyday words that the policies do not, such as "vacation" for "annual leave". Three need two passages. Two of the unsupported questions are close to real policy text: one asks for a hotel limit in London, and one asks about sick leave for contractors.
 
+### Newer questions for written answers
+
+`evaluation/fresh_questions.jsonl` holds 44 more questions about the same policies: 20 answerable, 8 conflicting and 16 unsupported. They were written before the answering step was changed and were used once, to compare the old and new versions. Answerable ones also list `facts`, the key words a full answer must contain. The conflicting ones cover the same eight contradictions as the table below, in new situations.
+
 ## Practice questions
 
-`development/` holds three other invented policies and 14 questions about them. Prompts are written and adjusted using these only, so the 40 evaluation questions stay a fair test.
+`development/` holds five other invented policies and 34 questions about them. Prompts are written and adjusted using these only, so the evaluation questions stay a fair test.
 
 `training/practice.jsonl` holds 162 questions about 75 sentences in the six main policies, used to fine-tune the search model. An AI assistant wrote them. A test checks that none of those sentences is evidence for an evaluation question. As an extra check, every practice question was compared with the 40 by meaning. The closest pair, with a similarity of 0.67, asks how often the logs are checked and how long they are kept.
 
